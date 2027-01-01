@@ -59,7 +59,8 @@ function* classify(s) {
   if (/talk first when|(?:please |must )?discuss .{0,55}before (?:starting|implementing|working)|先讨论再/.test(s)) yield ['discussion','conditional']
   if (!/do not (?:add|run)|no tests|tests? (?:are |is )?(?:optional|not required)/.test(s) &&
     /(?:^|\s)(?:add (?:regression |unit )?tests for|ensure you have appropriate tests|must (?:include|run|add) (?:new |the |unit )?tests|run .{0,75}test.{0,12}before you (?:push|submit))|必须.{0,10}测试/.test(s)) yield ['tests','require']
-  if (/(?:we (?:do not|don't)|does not) accept (?:external |outside )?(?:contributions|pull requests)|read-only (?:repository|tracker)|不接受外部贡献/.test(s)) yield ['access','forbid']
+  if (/successfully passes the ci tests|must pass (?:all )?ci (?:checks|tests)/.test(s)) yield ['tests','require']
+  if (/^(?:we (?:do not|don't)|(?:this (?:project|repository)|the [\w -]+ project) does not) accept (?:external |outside )?(?:contributions|pull requests)[.!]?$|^this is a read-only (?:repository|tracker)[.!]?$|^不接受外部贡献。?$/.test(s)) yield ['access','forbid']
 }
 
 export function policy(files, labels = []) {

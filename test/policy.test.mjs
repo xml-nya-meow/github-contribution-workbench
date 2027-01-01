@@ -3,6 +3,11 @@ import assert from 'node:assert/strict'
 import {policy} from '../extension/core/policy.mjs'
 
 const doc = (text,path='CONTRIBUTING.md')=>({text,path,type:'guide',repo:'a/b',rev:'abc',scope:''})
+test('a rejection with a qualifier cannot close the whole project',()=>{
+  assert.equal(policy([doc('The Example project does not accept contributions\nthat include generated binaries.')]).access.status,'unknown')
+  assert.equal(policy([doc('We do not accept outside contributions.')]).access.status,'forbid')
+  assert.equal(policy([doc('The proposed change must pass all CI tests.')]).tests.status,'require')
+})
 test('separate assistance, public text, posting, disclosure and review',()=>{
   const rules = policy([doc([
     'AI-assisted code is allowed when all changes are reviewed.',
