@@ -26,25 +26,50 @@ function* passages(text) {
     if (!fence && /^#{1,6}\s/.test(line)) skip = /^#+\s+(references|examples|bibliography)\b/i.test(line)
     usable.push(mark || fence || skip || /^(>|\[.+?\]:|#{1,6}\s)/.test(line) ? '' : line.slice(0,600))
   }
+  let lead=null
   for (let i=0;i<usable.length;i++) {
+    if (/^#{1,6}\s/.test(lines[i].trim())) lead=null
     if (!usable[i]) continue
+    const plain=usable[i].replace(/[*_\x60]/g,'')
+    if (/^(do not use ai for|how you may use ai):$/i.test(plain)) lead={i,plain}
+    else if (!/^(?:[-+]|\d+\.)\s/.test(plain)) lead=null
     let section = usable[i]
     let end = i
     while (end < i+2 && usable[end+1] && !/^(?:[-+*]|\d+\.)\s/.test(usable[end+1]) && !/[.!?。]$/.test(section)) {
       section += ' '+usable[++end]
     }
     yield {line:i+1,end:end+1,text:section.replace(/[\x60*]/g,'').toLowerCase(),quote:section.slice(0,360)}
+    if (lead && lead.i<i && i-lead.i<=8) {
+      const item=section.replace(/^(?:[-+*]|\d+\.)\s+/,'')
+      yield {line:lead.i+1,end:end+1,text:(lead.plain+' '+item).toLowerCase(),quote:lead.plain+' … '+item.slice(0,280)}
+    }
   }
 }
 
 function* classify(s) {
+  if (/^do not use ai for: creating novel code/.test(s)) yield ['coding','conditional',undefined,'禁止生成新代码。测试范围及例外需核对原文。']
+  if (/^how you may use ai: (?:for exploring the codebase|to automate mechanical tasks)/.test(s)) yield ['coding','conditional',undefined,'允许的辅助操作按清单列出，请检查适用范围。']
+  if (/write pr descriptions and comments by hand/.test(s)) {
+    yield ['description','forbid',undefined,'正文应由人撰写，引用例外请核对原文。']
+    yield ['prose','forbid',undefined,'评论需手写。少量带标记的引用另有条件。']
+  }
+  if (/always declare tool usage.{0,100}\bai\b|disclose ai usage\./.test(s)) yield ['disclosure','require',undefined,'按原文要求披露工具及用途。']
+  if (/significant way.{0,70}check in with us first/.test(s)) yield ['discussion','caution',undefined,'大量使用模型前建议先联系项目方。']
+  if (/you may use llms and other tools to help you work/.test(s)) yield ['coding','conditional',undefined,'可使用模型辅助，请核对人工责任。']
+  if (/every issue and pull request must be submitted.{0,60}by a human/.test(s)) yield ['posting','forbid',undefined,'Issue 与 PR 由人提交并跟进。']
+  if (/all issues and pr descriptions must be human written/.test(s)) yield ['description','forbid',undefined,'Issue 与 PR 描述都须由人编写。']
+  if (/open an issue and get.{0,40}agreement before.{0,100}new feature/.test(s)) yield ['discussion','conditional',undefined,'新功能等改动需要先开 Issue 并达成一致，请核实适用范围与关联要求。']
+  if (/bug fixes.{0,100}without prior discussion.{0,50}verified/.test(s)) yield ['discussion','conditional',undefined,'本人遇到且已验证的明确修复可免预先讨论。']
+  if (/bug fix must come with a reproducer/.test(s)) yield ['tests','require',undefined,'修复需附复现步骤或失败测试。']
+  if (/\bnot (?:required|obliged) to\b|\b(?:do not|don't|never) (?:wait|get assigned|discuss|disclose|claim)\b/.test(s)) return
+  if (/llm to generate the explanation is not acceptable/.test(s)) yield ['prose','forbid',undefined,'限制生成代码原理的解释，其他文字辅助请查原文。']
   if (/must not.{0,40}use ai to speak|do not use ai to speak|llm to generate the explanation is not acceptable|ai[- ](?:generated|written) (?:replies|comments|responses) (?:are )?(?:not allowed|forbidden)|禁止.{0,9}ai.{0,6}(?:代写|回复)/.test(s)) yield ['prose','forbid']
   if (/text must be clearly marked and not mixed|translation and grammar editing are an explicit exception/.test(s)) yield ['prose','conditional']
   if (/(?:pull request|pr) descriptions? must be (?:fully )?human[- ]written|(?:do not|never) use ai to (?:draft|write) (?:a |the )?pr description/.test(s)) yield ['description','forbid']
   if (/recommend.{0,100}do not use.{0,90}pr descriptions/.test(s)) yield ['description','caution']
   if (/never perform.{0,110}(?:issue|pull.request).{0,100}on behalf|(?:forbidden|not acceptable).{0,35}agent to.{0,60}autonomous|agents? (?:must not|cannot|may not) (?:post|push|open|reply)|禁止代理.{0,10}(推送|发布)/.test(s)) yield ['posting','forbid']
   if (/bans agents.{0,100}without human approval/.test(s)) yield ['posting','conditional']
-  if (/good first issues?/.test(s) && /(?:ai|generative).{0,80}(?:must not|forbidden)|(?:ai|generative).{0,120}is forbidden/.test(s)) {
+  if (/good first issues?/.test(s) && /\b(?:ai|generative)\b.{0,35}must not be used (?:for any content generation|to fix)|using ai tools to fix.{0,80}is forbidden/.test(s)) {
     yield ['label','forbid',/any content generation/.test(s) ? 'content' : 'fix']
   } else if (!/recommend|unless|except|not forbidden|do not forbid|if you/.test(s)) {
     if (/ai[- ]generated code (?:is )?(?:not (?:accepted|permitted|allowed)|forbidden|prohibited)|(?:do not|must not|never) (?:submit ai[- ]generated code|use ai to (?:write|generate) code)|禁止使用\s*ai\s*(?:生成|编写)代码/.test(s)) yield ['coding','forbid']
@@ -68,10 +93,10 @@ export function policy(files, labels = []) {
   for (const file of files) {
     if (!file.text || !['readme','guide','agents','pullTemplate','policy'].includes(file.type)) continue
     for (const {line,end,text,quote} of passages(file.text)) {
-      for (const [key,effect,condition] of classify(text)) {
+      for (const [key,effect,condition,note] of classify(text)) {
         const list = rules[key].evidence
-        if (list.some(e=>e.file===file.path && e.repo===file.repo && e.end>=line && e.effect===effect && e.condition===condition)) continue
-        list.push({effect,condition,file:file.path,scope:file.scope,repo:file.repo,line,end,quote,url:sourceUrl(file,line,end)})
+        if (list.some(e=>e.file===file.path && e.repo===file.repo && e.end>=line && e.effect===effect && (e.condition||null)===(condition||null) && (!note || e.note===note))) continue
+        list.push({effect,condition,note,file:file.path,scope:file.scope,repo:file.repo,line,end,quote,url:sourceUrl(file,line,end)})
       }
     }
   }

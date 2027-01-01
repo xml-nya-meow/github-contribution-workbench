@@ -94,7 +94,8 @@ export function brief(snapshot,goal='') {
     if (rule.status==='unknown' && key!=='coding') continue
     const src=rule.evidence[0]
     const ref=src ? ' · '+src.repo+'/'+encodeURI(src.file).slice(0,100)+'#L'+src.line : ''
-    output.push(actions[key]+' / '+effects[rule.status]+ref)
+    const notes=[...new Set(rule.evidence.map(e=>e.note).filter(Boolean))].slice(0,2)
+    output.push(actions[key]+' / '+effects[rule.status]+(notes.length?' · '+notes.join(' '):'')+ref)
   }
   output.push('验收依据需人工确认。记录复现条件与验证结果，提交前重查规则和并行工作。')
   return output.join('\n')

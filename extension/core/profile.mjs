@@ -44,7 +44,7 @@ async function inventory(client,repo,scope,owner=false) {
 export function links(file) {
   const paths = new Set()
   const dir = file.path.split('/').slice(0,-1).join('/')
-  const relative = /]\(((?:\.\/)?(?:[a-z0-9_-]+\/)*(?:contributing|ai[-_]?policy|ai[-_]?usage|aitoolpolicy)\.(?:md|rst|txt))(?:#[^)]*)?\)/gi
+  const relative = /]\(((?:\.\/)?(?:[a-z0-9_-]+\/)*(?:contributing|contribute|ai[-_]?policy|ai[-_]?usage|aitoolpolicy)\.(?:md|rst|txt))(?:#[^)]*)?\)/gi
   for (const [,path] of file.text.matchAll(relative)) paths.add((dir ? dir+'/' : '')+path.replace(/^\.\//,''))
   if (file.repo.toLowerCase()==='llvm/llvm-project') {
     if (file.text.includes('https://llvm.org/docs/Contributing.html')) paths.add('llvm/docs/Contributing.md')

@@ -10,3 +10,7 @@ The ten [questions and judgments](holdout.md) were set aside before development.
 No complete answers, one partial and nine missed. No rule was inverted. This is a stricter rubric than the [development matrix](comparison.md), where finding a single citation for each action can suffice. A silent result still costs the reader time.
 
 Run `node evaluation/holdout.mjs` for the current parser. For the first response use the scratch procedure in [the comparison](comparison.md) with holdout.mjs instead of compare.mjs. The holdout script reads raw files, not the REST API. Later work on these examples is regression testing.
+
+## After inspecting the misses
+
+The revised parser found five action groups in scikit-image, including separate list evidence for novel code and allowed assistance. A live repository scan on January 1 retrieved the linked guide at 52119f7, with five ordinary API calls, four raw file reads and no reported request failures. Zstandard yielded six action groups in the four-file replay, with separate evidence for larger changes and verified bug fixes. Check the exact examples and exceptions in the original text. The parser does not fully encode the test scaffolding and commit tag exceptions in H1 or all trivial-change criteria in H2. These are now development examples. Counts of finding groups are not scores on the ten questions.

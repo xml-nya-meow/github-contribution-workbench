@@ -36,6 +36,7 @@ test('truncated local trees retain positive evidence but block inheritance',asyn
 test('restrict policy expansion to specific relative file names',()=>{
   const file={repo:'a/b',path:'AGENTS.md',text:'[ok](docs/contributing.rst#ai) [no](https://unknown.invalid/AI.md) [skip](../AI-policy.md) [no](other.txt)'}
   assert.deepEqual(links(file),['docs/contributing.rst'])
+  assert.deepEqual(links({...file,text:'[Source](doc/development/contribute.md)'}),['doc/development/contribute.md'])
   assert.deepEqual(links({...file,repo:'llvm/llvm-project',text:'https://llvm.org/docs/Contributing.html'}),['llvm/docs/Contributing.md'])
 })
 test('preserve a clear reason for limits, large documents and cancellation',async()=>{

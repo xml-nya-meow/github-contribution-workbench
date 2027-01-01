@@ -76,6 +76,7 @@ function rules(s) {
     item.firstChild.append(el('span',status,'chip'+(['conflict','forbid'].includes(rule.status)?' warn':'')))
     if (key==='label') item.append(el('p','good first issue · '+(rule.evidence[0].condition==='content'?'禁止 AI 生成内容':'禁止用 AI 修复此类任务'),'muted'))
     for (const evidence of rule.evidence) {
+      if (evidence.note) item.append(el('p',evidence.note))
       item.append(el('p',effects[evidence.effect]+' · '+(evidence.scope||'仓库范围'),'footnote'),
         link(evidence.file+' L'+evidence.line,evidence.url),el('blockquote',evidence.quote))
     }
