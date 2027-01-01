@@ -3,6 +3,12 @@
   "name": "GitHub Contribution Workbench",
   "version": "0.1.0",
   "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
   "description": "在 GitHub 贡献前核对项目规则、Issue 分工与相关 PR。匿名只读，提交前可复查变化。",
   "permissions": ["sidePanel"],
   "host_permissions": ["https://github.com/*", "https://api.github.com/*", "https://raw.githubusercontent.com/*"],

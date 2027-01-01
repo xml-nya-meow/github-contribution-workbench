@@ -20,7 +20,7 @@ function show() {
   $('run').textContent=s?'提交前重查':'检查贡献条件'
   if (s) {
     status('读取于 '+new Date(s.latest.at).toLocaleString('zh-CN')+(s.start===s.latest?' · 起始快照':' · 复查结果'))
-    const entry=render(s.latest,s.start,()=>{s.start=s.latest;show()})
+    const entry=render(s.latest,s.start,()=>{s.start=s.latest;show()},s)
     $('result').append(entry)
   } else status(current?'点击后才会读取 GitHub 公开数据。':'打开 GitHub 仓库、Issue 或 PR，也可以手动指定链接。')
 }
@@ -38,7 +38,7 @@ function select(value,manual=false) {
   $('url').value=current
   $('type').textContent=t ? labels[t.kind]+(t.number?' · #'+t.number:'') : '当前页面'
   $('repo').textContent=t?.repo||'选择公开项目'
-  if (!manual) $('scope').value=''
+  if (!manual) $('scope').value=[...history.values()].reverse().find(h=>h.latest.target.url===current)?.latest.scope || ''
   $('scopeLabel').textContent=$('scope').value.trim()?'目录 · '+$('scope').value.trim():'指定链接或代码目录'
   $('options').open=!current
   show()
@@ -80,8 +80,10 @@ $('target').onsubmit=async e=>{
   try {
     const result=await scan(current,{scope:$('scope').value.trim(),cache,signal:controller.signal})
     if (sequence!==id) return
-    if (!history.has(k) && history.size>=8) history.delete(history.keys().next().value)
-    history.set(k,{start:history.get(k)?.start||result,latest:result})
+    const previous=history.get(k)
+    history.delete(k)
+    if (history.size>=8) history.delete(history.keys().next().value)
+    history.set(k,{start:previous?.start||result,latest:result,goal:previous?.goal})
     show()
   } catch(error) {
     if (sequence!==id) return

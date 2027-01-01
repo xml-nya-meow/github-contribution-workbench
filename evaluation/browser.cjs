@@ -72,7 +72,7 @@ function fakeGitHub() {
     if (p.endsWith('/search/issues')) return Response.json({items:[]})
     if (p.endsWith('/.github/commits')) return new Response('',{status:404})
     if (p.endsWith('/commits')) return Response.json([{sha:'b'.repeat(40)}])
-    if (p.includes('/git/trees/')) return Response.json({tree:[{type:'blob',path:'AGENTS.md'}]})
+    if (p.includes('/git/trees/')) return Response.json({tree:[{type:'blob',path:'AGENTS.md'},{path:'src',type:'tree',sha:'a'.repeat(40)}]})
     if (p.endsWith('AGENTS.md')) return new Response('Agents must not post comments.')
     throw Error('Unknown request')
   }
@@ -88,7 +88,10 @@ async function test(ctx) {
   const {evaluate,until}=await sidePanel(ctx,page,worker)
   await until(()=>document.querySelector('#type').textContent.includes('#4'))
   await evaluate(fakeGitHub)
-  await evaluate(()=>document.querySelector('#run').click())
+  await evaluate(()=>{
+    document.querySelector('#scope').value='src'
+    document.querySelector('#run').click()
+  })
   await until(()=>document.querySelector('.hero.start'))
   assert.equal(await evaluate(()=>document.querySelectorAll('#result img').length),0)
   assert.ok(await evaluate(()=>document.body.scrollWidth<=innerWidth))
@@ -105,6 +108,7 @@ async function test(ctx) {
   await evaluate(()=>{window.round=1;document.querySelector('#run').click()})
   await until(()=>document.querySelector('.hero.ask'))
   assert.match(await evaluate(()=>document.body.innerText),/与起始快照相比/)
+  assert.equal(await evaluate(()=>document.querySelector('#result input').value),'Confirm the goal')
   await evaluate(()=>{window.round=2;document.querySelector('#run').click()})
   await until(()=>document.querySelector('#status').textContent.includes('旧结果'))
   assert.ok(await evaluate(()=>!!document.querySelector('.hero.ask')))
@@ -115,6 +119,9 @@ async function test(ctx) {
   assert.equal(await evaluate(()=>document.querySelector('#result').textContent),'')
   await page.goto('https://github.com/demo/project')
   await until(()=>document.querySelector('#type').textContent==='REPOSITORY')
+  await page.goto('https://github.com/demo/project/issues/4')
+  await until(()=>document.querySelector('#scope').value==='src')
+  assert.equal(await evaluate(()=>document.querySelector('#result input').value),'Confirm the goal')
   await page.goto('about:blank')
   await until(()=>document.querySelector('#url').value==='')
   console.log('Passed native side panel, navigation, evidence, copy handler, comparison and offline recovery')

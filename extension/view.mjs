@@ -103,11 +103,12 @@ function sources(s) {
   }
   return box
 }
-function handoff(s) {
+function handoff(s,entry) {
   const box=fold('给 Codex 的摘要')
   const label=el('label','本次目标（仅在本地填写）')
   const input=el('input')
   input.maxLength=200
+  input.value=entry.goal || ''
   input.placeholder='例如：复现空列表导出失败'
   label.append(input)
   const output=el('textarea')
@@ -118,6 +119,7 @@ function handoff(s) {
   const status=el('p','','muted')
   status.setAttribute('role','status')
   function update() {
+    entry.goal=input.value
     output.value=brief(s,input.value)
     status.textContent=output.value.length+' 字符 · 不含任务正文和原文指令'
   }
@@ -130,7 +132,7 @@ function handoff(s) {
   box.append(label,output,copy,status)
   return box
 }
-export function render(s,start,reset) {
+export function render(s,start,reset,entry) {
   const fragment=document.createDocumentFragment()
   const {choice,reasons}=decide(s)
   const hero=el('section',undefined,'card hero '+choice)
@@ -167,7 +169,7 @@ export function render(s,start,reset) {
     box.append(button)
     fragment.append(box)
   }
-  fragment.append(task(s),rules(s),sources(s),handoff(s))
+  fragment.append(task(s),rules(s),sources(s),handoff(s,entry))
   const m=s.metrics
   fragment.append(el('p','本次请求 · API '+m.api+' / 搜索 '+m.search+' / 原文 '+m.raw+' · 复用 '+m.reused+' · '+(m.ms/1000).toFixed(1)+' 秒','small'))
   if (m.remaining.api!==undefined) fragment.append(el('p','本次响应显示 API 剩余 '+m.remaining.api+(m.remaining.search!==undefined?' · 搜索剩余 '+m.remaining.search:''),'small'))
