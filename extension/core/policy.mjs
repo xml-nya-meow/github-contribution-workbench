@@ -30,6 +30,8 @@ function* passages(text) {
   for (let i=0;i<usable.length;i++) {
     if (/^#{1,6}\s/.test(lines[i].trim())) lead=null
     if (!usable[i]) continue
+    if (i>0 && /(?:\bnot|\bnever|\bdon't|\bnot required to|\bno need to|\bnot necessary to)\s*$/i.test(usable[i-1])
+      && !/^(?:[-+*]|\d+\.)\s/.test(usable[i])) continue
     const plain=usable[i].replace(/[*_\x60]/g,'')
     if (/^(do not use ai for|how you may use ai):$/i.test(plain)) lead={i,plain}
     else if (!/^(?:[-+]|\d+\.)\s/.test(plain)) lead=null

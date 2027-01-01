@@ -4,6 +4,9 @@ import {policy} from '../extension/core/policy.mjs'
 
 const doc = (text,path='CONTRIBUTING.md')=>({text,path,type:'guide',repo:'a/b',rev:'abc',scope:''})
 test('ordinary words and negated requirements must not invert a decision',()=>{
+  for (const text of ['Do not\nwait for the issue to be assigned before starting.','You are not required to\nget assigned before you start.']) {
+    assert.equal(policy([doc(text)]).assignment.status,'unknown')
+  }
   const r=policy([doc('Maintainers must not close good first issues without discussion.\nYou are not required to disclose AI use.\nDo not wait for the issue to be assigned before starting.')],['good first issue'])
   for (const key of ['label','disclosure','assignment']) assert.equal(r[key].status,'unknown')
 })
