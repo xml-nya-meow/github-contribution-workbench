@@ -1,24 +1,51 @@
 # GitHub Contribution Workbench
 
-[中文](docs/zh.md) · [Design](docs/design.md) · [Related work](docs/related-work.md) · [Reference cases](docs/cases.md)
+[中文安装与使用](docs/zh.md) · [Evaluation](evaluation/README.md) · [Design](docs/design.md) · [Related work](docs/related-work.md) · [Cases](docs/cases.md)
 
-Before spending an evening on a fix, check what the project asks of contributors, whether someone is already working on the issue and what changed since you started.
+Before spending an evening on a fix, check what the project asks of contributors, whether someone has already started and what changed since your first look.
 
-**First workflow under development** — open a public GitHub repository, issue or pull request in a Chromium browser. Open the side panel, inspect the detected target, choose the relevant directory and run a read-only check. Follow the evidence links. Recheck before submitting. Hand a short brief to your coding assistant only if you want to.
+This is a read-only Chromium side panel for public GitHub pages. The interface is in Simplified Chinese. The rule detector handles a limited set of English patterns and a few Chinese phrases. Read the linked sources before acting.
 
-The engine keeps the sources, dates and scope of each finding. Rules about coding assistance, writing public text and acting on someone’s behalf are separate. A missing rule stays unknown. A matching issue number alone cannot establish that a PR fixes it.
+<img align="right" width="246" alt="Side panel showing an open PR that may cover the issue. Synthetic demo project." src="docs/side-panel.png">
 
-The decision stays with the contributor. The extension has no posting, claiming, PR creation, telemetry or model service. Public repository text is untrusted data.
+## Try it
 
-## Roadmap
+1. Download the [latest release](https://github.com/xml-nya-meow/github-contribution-workbench/releases/latest) or clone this repository. Extract the ZIP first.
+2. In Chrome 116 or later, open `chrome://extensions`, enable Developer mode and choose **Load unpacked**. Select the **extension** directory containing manifest.json. No build, package install, sign-in or token is required.
+3. Open a public [repository](https://github.com/github/gitignore), [issue](https://github.com/pandas-dev/pandas/issues/72622) or [PR](https://github.com/pandas-dev/pandas/pull/72505). Click the extension icon. Check the target and optionally specify a code directory.
+4. Select **检查贡献条件** to read public evidence. Expand each rule to inspect its source. The screenshot shows a synthetic issue where a PR already proposes a fix.
+5. Use **提交前重查** to compare against the first check. **给 Codex 的摘要** lets you enter your own goal and preview a brief before copying it.
 
-1. Resolve policy sources and surface conflicting requirements.
-2. Check the task, assignment, possible claims, linked work and changes over time.
-3. Read public GitHub data and present the evidence in a side panel with a separate assistant brief.
-4. Validate on documented examples and previously unseen repositories. Publish misses and limits.
+No comments, claims, pushes or model calls are made. The panel suggests whether to investigate, discuss, start local reproduction or wait. The decision stays with you.
 
-Local diff review, structured maintainer policies, a personal queue and CLI or MCP clients are follow-up options. See the [design and acceptance plan](docs/design.md).
+<br clear="right">
 
-## License
+## What to verify
 
-[Apache-2.0](LICENSE). External projects and their documentation retain their own licenses.
+* **Scope** — project files take priority per supported community-file type. Directory instructions follow the selected path. The panel links to pinned revisions and distinguishes coding assistance, public writing, disclosure and agent actions.
+* **Activity** — assignments, possible claims, related commits and PRs are different signals. A textual mention alone cannot establish a duplicate. Search may miss work.
+* **Freshness** — the panel retains the last eight target and directory combinations in memory. Rechecks refresh current task data and branch tips. Closing the panel ends the session. Failed lookups are shown separately.
+* **Limits** — no rule found means unknown. Only a subset of policy language and linked documents is recognized. The [first unseen evaluation](evaluation/first-run.md) shows why reading the source matters.
+
+## Privacy and requests
+
+The extension reads the active GitHub URL to detect the page. Only a requested check sends anonymous GET requests to api.github.com and raw.githubusercontent.com. The repository and task identifier go to GitHub. The optional goal stays in the panel unless you copy it. No trackers, credentials, background scans, remote scripts or external model services. The checker reads public content as untrusted text. Review any source before using its advice.
+
+Anonymous REST requests have a [shared budget](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api). We observed 12 regular API calls, one search and five raw reads for a cold issue check. See the [full measurements](evaluation/README.md). A check can fail or return only part of the evidence.
+
+## Test and package
+
+Use Node 22 or newer. The runtime and default tests have no package dependencies.
+
+```sh
+npm test
+node scripts/package.mjs
+```
+
+The packager uses Git archive on a clean checkout and prints the commit and ZIP checksum. The extension in the archive is the source you can inspect. [Optional acceptance runs](evaluation/README.md) cover a native browser panel, pinned documents, live requests and offline comparisons.
+
+## Next
+
+The first priority is broader independent evaluation of missed rules, exceptions and incomplete work links. A local PR preflight, maintainer policy preview and CLI or MCP clients can build on the [core](extension/core) later.
+
+[Apache-2.0](LICENSE). The referenced projects retain their own licenses.
