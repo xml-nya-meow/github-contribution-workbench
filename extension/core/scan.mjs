@@ -11,7 +11,9 @@ async function getWork(client, target, branch, now) {
   const issue = root+'/issues/'+number
   const item = await read(kind==='issue' ? issue : root+'/pulls/'+number)
   if (item.number!==number || kind==='issue' && item.pull_request) throw new Error('编号与页面类型不符，请打开原始页面')
-  if (!Array.isArray(item.assignees) || !Array.isArray(item.labels)) gaps.push('分派或标签信息不全')
+  const missing=[]
+  if (!Array.isArray(item.assignees)) { gaps.push('分配信息缺失'); missing.push('assignees') }
+  if (!Array.isArray(item.labels)) { gaps.push('标签信息缺失'); missing.push('labels') }
   const timeline = await check('时间线与认领评论',async()=>{
     const events = await read(issue+'/timeline?per_page=100')
     if (!Array.isArray(events)) throw new Error('响应缺失')
@@ -37,6 +39,7 @@ async function getWork(client, target, branch, now) {
     if (pr) pulls.push(pr)
   }
   const work = analyzeWork({repo,branch,item,timeline,search,pulls,now})
+  work.missing=missing
   if (work.kind!==kind) throw new Error('页面类型不一致')
   for (const pr of work.related) {
     if (pr.repo.toLowerCase()===repo.toLowerCase() && !pulls.some(row=>row.number===pr.number && row.base?.ref)) {
@@ -65,6 +68,7 @@ export async function scan(url,{scope='',cache,fetcher,signal}={}) {
   const work = target.number ? await client.check('当前任务',()=>getWork(client,target,project.branch,new Date().toISOString())) : null
   const profile = await client.check('仓库文件',()=>getProfile(client,repo,scope),{files:[]})
   const rules = policy(profile.files,work?.labels)
+  if (target.number && (!work || work.missing.includes('labels'))) rules.label.applies=null
   const files = profile.files.map(({text,...file})=>({...file,read:typeof text==='string'}))
   signal?.throwIfAborted()
   return {version:1,target,scope,project,work,profile:{...profile,files},rules,

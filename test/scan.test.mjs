@@ -1,11 +1,20 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {scan} from '../extension/core/scan.mjs'
+import {changes} from '../extension/core/decision.mjs'
 
 const sha='b'.repeat(40)
 const url='https://github.com/a/b/issues/4'
 const meta={full_name:'a/b',private:false,default_branch:'main'}
 const item={number:4,title:'A test',state:'open',labels:[],assignees:[]}
+test('missing assignment and label fields do not imply confirmed removals',async()=>{
+  const base=server()
+  const check=fields=>scan(url,{fetcher:(path,opts)=>path.endsWith('/issues/4')?Response.json({...item,...fields}):base(path,opts)})
+  const a=await check({assignees:[{login:'dev'}],labels:['good first issue']})
+  const b=await check({assignees:null,labels:undefined})
+  assert.equal(b.rules.label.applies,null)
+  for (const key of ['标签','分配']) assert.equal(changes(a,b).find(d=>d.key===key).unverified,true)
+})
 test('unavailable PR details do not turn closing evidence into a mere mention',async()=>{
   const base=server()
   const s=await scan(url,{fetcher:async(path,opts)=>{

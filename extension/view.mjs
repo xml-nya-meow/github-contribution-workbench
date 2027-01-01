@@ -43,8 +43,8 @@ function task(s) {
     box.append(detail)
   }
   const state=row()
-  state.append(el('p','分配 · '+(w.assignees.join('、')||'未显示负责人')),
-    el('p','标签 · '+(w.labels.join(' · ')||'未显示'),'muted'))
+  state.append(el('p','分配 · '+(w.missing?.includes('assignees')?'待核对':w.assignees.join('、')||'未显示负责人')),
+    el('p','标签 · '+(w.missing?.includes('labels')?'待核对':w.labels.join(' · ')||'未显示'),'muted'))
   if (w.reason) state.append(el('p','状态原因 · '+w.reason,'muted'))
   box.append(state)
   const prs=row()
@@ -72,7 +72,7 @@ function rules(s) {
   box.append(el('p','匹配结果需要结合原文中的条件、例外和适用对象判断。','meta'))
   for (const [key,rule] of entries) {
     const item=fold(actions[key],'row',rule.status==='conflict'||rule.applies)
-    const status=key==='label' ? rule.applies ? '标签匹配' : '按标签判断' : effects[rule.status]
+    const status=key==='label' ? rule.applies ? '标签匹配' : rule.applies===null ? '标签待核对' : '按标签判断' : effects[rule.status]
     item.firstChild.append(el('span',status,'chip'+(['conflict','forbid'].includes(rule.status)?' warn':'')))
     if (key==='label') item.append(el('p','good first issue · '+(rule.evidence[0].condition==='content'?'禁止 AI 生成内容':'禁止用 AI 修复此类任务'),'muted'))
     for (const evidence of rule.evidence) {

@@ -21,7 +21,7 @@ export function decide({project,work:w,gaps,rules:r}) {
     if (w.claims.some(c=>!c.stale)) ask.push('近期有认领意向，先查看后续讨论。')
     if (w.related.some(p=>p.relation!=='closing' && p.state==='open')) research.push('存在关联中的开放 PR，请确认改动范围是否重合。')
     if (w.commits.length) research.push('时间线有关联提交，检查已有改动。')
-    if (!w.labels.some(l=>/^(help wanted|good first issue|contributions welcome)$/i.test(l))) research.push('未识别明确邀请协作的标签。先确认需求和复现步骤。')
+    if (!w.missing?.includes('labels') && !w.labels.some(l=>/^(help wanted|good first issue|contributions welcome)$/i.test(l))) research.push('未识别明确邀请协作的标签。先确认需求和复现步骤。')
     if (w.labels.some(l=>/^(needs (triage|discussion|info)|closing candidate|blocked|on hold)$/i.test(l))) ask.push('当前标签提示还有前提待确认。')
   }
   if (Object.values(r).some(rule=>rule.status==='conflict')) ask.push('同一操作出现相互矛盾的规则。核对范围并请项目方澄清。')
@@ -60,7 +60,9 @@ export function changes(before,after) {
   const partial=before.gaps.length>0 || after.gaps.length>0
   const missingWork=before.target.number && (!before.work || !after.work)
   const workFields=['任务状态','标题或更新时间','分配','标签','认领线索','关联 PR','提交']
-  const uncertain=key=>partial && (['项目版本','账户默认版本','文件范围','认领线索','关联 PR','提交','建议'].includes(key) || (missingWork && workFields.includes(key)))
+  const missing=[...(before.work?.missing||[]),...(after.work?.missing||[])]
+  const uncertain=key=>partial && (['项目版本','账户默认版本','文件范围','认领线索','关联 PR','提交','建议'].includes(key) ||
+    (missingWork && workFields.includes(key)) || (key==='标签' && missing.includes('labels')) || (key==='分配' && missing.includes('assignees')))
   const fmt=v=>Array.isArray(v) ? v.filter(x=>x!==null).join(' · ') || '无记录' : v ?? '未知'
   for (const key of Object.keys(a)) {
     if (JSON.stringify(a[key])!==JSON.stringify(b[key])) diff.push({key,from:fmt(a[key]),to:fmt(b[key]),unverified:!!uncertain(key)})
@@ -97,6 +99,8 @@ export function brief(snapshot,goal='') {
   if (w?.paths.length) output.push('候选路径（未验证） '+w.paths.slice(0,3).map(p=>p.slice(0,90)).join('、'))
   else output.push('尚未确认代码入口。')
   if (r.label.applies) output.push('当前标签触发 AI 限制。停止生成并由人核对范围。')
+  if (r.label.applies===null && r.label.evidence.length) output.push('标签待核，可能触发 AI 限制。先人工核对。')
+  if (['conflict','forbid'].includes(r.coding.status)) output.push('不要生成代码，先人工核实限制。')
   for (const [key,rule] of Object.entries(r)) {
     if (key==='label' && !rule.applies) continue
     if (rule.status==='unknown' && key!=='coding') continue
