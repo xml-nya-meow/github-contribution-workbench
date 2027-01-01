@@ -21,6 +21,15 @@ test('stronger reasons survive incomplete coverage',()=>{
   assert.equal(decide(s).choice,'hold')
   assert.ok(decide(s).reasons.length>=3)
 })
+test('prioritize closing work in briefs and mark incomplete comparisons',()=>{
+  const a=snapshot()
+  a.work.related=[1,2,3,5].map(number=>({number,state:'open',repo:'a/b',relation:number===5?'closing':'mention'}))
+  assert.match(brief(a),/a\/b#5 open closing.*另有 1 项/)
+  const b=structuredClone(a)
+  b.work.related[3].relation='unverified'
+  b.gaps.push('PR #5 · 429')
+  assert.equal(changes(a,b).find(d=>d.key==='关联 PR').unverified,true)
+})
 test('fresh snapshots capture work, evidence, coverage and decision changes',()=>{
   const a=snapshot(),b=snapshot()
   assert.deepEqual(changes(a,b),[])

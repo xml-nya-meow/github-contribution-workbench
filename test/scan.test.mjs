@@ -6,6 +6,16 @@ const sha='b'.repeat(40)
 const url='https://github.com/a/b/issues/4'
 const meta={full_name:'a/b',private:false,default_branch:'main'}
 const item={number:4,title:'A test',state:'open',labels:[],assignees:[]}
+test('unavailable PR details do not turn closing evidence into a mere mention',async()=>{
+  const base=server()
+  const s=await scan(url,{fetcher:async(path,opts)=>{
+    if (path.includes('/pulls/7')) return new Response('',{status:429})
+    if (path.includes('/search/')) return Response.json({items:[{number:7,pull_request:{},state:'open',body:'Fixes #4'}]})
+    return base(path,opts)
+  }})
+  assert.equal(s.work.related[0].relation,'unverified')
+  assert.match(s.gaps[0],/#7.*429/)
+})
 function server({limited=false,hidden=false,page=0}={}) {
   return async (path,opts)=>{
     const p=new URL(path).pathname

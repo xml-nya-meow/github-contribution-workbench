@@ -57,16 +57,20 @@ function fields(s) {
 export function changes(before,after) {
   if (before.target.url!==after.target.url || before.scope!==after.scope || before.version!==after.version) throw new Error('目标、范围或格式不一致')
   const a=fields(before),b=fields(after),diff=[]
+  const partial=before.gaps.length>0 || after.gaps.length>0
+  const missingWork=before.target.number && (!before.work || !after.work)
+  const workFields=['任务状态','标题或更新时间','分配','标签','认领线索','关联 PR','提交']
+  const uncertain=key=>partial && (['项目版本','账户默认版本','文件范围','认领线索','关联 PR','提交','建议'].includes(key) || (missingWork && workFields.includes(key)))
   const fmt=v=>Array.isArray(v) ? v.filter(x=>x!==null).join(' · ') || '无记录' : v ?? '未知'
   for (const key of Object.keys(a)) {
-    if (JSON.stringify(a[key])!==JSON.stringify(b[key])) diff.push({key,from:fmt(a[key]),to:fmt(b[key])})
+    if (JSON.stringify(a[key])!==JSON.stringify(b[key])) diff.push({key,from:fmt(a[key]),to:fmt(b[key]),unverified:!!uncertain(key)})
   }
   for (const [key,name] of Object.entries(actions)) {
     const fingerprint=r=>[r.status,r.applies,r.evidence.map(e=>[e.file,e.effect,e.quote])]
     const previous=before.rules[key],current=after.rules[key]
     if (JSON.stringify(fingerprint(previous))!==JSON.stringify(fingerprint(current))) {
       const label=r=>effects[r.status]+(r.applies?' · 当前适用':'')
-      diff.push({key:name,from:label(previous),to:label(current)+(label(previous)===label(current)?' · 证据有变':'')})
+      diff.push({key:name,from:label(previous),to:label(current)+(label(previous)===label(current)?' · 证据有变':''),unverified:partial})
     }
   }
   return diff
@@ -85,7 +89,11 @@ export function brief(snapshot,goal='') {
   ]
   if (gaps.length) output.push('有 '+gaps.length+' 项未核实，先回侧栏检查缺口。')
   if (w?.assignees.length) output.push('存在分配，请核对分工。')
-  if (w?.related.length) output.push('先核对 '+w.related.slice(0,3).map(p=>p.repo+'#'+p.number+' '+p.state+' '+p.relation).join('，'))
+  if (w?.related.length) {
+    const rank=p=>p.relation==='closing' && p.state!=='closed' ? 0 : p.relation==='unverified' ? 1 : 2
+    const first=w.related.slice().sort((a,b)=>rank(a)-rank(b)).slice(0,3)
+    output.push('先核对 '+first.map(p=>p.repo+'#'+p.number+' '+p.state+' '+p.relation).join('，')+(w.related.length>3?'，另有 '+(w.related.length-3)+' 项':''))
+  }
   if (w?.paths.length) output.push('候选路径（未验证） '+w.paths.slice(0,3).map(p=>p.slice(0,90)).join('、'))
   else output.push('尚未确认代码入口。')
   if (r.label.applies) output.push('当前标签触发 AI 限制。停止生成并由人核对范围。')

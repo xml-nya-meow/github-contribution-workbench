@@ -2,7 +2,7 @@ import {decide,choices,changes,brief} from './core/decision.mjs'
 import {actions,effects} from './core/policy.mjs'
 
 const states = {open:'开放',closed:'已关闭',merged:'已合并'}
-const relations = {closing:'有关闭意向',mention:'仅提及',reference:'时间线关联'}
+const relations = {closing:'有关闭意向',mention:'仅提及',reference:'时间线关联',unverified:'目标分支待核'}
 const names = {agents:'代理说明',guide:'贡献指南',policy:'政策文档',issueTemplate:'Issue 模板',pullTemplate:'PR 模板',readme:'项目说明',license:'许可证',conduct:'行为准则'}
 const date = value => value ? new Date(value).toLocaleString('zh-CN',{hour12:false}) : '未知'
 const from = text => String(text).replace(/[\u202a-\u202e\u2066-\u2069]/g,'')
@@ -149,11 +149,13 @@ export function render(s,start,reset) {
   }
   if (start!==s) {
     const diff=changes(start,s)
-    const box=fold(diff.length?'与起始快照相比 · '+diff.length+' 处变化':'已核对的字段未见变化','card',!!diff.length)
+    const confirmed=diff.filter(d=>!d.unverified).length
+    const pending=diff.length-confirmed
+    const box=fold(diff.length?'与起始快照相比 · '+confirmed+' 处变化'+(pending?'，'+pending+' 项待核':''):'已核对的字段未见变化','card',!!diff.length)
     box.append(el('p','起始 '+date(start.at),'meta'))
     for (const d of diff) {
       const item=row()
-      item.append(el('strong',d.key),el('p',d.from+' → '+d.to,'muted'))
+      item.append(el('strong',d.key),el('p',d.unverified?'核对不完整，暂不判断变化。起始记录 · '+d.from:d.from+' → '+d.to,'muted'))
       box.append(item)
     }
     if (s.gaps.length) box.append(el('p','有缺口的字段可能只是本次未能读取，请查看起始证据。','warn'))

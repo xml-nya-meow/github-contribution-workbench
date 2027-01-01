@@ -38,6 +38,11 @@ async function getWork(client, target, branch, now) {
   }
   const work = analyzeWork({repo,branch,item,timeline,search,pulls,now})
   if (work.kind!==kind) throw new Error('页面类型不一致')
+  for (const pr of work.related) {
+    if (pr.repo.toLowerCase()===repo.toLowerCase() && !pulls.some(row=>row.number===pr.number && row.base?.ref)) {
+      pr.relation='unverified'
+    }
+  }
   work.summary = (item.body || '').replace(/<!--[\s\S]*?(?:-->|$)/g,'').trim().slice(0,650)
   return work
 }
