@@ -1,0 +1,51 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {scan} from '../extension/core/scan.mjs'
+
+const sha='b'.repeat(40)
+const url='https://github.com/a/b/issues/4'
+const meta={full_name:'a/b',private:false,default_branch:'main'}
+const item={number:4,title:'A test',state:'open',labels:[],assignees:[]}
+function server({limited=false,hidden=false,page=0}={}) {
+  return async (path,opts)=>{
+    const p=new URL(path).pathname
+    assert.equal(opts.method,'GET')
+    if (p==='/repos/a/b') return Response.json({...meta,private:hidden})
+    if (p.endsWith('/issues/4')) return Response.json({...item,state:page ? 'closed' : 'open'})
+    if (p.endsWith('/timeline')) return Response.json([])
+    if (p==='/search/issues') return limited ? new Response('',{status:429}) : Response.json({items:[{number:7,pull_request:{},state:'open'}]})
+    if (p.endsWith('/pulls/7')) return Response.json({...item,number:7,base:{ref:'main'},body:'Closes #4',state:page?'closed':'open',merged:!!page})
+    if (p==='/repos/a/.github/commits') return new Response('',{status:404})
+    if (p.endsWith('/commits')) return Response.json([{sha}])
+    if (p.includes('/git/trees/')) return Response.json({tree:[{path:'AGENTS.md',type:'blob'}]})
+    if (p.endsWith('AGENTS.md')) return new Response('Agents must not post comments.')
+    throw new Error('Unexpected '+path)
+  }
+}
+test('fresh work and PR details on every scan, immutable files reused',async()=>{
+  const cache=new Map()
+  for (const page of [0,1]) {
+    const s=await scan(url,{cache,fetcher:server({page})})
+    assert.deepEqual(s.gaps,[])
+    assert.equal(s.rules.posting.status,'forbid')
+    assert.equal(s.work.related[0].state,page ? 'merged':'open')
+    assert.equal(s.work.state,page ? 'closed':'open')
+    assert.equal(s.metrics.raw,page ? 0 : 1)
+    assert.equal(s.metrics.search,1)
+    assert.equal(s.profile.files[0].text,undefined)
+  }
+})
+test('limited search preserves positive evidence and exposes the missing check',async()=>{
+  const s=await scan(url,{fetcher:server({limited:true})})
+  assert.equal(s.work.state,'open')
+  assert.equal(s.rules.posting.status,'forbid')
+  assert.match(s.gaps[0],/PR 正文检索.*429/)
+})
+test('reject unsupported or non-public targets before further access',async()=>{
+  await assert.rejects(()=>scan('https://other.invalid/a/b'),/GitHub/)
+  await assert.rejects(()=>scan(url,{fetcher:server({hidden:true})}),/公开仓库/)
+  const s=await scan('https://github.com/a/b/pull/7',{fetcher:server()})
+  assert.equal(s.work.kind,'pull')
+  assert.equal(s.metrics.search,0)
+  assert.equal(s.work.related.length,0)
+})
