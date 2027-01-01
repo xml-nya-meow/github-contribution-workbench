@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub 贡献工作台</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header>
+  <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#0b5556"/><path d="M11 10v16m1-6c0-5 12-1 12-9" stroke="#fbfbf4" stroke-width="2.4" fill="none"/><g fill="#b8f0d6"><circle cx="11" cy="10" r="3.3"/><circle cx="11" cy="26" r="3.3"/><circle cx="24" cy="10" r="3.3"/></g></svg>
+  <div><h1>贡献工作台</h1><p>GITHUB · WORKBENCH</p></div>
+  <span class="badge">只读</span>
+</header>
+<main>
+  <form id="target">
+    <div class="line"><span id="type" class="eyebrow">当前页面</span><button type="button" class="link" id="follow">跟随当前页</button></div>
+    <p id="repo">识别页面中…</p>
+    <details id="options">
+      <summary id="scopeLabel">指定链接或代码目录</summary>
+      <label>公开 GitHub 链接<input id="url" type="url" autocomplete="off" placeholder="https://github.com/owner/repo/issues/1"></label>
+      <label>代码目录（可选）<input id="scope" placeholder="例如 src/core" autocomplete="off"></label>
+      <p class="muted">按仓库根目录及所选目录的上级逐层查找 AGENTS.md。</p>
+    </details>
+    <button id="run" type="submit">检查贡献条件</button>
+  </form>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div id="result"></div>
+</main>
+<footer>
+  <p>只在点击检查时匿名读取公开数据。历史与缓存随侧栏关闭清除。不会发消息、认领或上传内容。</p>
+  <p>规则按有限模式识别，请核对原文。检索不到的工作仍可能存在。</p>
+  <a href="https://github.com/xml-nya-meow/github-contribution-workbench/blob/main/docs/zh.md" target="_blank" rel="noreferrer">使用说明与限制 ↗</a>
+</footer>
+<script src="panel.mjs" type="module"></script>
+</body></html>

@@ -1,0 +1,172 @@
+import {decide,choices,changes,brief} from './core/decision.mjs'
+import {actions,effects} from './core/policy.mjs'
+
+const states = {open:'开放',closed:'已关闭',merged:'已合并'}
+const relations = {closing:'有关闭意向',mention:'仅提及',reference:'时间线关联'}
+const names = {agents:'代理说明',guide:'贡献指南',policy:'政策文档',issueTemplate:'Issue 模板',pullTemplate:'PR 模板',readme:'项目说明',license:'许可证',conduct:'行为准则'}
+const date = value => value ? new Date(value).toLocaleString('zh-CN',{hour12:false}) : '未知'
+const from = text => String(text).replace(/[\u202a-\u202e\u2066-\u2069]/g,'')
+
+function el(tag,text,style) {
+  const node=document.createElement(tag)
+  if (text!==undefined) node.textContent=from(text)
+  if (style) node.className=style
+  return node
+}
+function link(text,url) {
+  const a=el('a',text+' ↗')
+  if (new URL(url).origin!=='https://github.com') return el('span',text)
+  a.href=url
+  a.rel='noopener noreferrer'
+  a.target='_blank'
+  return a
+}
+function fold(title,style='card',open=false) {
+  const node=el('details',undefined,style)
+  node.append(el('summary',title))
+  node.open=open
+  return node
+}
+const row=()=>el('div',undefined,'row')
+function task(s) {
+  const w=s.work, box=el('section',undefined,'card')
+  if (!w) {
+    box.append(el('h2','项目概况'),el('p',s.project.description || '公开说明未提供。','meta'),
+      link('查看仓库','https://github.com/'+s.target.repo))
+    return box
+  }
+  box.append(link((w.kind==='pull'?'PR':'Issue')+' #'+w.number+' · '+states[w.state]+(w.draft?' · 草稿':'')+(w.locked?' · 已锁定':''),s.target.url),
+    el('p',w.title,'task-title'),el('p','更新于 '+date(w.updatedAt),'meta'))
+  if (w.summary) {
+    const detail=fold('查看正文节选','row')
+    detail.append(el('p',w.summary,'excerpt'))
+    box.append(detail)
+  }
+  const state=row()
+  state.append(el('p','分配 · '+(w.assignees.join('、')||'未显示负责人')),
+    el('p','标签 · '+(w.labels.join(' · ')||'未显示'),'muted'))
+  if (w.reason) state.append(el('p','状态原因 · '+w.reason,'muted'))
+  box.append(state)
+  const prs=row()
+  prs.append(el('h2','相关 PR · '+w.related.length))
+  for (const p of w.related) {
+    const entry=el('p')
+    entry.append(link((p.repo.toLowerCase()===s.target.repo.toLowerCase() ? '' : p.repo)+'#'+p.number,p.url),
+      el('span',states[p.state]+' · '+relations[p.relation],'chip'+(p.relation==='closing'?' warn':'')))
+    prs.append(entry)
+  }
+  prs.append(el('p',w.related.length?'关闭意向根据 PR 正文和默认分支推断，请核实实际覆盖范围。':'在已读取的数据中未识别关联 PR，搜索可能遗漏。','footnote'))
+  box.append(prs)
+  if (w.claims.length || w.commits.length || w.paths.length) {
+    const leads=fold('认领、提交与代码线索','row',w.claims.some(c=>!c.stale))
+    for (const c of w.claims) leads.append(link((c.stale?'较早意向（30 天以上）':'认领意向')+' · '+date(c.at),c.url),el('br'))
+    for (const c of w.commits) leads.append(link('关联提交 '+c.sha.slice(0,9),c.url),el('br'))
+    for (const path of w.paths) leads.append(el('p','待核路径 · '+path,'muted'))
+    box.append(leads)
+  }
+  return box
+}
+function rules(s) {
+  const entries=Object.entries(s.rules).filter(([,r])=>r.status!=='unknown')
+  const box=fold('协作规则 · '+entries.length+' 项有线索','card',true)
+  box.append(el('p','匹配结果需要结合原文中的条件、例外和适用对象判断。','meta'))
+  for (const [key,rule] of entries) {
+    const item=fold(actions[key],'row',rule.status==='conflict'||rule.applies)
+    const status=key==='label' ? rule.applies ? '标签匹配' : '按标签判断' : effects[rule.status]
+    item.firstChild.append(el('span',status,'chip'+(['conflict','forbid'].includes(rule.status)?' warn':'')))
+    if (key==='label') item.append(el('p','good first issue · '+(rule.evidence[0].condition==='content'?'禁止 AI 生成内容':'禁止用 AI 修复此类任务'),'muted'))
+    for (const evidence of rule.evidence) {
+      item.append(el('p',effects[evidence.effect]+' · '+(evidence.scope||'仓库范围'),'footnote'),
+        link(evidence.file+' L'+evidence.line,evidence.url),el('blockquote',evidence.quote))
+    }
+    box.append(item)
+  }
+  const unknown=Object.entries(s.rules).filter(([,r])=>r.status==='unknown').map(([key])=>actions[key])
+  if (unknown.length) box.append(el('p','未识别明确规则 · '+unknown.join('、')+'。不能由此推定允许或禁止。','footnote'))
+  return box
+}
+function sources(s) {
+  const box=fold('来源与版本 · '+s.profile.files.length+' 个文件')
+  const {repo}=s.target, p=s.project, f=s.profile
+  box.append(el('p',p.description||'未提供项目描述'),el('p','默认分支 '+p.branch+' · 许可 '+(p.license||'未知'),'meta'),
+    el('p','仓库最近推送 '+date(p.pushedAt),'muted'))
+  if (f.rev) box.append(link('项目快照 '+f.rev.slice(0,9),'https://github.com/'+repo+'/commit/'+f.rev))
+  box.append(el('p','读取时间 '+date(s.at)+'。版本日期对应仓库提交，单文件修改时间请查原文历史。','meta'))
+  for (const file of f.files) {
+    const item=row()
+    const origin=file.inherited ? '账户默认 '+file.repo : file.scope ? '目录 '+file.scope : '本仓'
+    item.append(el('p',names[file.type]+' · '+origin+' · '+file.rev.slice(0,7),'muted'),link(file.path,file.url))
+    if (file.via) item.append(el('p','来自 '+file.via,'muted'))
+    if (!file.read) item.append(el('p','仅列出文件，未分析正文','muted'))
+    box.append(item)
+  }
+  return box
+}
+function handoff(s) {
+  const box=fold('给 Codex 的摘要')
+  const label=el('label','本次目标（仅在本地填写）')
+  const input=el('input')
+  input.maxLength=200
+  input.placeholder='例如：复现空列表导出失败'
+  label.append(input)
+  const output=el('textarea')
+  output.readOnly=true
+  output.rows=9
+  output.setAttribute('aria-label','摘要预览')
+  const copy=el('button','复制摘要')
+  const status=el('p','','muted')
+  status.setAttribute('role','status')
+  function update() {
+    output.value=brief(s,input.value)
+    status.textContent=output.value.length+' 字符 · 不含任务正文和原文指令'
+  }
+  input.addEventListener('input',update)
+  copy.addEventListener('click',async()=>{
+    try { await navigator.clipboard.writeText(output.value); status.textContent='摘要已复制' }
+    catch { output.select(); status.textContent='已选中摘要，请手动复制' }
+  })
+  update()
+  box.append(label,output,copy,status)
+  return box
+}
+export function render(s,start,reset) {
+  const fragment=document.createDocumentFragment()
+  const {choice,reasons}=decide(s)
+  const hero=el('section',undefined,'card hero '+choice)
+  hero.append(el('h2',choices[choice]))
+  for (const reason of reasons.slice(0,2)) hero.append(el('p',reason))
+  if (reasons.length>2) {
+    const more=fold('其他线索 · '+(reasons.length-2),'more')
+    for (const reason of reasons.slice(2)) more.append(el('p',reason))
+    hero.append(more)
+  }
+  fragment.append(hero)
+  if (s.gaps.length) {
+    const gaps=fold('未核对 · '+s.gaps.length+' 项','card alert',true)
+    for (const gap of s.gaps) gaps.append(el('p',gap))
+    fragment.append(gaps)
+  }
+  if (start!==s) {
+    const diff=changes(start,s)
+    const box=fold(diff.length?'与起始快照相比 · '+diff.length+' 处变化':'已核对的字段未见变化','card',!!diff.length)
+    box.append(el('p','起始 '+date(start.at),'meta'))
+    for (const d of diff) {
+      const item=row()
+      item.append(el('strong',d.key),el('p',d.from+' → '+d.to,'muted'))
+      box.append(item)
+    }
+    if (s.gaps.length) box.append(el('p','有缺口的字段可能只是本次未能读取，请查看起始证据。','warn'))
+    const original=fold('查看起始证据','row')
+    original.append(task(start),rules(start),sources(start))
+    box.append(original)
+    const button=el('button','将本次结果设为起点')
+    button.onclick=reset
+    box.append(button)
+    fragment.append(box)
+  }
+  fragment.append(task(s),rules(s),sources(s),handoff(s))
+  const m=s.metrics
+  fragment.append(el('p','本次请求 · API '+m.api+' / 搜索 '+m.search+' / 原文 '+m.raw+' · 复用 '+m.reused+' · '+(m.ms/1000).toFixed(1)+' 秒','small'))
+  if (m.remaining.api!==undefined) fragment.append(el('p','本次响应显示 API 剩余 '+m.remaining.api+(m.remaining.search!==undefined?' · 搜索剩余 '+m.remaining.search:''),'small'))
+  return fragment
+}

@@ -12,8 +12,10 @@ export function decide({project,work:w,gaps,rules:r}) {
     if (w.state!=='open') hold.push(w.state==='merged' ? '此 PR 已合并。' :
       w.reason==='not_planned' ? '此任务已关闭，原因为不在计划内。' : '此项已关闭，请先确认是否仍有未覆盖的需求。')
     if (w.locked) hold.push('讨论已锁定。查看项目指定的沟通渠道。')
-    const active=w.related.filter(p=>p.relation==='closing' && p.state!=='closed')
-    if (active.length) hold.push('PR '+active.map(p=>'#'+p.number).join('、')+' 表明有解决此问题的意图。先比对实现范围。')
+    for (const [state,reason] of [['merged','已合并，请先检查已有修复。'],['open','正在尝试解决此问题。先比对实现范围。']]) {
+      const active=w.related.filter(p=>p.relation==='closing' && p.state===state)
+      if (active.length) hold.push('PR '+active.map(p=>'#'+p.number).join('、')+' '+reason)
+    }
     if (w.kind==='pull') research.push('这是已有的改动。先核对 PR 的目标、讨论和测试记录。')
     if (w.assignees.length) ask.push('已有人获分配。若你并非负责人，先确认分工。')
     if (w.claims.some(c=>!c.stale)) ask.push('近期有认领意向，先查看后续讨论。')

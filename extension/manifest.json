@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Contribution Workbench",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "description": "在 GitHub 贡献前核对项目规则、Issue 分工与相关 PR。匿名只读，提交前可复查变化。",
+  "permissions": ["sidePanel"],
+  "host_permissions": ["https://github.com/*", "https://api.github.com/*", "https://raw.githubusercontent.com/*"],
+  "action": { "default_title": "打开贡献工作台" },
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "panel.html" }
+}
