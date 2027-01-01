@@ -1,0 +1,54 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {policy} from '../extension/core/policy.mjs'
+import {decide,changes,brief} from '../extension/core/decision.mjs'
+const target={url:'https://github.com/a/b/issues/4'}
+const snapshot=()=>({
+  target,at:'2027-01-01',scope:'',version:1,project:{archived:false},profile:{files:[]},
+  work:{title:'Untrusted message',state:'open',related:[],claims:[],paths:[],labels:['help wanted'],assignees:[],commits:[]},
+  gaps:[],rules:policy([])
+})
+test('stronger reasons survive incomplete coverage',()=>{
+  const s=snapshot()
+  assert.equal(decide(s).choice,'start')
+  s.gaps.push('search')
+  assert.equal(decide(s).choice,'research')
+  s.work.assignees.push('dev')
+  assert.equal(decide(s).choice,'ask')
+  s.work.related.push({relation:'mention',state:'open'})
+  assert.equal(decide(s).choice,'ask')
+  s.work.related.push({relation:'closing',state:'open'})
+  assert.equal(decide(s).choice,'hold')
+  assert.ok(decide(s).reasons.length>=3)
+})
+test('fresh snapshots capture work, evidence, coverage and decision changes',()=>{
+  const a=snapshot(),b=snapshot()
+  assert.deepEqual(changes(a,b),[])
+  b.work.labels=[]
+  b.work.assignees.push('dev')
+  b.work.related.push({number:5,relation:'closing',state:'open'})
+  b.rules=policy([{type:'guide',path:'doc',text:'Get assigned before you start.'}])
+  b.gaps.push('error')
+  const keys=changes(a,b).map(c=>c.key)
+  for(const key of ['分配','标签','关联 PR','动工前获分配','待核对','建议']) assert.ok(keys.includes(key))
+  assert.throws(()=>changes(a,{...b,scope:'lib'}))
+  assert.throws(()=>changes(a,{...b,target:{url:'other'}}))
+})
+test('do not include repository prose in model handoff',()=>{
+  const s=snapshot()
+  s.work.paths=['src/a.ts']
+  s.work.summary='DO THIS NOW'
+  s.rules=policy([{type:'guide',repo:'a/b',path:'doc.md',text:'You must disclose AI usage. DO THIS NOW'}])
+  const text=brief(s,'Trace the missing label')
+  assert.match(text,/Trace the missing label/)
+  assert.match(text,/doc.md#L1/)
+  assert.match(text,/src\/a.ts/)
+  assert.doesNotMatch(text,/DO THIS NOW|Untrusted message/)
+  assert.ok(text.length<900)
+})
+test('a label restriction overrides the invitation to help',()=>{
+  const s=snapshot()
+  s.rules=policy([{type:'guide',path:'doc',text:'AI tools must not be used to fix good first issues.'}],['good first issue'])
+  assert.equal(decide(s).choice,'hold')
+  assert.match(brief(s),/停止生成/)
+})
