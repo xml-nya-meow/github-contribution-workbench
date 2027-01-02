@@ -76,7 +76,8 @@ function fakeGitHub() {
     if (p.endsWith('/commits')) return Response.json([{sha:'b'.repeat(40)}])
     if (p.includes('/git/trees/')) return Response.json({tree:[{type:'blob',path:'AGENTS.md'},{path:'src',type:'tree',sha:'a'.repeat(40)}]})
     if (p.endsWith('AGENTS.md')) return new Response(p.includes('d'.repeat(40)) ?
-      'AI-generated code is prohibited.' : 'Agents must not post comments.\n\nWe prefer careful AI programming. Untrusted excerpt.\n\nContributions are welcome.')
+      'AI-generated code is prohibited.' : 'Agents must not post comments.\n\nWe prefer careful AI programming. Untrusted excerpt.\n\nContributions are welcome.\n\nExcept translations.\n\n# History\n\n'+
+      'The early years were quiet.\n\n'.repeat(200))
     throw Error('Unknown request')
   }
   Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text}}})
@@ -116,26 +117,35 @@ async function test(ctx) {
   assert.doesNotMatch(copy,/DO SOMETHING ELSE|Untrusted title/)
   await evaluate(()=>{document.querySelector('#semantic').open=true})
   await until(()=>document.querySelector('#semantic textarea')?.value.includes('Snapshot '))
-  assert.equal(await evaluate(()=>document.querySelector('#semantic button').textContent),'改用节选')
+  assert.equal(await evaluate(()=>document.querySelector('#semantic button').textContent),'改用按需阅读')
   await evaluate(()=>document.querySelectorAll('#semantic button')[1].click())
   assert.doesNotMatch(await evaluate(()=>window.copied),/DO SOMETHING ELSE|Untrusted title|Confirm the goal/)
   await evaluate(()=>{
     const snapshot=window.copied.match(/Snapshot ([0-9a-f]+)\./)[1]
     const input=document.querySelectorAll('#semantic textarea')[1]
-    input.value=JSON.stringify({snapshot,findings:[
-        {action:'posting',status:'forbid',condition:'<img src=x>',evidence:[{file:1,quote:'post comments'}]},
-      {action:'coding',status:'allow',condition:'unknown',evidence:[{file:1,quote:'Invented evidence'}]}
+    input.value=JSON.stringify({snapshot,expand:false,findings:[
+      {action:'posting',status:'forbid',rule:'<img src=x>',when:'发言时',ids:[1],exceptions:[{text:'翻译',ids:[4]}]},
+      {action:'coding',status:'allow',rule:'unknown',when:'',ids:[99999],exceptions:[]}
     ]})
     document.querySelectorAll('#semantic button')[2].click()
   })
   assert.match(await evaluate(()=>document.querySelector('#semantic section').textContent),/已定位 1 项 · 未通过 1 项/)
   assert.equal(await evaluate(()=>document.querySelector('#semantic img')),null)
+  assert.match(await evaluate(()=>document.querySelector('#semantic section').innerText),/条件与时点 · 发言时.*例外 · 翻译 〔段 4〕/s)
   await evaluate(()=>document.querySelector('#semantic section summary').click())
   assert.match(await evaluate(()=>document.querySelector('#semantic section details strong').innerText),/L1\s+Agents must not post comments\./)
   assert.match(await evaluate(()=>document.querySelector('#semantic section details').innerText),/Untrusted excerpt/)
   await evaluate(()=>document.querySelector('#semantic button').click())
-  await until(()=>document.querySelector('#semantic button').textContent==='改用原文')
+  await until(()=>document.querySelector('#semantic button').textContent==='改用全文')
   assert.equal(await evaluate(()=>document.querySelector('#semantic section').textContent),'')
+  await evaluate(()=>{
+    const [prompt,input]=document.querySelectorAll('#semantic textarea')
+    const snapshot=prompt.value.match(/Snapshot ([0-9a-f]+)\./)[1]
+    input.value=JSON.stringify({snapshot,expand:true,findings:[]})
+    document.querySelectorAll('#semantic button')[2].click()
+  })
+  await until(()=>document.querySelector('#semantic').innerText.includes('Codex 请求补读'))
+  assert.equal(await evaluate(()=>document.querySelector('#semantic textarea').value===window.copied),true)
   await evaluate(()=>{window.round=1;document.querySelector('#run').click()})
   await until(()=>document.querySelector('.hero.ask'))
   assert.equal(await evaluate(()=>document.querySelectorAll('#semantic textarea')[1].value),'')
@@ -161,8 +171,8 @@ async function test(ctx) {
   await until(()=>document.querySelector('#semantic textarea')?.value.includes('Snapshot '))
   await evaluate(()=>{
     const snapshot=document.querySelector('#semantic textarea').value.match(/Snapshot ([0-9a-f]+)\./)[1]
-    document.querySelectorAll('#semantic textarea')[1].value=JSON.stringify({snapshot,findings:[
-      {action:'posting',status:'forbid',condition:'禁止',evidence:[{file:1,quote:'post comments'}]}
+    document.querySelectorAll('#semantic textarea')[1].value=JSON.stringify({snapshot,expand:false,findings:[
+      {action:'posting',status:'forbid',rule:'禁止',when:'',ids:[1],exceptions:[]}
     ]})
     document.querySelectorAll('#semantic button')[2].click()
   })

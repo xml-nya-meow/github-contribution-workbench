@@ -1,9 +1,8 @@
 import {decide,choices,changes,brief,displayEffect} from './core/decision.mjs'
 import {actions} from './core/policy.mjs'
-import {reading} from './core/reading.mjs'
-import {verify} from './core/semantic.mjs'
+import {makeReading,inspect} from './core/demand.mjs'
+import {checkJudgment,savedJudgment} from './core/judgment.mjs'
 import {nearby} from './core/support.mjs'
-import {remember,recall} from './core/reuse.mjs'
 
 const states = {open:'开放',closed:'已关闭',merged:'已合并'}
 const relations = {closing:'有关闭意向',mention:'仅提及',reference:'时间线关联',unverified:'目标分支待核'}
@@ -166,20 +165,20 @@ function reviewPanel(entry) {
   prompt.rows=6
   prompt.readOnly=true
   prompt.setAttribute('aria-label','规则阅读材料')
-  const toggle=el('button','改用节选','link')
+  const toggle=el('button','改用按需阅读','link')
   const copy=el('button','复制阅读材料')
   const answer=el('textarea')
   answer.rows=4
   answer.maxLength=64000
   answer.placeholder='粘贴 Codex 返回的 JSON'
   answer.setAttribute('aria-label','Codex 返回的 JSON')
-  const check=el('button','核对引文与版本')
+  const check=el('button','核对段落与版本')
   const reuse=el('button','重新定位上次引文','link')
   reuse.hidden=true
   const results=el('section')
   results.setAttribute('aria-live','polite')
   let packet,mode='full'
-  async function build() {
+  async function build(expanded=false) {
     packet=null
     reuse.hidden=true
     toggle.disabled=copy.disabled=check.disabled=true
@@ -187,18 +186,19 @@ function reviewPanel(entry) {
     answer.value=prompt.value=''
     copy.textContent='复制阅读材料'
     try {
-      packet=await reading(entry.sources,mode)
+      packet=await makeReading(entry.sources,mode)
       reuse.hidden=packet.snapshot!==entry.previousReading?.snapshot
       prompt.value=packet.prompt
-      status.textContent='提供 '+packet.included+' / '+packet.total+' 行 · '+prompt.value.length+' 字符'+
-        (packet.included<packet.total?' · 节选可能缺少条件和例外，请用全文核实':' · 已读文件全文')
+      status.textContent=(expanded?'Codex 请求补读。请重新复制全文并粘贴新回答。':'')+
+        '提供 '+packet.byId.size+' 段 · '+packet.included+' / '+packet.total+' 行正文 · '+prompt.value.length+' 字符'+
+        (packet.included<packet.total?' · 按需阅读可能漏掉限制和例外':' · 已读文件全文')
       copy.disabled=check.disabled=false
     } catch { status.textContent='无法生成阅读材料，请核对来源或切换全文。' }
-    toggle.textContent=mode==='compact'?'改用原文':'改用节选'
+    toggle.textContent=mode==='demand'?'改用全文':'改用按需阅读'
     toggle.disabled=false
   }
   box.ontoggle=()=>{if (box.open && !packet && !toggle.disabled) build()}
-  toggle.onclick=()=>{mode=mode==='compact'?'full':'compact';build()}
+  toggle.onclick=()=>{mode=mode==='demand'?'full':'demand';build()}
   copy.onclick=async()=>{
     try {await navigator.clipboard.writeText(prompt.value);copy.textContent='已复制，可再次复制'}
     catch {prompt.select();copy.textContent='已选中，请手动复制'}
@@ -207,20 +207,28 @@ function reviewPanel(entry) {
   function showReading(previous) {
     results.replaceChildren()
     try {
-      const report=previous?recall(packet,entry.previousReading):verify(packet,JSON.parse(answer.value))
-      if (!report) throw Error('Changed sources')
+      const report=previous?checkJudgment(packet,entry.previousReading):inspect(packet,JSON.parse(answer.value))
+      if (!report) {
+        mode='full'
+        build(true)
+        return
+      }
       if (previous) {
         answer.value=''
         results.append(el('p','已重新定位上次引文。沿用原有判断及其局限，未再次调用模型。请另看最新任务状态。','warn'))
       } else {
-        entry.previousReading=remember(report)
+        entry.previousReading=savedJudgment(report)
         reuse.hidden=true
       }
       results.append(el('p','已定位 '+report.accepted.length+' 项 · 未通过 '+report.rejected.length+' 项','meta'),
         el('p','以下是模型判断。原句可定位，仍需核实语义、范围与例外。结果不会覆盖上方建议。','warn'))
       for (const item of report.accepted) {
         const block=row()
-        block.append(el('strong',actions[item.action]+' · '+displayEffect(item.action,item.status)),el('p',item.condition))
+          block.append(el('strong',actions[item.action]+' · '+displayEffect(item.action,item.status)),el('p',item.rule))
+          if (item.when) block.append(el('p','条件与时点 · '+item.when))
+          for (const ex of item.exceptions) {
+            block.append(el('p','例外 · '+ex.text+' 〔段 '+ex.ids.join('、')+'〕','warn'))
+          }
           for (const src of item.evidence) {
             const context=fold('核对前后文','row')
             for (const [n,text] of nearby(entry.sources,src)) {
@@ -232,12 +240,12 @@ function reviewPanel(entry) {
               context.append(p)
             }
             const range=' L'+src.line+(src.line===src.end?'':'–'+src.end)
-            block.append(link(src.path+range,src.url),el('blockquote',src.quote),context)
+            block.append(link('段 '+src.id+' · '+src.path+range,src.url),el('blockquote',src.quote),context)
           }
         results.append(block)
       }
       for (const rejected of report.rejected) {
-        const reasons={duplicate:'重复结论',unmatched:'引文缺失、相同原句多处出现或超出选文',shape:'格式不符',conflict:'缺少不同出处'}
+          const reasons={duplicate:'重复结论',unmatched:'段落未提供、编号无效或属于代码示例',shape:'格式或条件不完整',conflict:'缺少不同出处'}
         results.append(el('p',(actions[rejected.action]||'未知操作')+' · '+reasons[rejected.reason],'warn'))
       }
       if (report.unknown.length) results.append(el('p','未确认 · '+report.unknown.map(k=>actions[k]).join('、'),'muted'))
