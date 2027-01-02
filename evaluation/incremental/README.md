@@ -1,5 +1,7 @@
 # Does an incremental reading save time across issues?
 
+See the [follow-up on six new projects](../continued/README.md) for a separate test where both methods kept one conversation and every on-demand opening was shorter.
+
 **Only the cumulative input was consistently smaller across three issues.** In a new 12-project comparison, the workbench used 52.6% fewer input tokens and 37.4% more uncached input tokens than keeping the complete guides in one Codex conversation. Total time increased 2.5%. Both approaches missed material conditions. Keep full text as the default.
 
 The distinction matters for the first visit. Four projects actually had a shorter opening prompt. Every one prompted a second inference for missing passages, and every one took longer to read. Those four lost three strictly supported policy results overall. Eight other projects received full text from the beginning.
