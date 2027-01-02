@@ -22,7 +22,7 @@ export function visibleLines(text) {
 }
 
 export const policyName=/^(?:ai|llm|generative[-_]?ai|(?:ai|llm)(?:[-_]?tool)?[-_]?(?:policy|usage|guidelines|contributions?|rules)|(?:developer|contribution)[-_]?(?:policy|rules)|(?:using[-_])?(?:ai|llm)[-_]tools?)\.(?:md|rst|txt)$/i
-const guideName=/^(?:contribut(?:e|ing|or[-_]?guide|ion[-_]?(?:rules|guidelines))|submitting[-_]?(?:patches|pull[-_]?requests)|code[-_]changes)\.(?:md|rst|txt)$/i
+const guideName=/^(?:contribut(?:e|ing|or[-_]?guide|ion[-_]?(?:rules|guidelines))|submitting[-_]?(?:patches|pull[-_]?requests)|code[-_]changes|pr[-_]guide(?:[-_]authors)?|pull[-_]requests|work[-_]on[-_]issue)\.(?:md|rst|txt)$/i
 const isGuide=path=>policyName.test(path.split('/').at(-1)) || guideName.test(path.split('/').at(-1))
 const relevant=/\b(?:ai|llm|developer|contribut\w*)\b[\s_-]*(?:tool|policy|policies|guide|rules|docs|documentation)|contribut(?:ing|e)(?:\b|[_.])/i
 
@@ -41,8 +41,9 @@ function resolveLocal(dir,path) {
 
 // A document can suggest another local path. Only a fetch at the same
 // commit can establish that the file actually exists. Never request its URL.
-export function references(file) {
+export function references(file,inventory=[]) {
   const paths=new Set(),outside=new Map()
+  const sections=new Set()
   const dir=file.path.split('/').slice(0,-1)
   const lines=visibleLines(file.text)
   function add(path,base=dir) {
@@ -63,7 +64,23 @@ export function references(file) {
       add(blob[3],[])
       return
     }
-    if (!relevant.test(label+' '+url.pathname+' '+url.hostname) && !isGuide(url.pathname)) return
+    const route=url.pathname.match(/\/(contribute|contributing|devel|development)(?:\/([\w-]+)(?:\.html?)?)?\/?$/)
+    const names=file.repo.toLowerCase().split('/')
+    const matchesProject=url.hostname.split('.').some(seg=>seg.length>2 && names.includes(seg))
+    if (matchesProject && route && !file.inherited && ['guide','policy'].includes(file.type)) {
+      // A published route can identify a section, never the contents of a policy.
+      // Match only a checked-in guide in that exact documentation section.
+      const [,section,slug='index']=route
+      if (slug==='index' || isGuide(slug+'.md')) {
+        sections.add(section)
+        for (const item of inventory) {
+          const m=item.match(/^docs?\/(?:(?:src|source)\/)?([\w-]+)\/([\w-]+)\.(md|rst|txt)$/)
+          if (!m || m[1]!==section || !isGuide(item)) continue
+          if (m[2]===slug || slug==='index' && /^(?:contribute|contributing)$/.test(m[2])) add(item,[])
+        }
+      }
+    }
+    if (!relevant.test(label+' '+url.pathname+' '+url.hostname) && !isGuide(url.pathname) && !(matchesProject && route)) return
     // Some documentation sites publish /docs/Guide.html from a checked-in
     // <owner>/docs/Guide.md. Try that local candidate only for matching hosts.
     const owner=file.repo.split('/')[0].toLowerCase()
@@ -75,7 +92,8 @@ export function references(file) {
   }
   let toc=false
   for (const [i,raw] of lines.entries()) {
-    const line=raw.slice(0,3500)
+    // A badge's image is not a policy source. Keep its outer link and label.
+    const line=raw.slice(0,3500).replace(/!\[([^\]]*)\]\([^)\n]+\)/g,'$1')
     if (/^>/.test(line.trim())) continue
     if (/^\.\.\s+toctree::/.test(line)) toc=true
     else if (/^\S/.test(line)) toc=false
@@ -88,5 +106,5 @@ export function references(file) {
     }
     for (const m of line.matchAll(/(?:^|[\s<])(https:\/\/[^\s<>()\x60]+)/g)) consider(m[1].replace(/[.,]+$/,''),'',i+1)
   }
-  return {paths:[...paths],outside:[...outside.values()]}
+  return {paths:[...paths],outside:[...outside.values()],sections:[...sections]}
 }

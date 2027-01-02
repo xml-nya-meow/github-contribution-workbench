@@ -65,7 +65,7 @@ for (const sample of references) {
   for (const path of reachable) {
     const file=docs.find(d=>d.path===path)
     if (!file) continue
-    for (const linked of links(file)) if (!reachable.has(linked) && extras++<4) reachable.add(linked)
+    for (const linked of links(file,files)) if (!reachable.has(linked) && extras++<4) reachable.add(linked)
   }
   const hit=docs.filter(d=>reachable.has(d.path))
   routes.push({repo,files:files.length,unreached:files.filter(f=>!reachable.has(f))})

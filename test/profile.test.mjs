@@ -68,3 +68,36 @@ test('preserve a clear reason for limits, large documents and cancellation',asyn
   const stop=publicClient({signal})
   await assert.rejects(()=>stop.check('X',()=>stop.read('repos/a/b')), {name:'AbortError'})
 })
+test('published routes locate pinned local sources without reading the website',async()=>{
+  const cache=new Map()
+  const page='[Contribution guide](https://docs.widget.example/latest/contribute/contributing.html)'
+  const hidden='doc/contribute/contributing.md'
+  const other='doc/contribute/ai-policy.md'
+  const blob=path=>({type:'blob',path})
+  const tree=(path,sha)=>({type:'tree',path,sha})
+  const section='c'.repeat(40)
+  const fetcher=async url=>{
+    if (url.includes('/.github/commits?')) return new Response('',{status:404})
+    if (url.endsWith('trees/'+sha)) return Response.json({tree:[tree('doc',org),blob('CONTRIBUTING.md')]})
+    if (url.endsWith('trees/'+org)) return Response.json({tree:[tree('contribute',section)]})
+    if (url.endsWith('trees/'+section)) return Response.json({tree:[blob('contributing.md'),blob('ai-policy.md')]})
+    if (url.endsWith(sha+'/CONTRIBUTING.md')) return new Response(page)
+    if (url.endsWith(sha+'/'+hidden)) return new Response('[Policy](ai-policy.md)')
+    if (url.endsWith(sha+'/'+other)) return new Response('AI-assisted code is prohibited.')
+    throw Error('unplanned request')
+  }
+  for (const pass of [0,1]) {
+    const c=publicClient({cache,fetcher})
+    const profile=await getProfile(c,'group/widget','',sha)
+    assert.deepEqual(profile.files.map(f=>f.path),['CONTRIBUTING.md',hidden,other])
+    assert.equal(c.metrics.api,pass?1:4)
+    assert.equal(c.metrics.raw,pass?0:3)
+    assert.equal(c.gaps.length,1)
+    assert.match(c.gaps[0],/未读取站外/)
+  }
+  const file={type:'guide',repo:'group/widget',path:'CONTRIBUTING.md',text:page}
+  assert.deepEqual(links({...file,text:page.replace('widget','unknown')},[hidden]),[])
+  assert.deepEqual(links(file,['examples/'+hidden,other]),[])
+  const badge='[![Contributing](https://images.example/badge.svg)](https://widget.org/devel/index.html)'
+  assert.deepEqual(references({...file,text:badge}).outside,[{host:'widget.org',line:1}])
+})

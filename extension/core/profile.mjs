@@ -14,7 +14,9 @@ async function inventory(client,repo,scope,owner=false,pin) {
   const files = []
   let complete = true
   const wanted = new Set([...folders,...directories(scope)])
+  const trees=new Map(),visited=new Set()
   async function visit(dir,sha) {
+    visited.add(dir)
     const name = repo+'/'+dir
     const listing = await check(name,()=>read(prefix+'git/trees/'+sha,{immutable:true}))
     if (!listing || !Array.isArray(listing.tree)) {
@@ -31,16 +33,30 @@ async function inventory(client,repo,scope,owner=false,pin) {
       if (/[\/\\\0]/.test(entry.path) || /^\.{1,2}$/.test(entry.path)) continue
       const path = (dir ? dir+'/' : '')+entry.path
       if (entry.type==='blob' && entry.mode!=='120000') files.push(path)
-      if (entry.type==='tree' && wanted.has(path) && commit.test(entry.sha)) children.push([path,entry.sha])
+      if (entry.type==='tree' && commit.test(entry.sha)) {
+        trees.set(path,entry.sha)
+        if (wanted.has(path)) children.push([path,entry.sha])
+      }
     }
     for (const [path,hash] of children) await visit(path,hash)
   }
   await visit('',rev)
   if (scope && !files.some(p=>p.startsWith(scope+'/'))) gaps.push(scope+' · 未找到可核对的目标目录')
-  return {repo,rev,files,complete,committedAt:commits[0]?.commit?.committer?.date || null}
+  let remaining=3
+  async function inspect(sections) {
+    for (const dir of ['doc','docs', 'doc/src','docs/src','doc/source','docs/source']) {
+      for (const path of [dir,...sections.map(section=>dir+'/'+section)]) {
+        if (!trees.has(path) || visited.has(path)) continue
+        if (!remaining) { gaps.push('文档目录预算已用完，未核对 '+path); return }
+        remaining--
+        await visit(path,trees.get(path))
+      }
+    }
+  }
+  return {repo,rev,files,get complete(){return complete},inspect,committedAt:commits[0]?.commit?.committer?.date || null}
 }
 
-export const links=file=>references(file).paths
+export const links=(file,inventory)=>references(file,inventory).paths
 
 export async function getProfile(client,repo,scope,pin) {
   const {check,read,gaps}=client
@@ -65,7 +81,9 @@ export async function getProfile(client,repo,scope,pin) {
     }
     file.text = await check(file.path,()=>read(rawPath,{file:true,immutable:true}))
     if (!file.text) continue
-    const {paths,outside}=references(file)
+    const refs=references(file)
+    if (refs.sections.length) await local.inspect(refs.sections)
+    const {paths,outside}=refs.sections.length?references(file,local.files):refs
     if (outside.length) {
       file.outside=outside.map(({host,line})=>({host,line,source:sourceUrl(file,line)}))
       for (const {host,line} of outside) gaps.push(file.path+' L'+line+' · 未读取站外贡献说明 '+host)
