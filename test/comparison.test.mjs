@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {comparison} from '../evaluation/comparison/prepare.mjs'
+import {render} from '../evaluation/comparison/build.mjs'
 
 test('compare the first visit, later pair and full run without double-counting',async()=>{
   const {projects,windows:w}=await comparison(false)
@@ -26,4 +27,14 @@ test('compare the first visit, later pair and full run without double-counting',
       }
     }
   }
+})
+
+test('offline report only interprets its scripts, even with markup in the data',async()=>{
+  const data=[{note:'</script><script>untrusted()</script> {{js}} $&'}]
+  const html=await render(data)
+  const value=html.match(/<script type="application\/json" id="records">(.+?)<\/script>/s)[1]
+  assert.deepEqual(JSON.parse(value),data)
+  assert.ok(!value.includes('<'))
+  assert.doesNotMatch(html,/innerHTML|src=|<script>untrusted/)
+  assert.match(html,/default-src 'none'/)
 })

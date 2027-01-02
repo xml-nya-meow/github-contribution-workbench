@@ -1,0 +1,152 @@
+'use strict'
+const el=id=>document.getElementById(id)
+const records=JSON.parse(el('records').textContent)
+const create=(tag,text,style)=>{
+  const item=document.createElement(tag)
+  if (text!==undefined) item.textContent=text
+  if (style) item.className=style
+  return item
+}
+const fields={
+  coding:'AI 编码',prose:'AI 文字',description:'PR 描述',posting:'代发消息',disclosure:'披露',
+  review:'人工审阅',assignment:'指派',claim:'认领',discussion:'事先沟通',tests:'测试',label:'标签',
+  access:'提交资格',issueLink:'关联 Issue'
+}
+const states={unknown:'未定',allow:'允许',forbid:'禁止',require:'要求',conditional:'有条件',
+  caution:'提醒',free:'无需',conflict:'冲突',applies:'适用',depends:'视条件',exempt:'豁免'}
+const gaps={actor:'对象',scope:'范围',timing:'时机',force:'强度',exception:'例外',steps:'步骤',evidence:'证据',other:'其他'}
+const reasons={unavailable_id:'编号不可用',unintroduced_code:'缺少命令说明',duplicate_id:'编号重复',
+  no_citation:'没有引用',nonempty_unknown:'未定仍有结论',shape:'格式',detail:'说明格式',unmatched:'定位失败',duplicate:'重复'}
+const grade={supported:'有支持',partial:'不完整',contradicted:'与原文相反',unclear:'依据不清'}
+const where={start:'首次提供',lookup:'规则补读',missing:'未提供',now:'本题补读',earlier:'前题补读'}
+const role={rule:'规则',condition:'条件',exception:'例外'}
+const periods={cold:'只算首次阅读规则',first:'首次阅读规则并判断第一题',later:'只算同仓第二题和第三题',total:'从启动到完成三题并退出'}
+const fmt=v=>v.toLocaleString('zh-CN')
+const seconds=v=>(v/1000).toFixed(2)
+const signed=n=>(n>0?'+':'')+n
+const ratio=(a,b)=>a?signed((100*(b/a-1)).toFixed(1))+'%':'—'
+let study,phase='total'
+const pair=(a,b)=>a+' → '+b
+
+function measures(target,m,rows) {
+  const grid=create('div',undefined,'grid')
+  grid.append(create('span','指标','small'),create('strong','全文','a'),create('strong','按需','b'),create('span','变化','small'))
+  for (const [label,key,format=fmt,absolute=false] of rows) {
+    grid.append(create('span',label,'metric'))
+    const values=[m.full,m.demand].map(a=>typeof key==='string'?a[key]:key(a))
+    for (const [i,n] of values.entries()) {
+      const cell=create('strong',n==null?'—':format(n),'metric '+(i?'b':'a'))
+      if (target==='measures') {
+        const bar=create('span',undefined,'bar')
+        bar.style.width=(n/Math.max(1,...values)*100)+'%'
+        cell.append(bar)
+      }
+      grid.append(cell)
+    }
+    const [a,b]=values
+    const change=a==null||b==null?'—':absolute?signed(b-a):ratio(a,b)
+    grid.append(create('span',change))
+  }
+  el(target).replaceChildren(grid)
+}
+function update() {
+  for (const b of el('phases').children) b.setAttribute('aria-pressed',b.value===phase)
+  const m=study.windows[phase]
+  el('scope').textContent=periods[phase]+'。'+study.projects.length+' 个仓库中，按需组用时更短的有 '+m.faster+' 个。'
+  const of=n=>n+' / '+m.count
+  measures('measures',m,[['累计输入','input'],['未缓存输入','uncached'],['合计秒数','ms',seconds],
+    ['分类一致','exact',of,true],['严格命中','strict',of,true],['仅该组命中','solo',fmt,true]])
+  measures('costs',m,[['缓存输入','cached'],['单次输入峰值','peak'],['输出','output'],['其中推理','reasoning'],
+    ['推理请求','requests',fmt,true],['补读次数','lookups',fmt,true],['参考未定仍判断','additional',fmt,true],
+    ['每命中用时（秒）',x=>x.strict?x.ms/x.strict:null,seconds],
+    ['每命中未缓存输入',x=>x.strict?x.uncached/x.strict:null,v=>fmt(Math.round(v))]])
+  updateRepo()
+}
+function choose(i) {
+  study=records[i]
+  for (const b of el('studies').children) b.setAttribute('aria-pressed',Number(b.value)===i)
+  el('design').textContent=study.continued?
+    '这批专选可缩短首读的长指南。按需组在同一会话里继续补读，校验失败引起的重读全部计时。':
+    '这批有 4 个仓库缩短首读，其余 8 个首读全文。按需组每题另开会话，只带已核实位置的原文和邻近段落。'
+  el('repo').replaceChildren(...study.projects.map((p,j)=>new Option(p.repo,j)))
+  update()
+}
+function outcome(row,item) {
+  const state=states[item.value]
+  if (item.strict) return state+' ✓'
+  if (item.rejected) return '退回 · '+(reasons[item.rejected]??'校验失败')
+  if (row.want==='unknown') return state+(item.value==='unknown'?'':' · 额外判断')
+  if (item.value!==row.want) return state+' · 未命中'
+  if (!item.anchor) return state+' · 定位偏差'
+  return state+' · '+(gaps[item.gap]??grade[item.grade]??'未通过')
+}
+function trace(project,r) {
+  const details=create('details')
+  const summary=create('summary')
+  const line=create('span',undefined,'cell')
+  line.append(create('strong',fields[r.key]),create('span','参考 '+states[r.want]))
+  for (const [which,name] of [['full','全文'],['demand','按需']]) {
+    const item=r[which]
+    const warn=!item.strict && (r.want!=='unknown'||item.value!=='unknown')
+    line.append(create('span',name+' '+outcome(r,item),warn?'warn':''))
+  }
+  summary.append(line)
+  details.append(summary)
+  if (r.note) {
+    const note=create('p',r.note,'note')
+    note.lang='en'
+    details.append(note)
+  }
+  const links=[...r.required]
+  for (const id of new Set([...r.full.ids,...r.demand.ids])) {
+    if (!r.required.some(x=>x.id===id)) links.push({id,extra:true})
+  }
+  for (const {id,kind,phase,omitted,extra} of links) {
+    const p=project.places[id]
+    const group=create('div',undefined,'links small')
+    const link=create('a',p.path+' · L'+p.line+(p.line!==p.end?'–'+p.end:''))
+    link.href=p.url
+    link.rel='noreferrer noopener'
+    link.target='_blank'
+    const cited=[r.full,r.demand].map(x=>x.ids.includes(id)?'已引':'未引')
+    const stage=extra?'额外证据':(role[kind]??'题目依据')+' · 按需'+(omitted?'题中省略':where[phase])
+    group.append(link,create('span',stage),create('span','全文'+cited[0]+' / 按需'+cited[1]))
+    details.append(group)
+  }
+  if (!links.length) details.append(create('p','参考未确定规则，两组均无可核对的引用。'))
+  return details
+}
+function updateRepo() {
+  const p=study.projects[Number(el('repo').value)]
+  const m=p.windows[phase],a=m.full,b=m.demand
+  el('caseSummary').textContent=(p.cut?'按需首读节选':'两组首读全文')+'。全文 → 按需，输入 '+pair(fmt(a.input),fmt(b.input))+
+    '，用时 '+pair(seconds(a.ms),seconds(b.ms))+' 秒，严格命中 '+pair(a.strict,b.strict)+'，共 '+m.count+' 项可判定。'
+  const panel=el('detail')
+  panel.replaceChildren()
+  let step
+  for (const r of p.rows) {
+    if (phase==='cold'&&r.step || phase==='later'&&r.step<2 || phase==='first'&&r.step>1) continue
+    if (step!==r.step) {
+      step=r.step
+      const h=create('h3',step?'第 '+step+' 题　':'仓库规则')
+      if (step) {
+        const link=create('a','#'+r.number)
+        link.href='https://github.com/'+p.repo+'/issues/'+r.number
+        link.target='_blank'
+        link.rel='noreferrer noopener'
+        h.append(link)
+      }
+      panel.append(h)
+    }
+    panel.append(trace(p,r))
+  }
+}
+for (const [i,s] of records.entries()) {
+  const b=create('button',s.projects.length+' 个仓库 · '+(s.continued?'同会话补读':'每题独立'))
+  b.value=i
+  b.onclick=()=>choose(i)
+  el('studies').append(b)
+}
+for (const b of el('phases').children) b.onclick=()=>{ phase=b.value; update() }
+el('repo').onchange=updateRepo
+choose(records.length-1)

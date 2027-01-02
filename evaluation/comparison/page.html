@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>贡献规则盲测 · RepoLens</title>
+<style>{{css}}</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">RepoLens &nbsp; / &nbsp; 2027.01.02 &nbsp; / &nbsp; 配对盲测</div>
+    <h1>读完规则，再连看三个 Issue</h1>
+    <p>全文组读一次完整指南，三题共用一个 Codex 会话。按需组可按章节和段落编号补读。两组的模型、思考强度和评分标准相同。</p>
+  </header>
+  <section aria-label="选择样本">
+    <div id="studies" class="choices" role="group" aria-label="样本"></div>
+    <p id="design"></p>
+  </section>
+  <section aria-labelledby="period">
+    <div class="heading">
+      <h2 id="period">比较阶段</h2>
+      <div id="phases" class="choices" role="group" aria-label="阶段">
+        <button value="cold">只读规则</button>
+        <button value="first">读到首题</button>
+        <button value="later">仅后两题</button>
+        <button value="total">全程</button>
+      </div>
+    </div>
+    <p id="scope" aria-live="polite"></p>
+    <div id="measures"></div>
+    <details>
+      <summary>缓存、输出和每项有据判断的成本</summary>
+      <div id="costs"></div>
+    </details>
+    <p class="small">严格命中要求分类符合参考判定、定位证据并保留关键条件。参考不明的项目不加分。输入和输出按 token 统计，分别包含缓存和推理。计时包括启动、载入本地固定原文、模型和验证，全程另含退出。各阶段有重叠。</p>
+  </section>
+  <section aria-labelledby="cases">
+    <div class="heading"><h2 id="cases">逐仓核对</h2><label for="repo">仓库 <select id="repo"></select></label></div>
+    <p id="caseSummary"></p>
+    <div id="detail"></div>
+    <p class="small">展开一行查看冻结的英文参考判断、引用情况和原文链接。“未提供”表示该次判断没拿到对应原文。“题中省略”表示规则阶段已看到，该题的独立上下文没有这段。原文链接在联网时打开 GitHub。</p>
+  </section>
+  <footer>模型为 gpt-6.3-astra，低思考强度。只评所列公开文件和固定的 Issue 摘要。已关闭案例按重新启动工作时的规则判断。标注和隐去方法名的复核均有同系列模型参与，可能存在共同偏差。两批样本各运行一次，不能据此推断所有项目的速度或可靠性。</footer>
+</main>
+<script type="application/json" id="records">{{data}}</script>
+<script>{{js}}</script>
+</body>
+</html>
