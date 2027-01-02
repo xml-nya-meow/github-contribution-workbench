@@ -46,6 +46,8 @@ The first command previews the prompt. For manual verification, pipe the JSON an
 
 The batch command requires public issue URLs from one repository and accepts `--scope=src`. It checks each task on GitHub. Where possible it reuses the first policy reading in memory without another inference. Add `--advise` for one separate Codex question per available issue about prior discussion, assisted coding and tests. This also sends the public title, labels, state, assignment and activity flags. Each question uses original evidence near the earlier citations. An omitted rule may stay missing. Check the issue and its sources directly before acting.
 
+To keep the full source visible throughout, choose `--full --advise --share-history`. This sends just the next question to the same temporary Codex thread after fresh checks. Earlier issue facts **and answers** remain in that conversation. Leave this flag off for separate contexts. A changed reading, missing check or invalid response interrupts sharing. Review the issue number and evidence on every answer.
+
 The automated path requests temporary read-only threads with isolated tools. Only local numbered passages are available for lookup. This uses experimental CLI capabilities tested with 0.180.0-alpha.5.1. If isolation cannot be confirmed the reader stops. The manual workflow remains available. Check `gaps`, `unknown`, `rejected` and `needsReview`. Locating a paragraph does not verify the claim. A code block needs its introductory prose. [Reading and reuse details](docs/reading.md) cover limits, costs and troubleshooting.
 
 ## What to verify

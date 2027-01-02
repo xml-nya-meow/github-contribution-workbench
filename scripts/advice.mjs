@@ -1,7 +1,7 @@
 import {checkIssue,issueQuestion,issueSchema} from '../extension/core/applicability.mjs'
 
-// A new thread for each issue is deliberate. A reference run may keep a
-// full-text conversation alive and send only the next question.
+// Issue contexts are isolated by default. A full-history run keeps the
+// verified reading thread and sends only the next question.
 export async function advise(server,snapshot,reading,historyThread) {
   const start=performance.now()
   const q=issueQuestion(snapshot,reading,!!historyThread)

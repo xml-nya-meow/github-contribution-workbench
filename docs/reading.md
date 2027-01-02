@@ -35,6 +35,8 @@ In a batch, `policy.reused` means the cited material was reconstructed. The earl
 
 These mechanisms cannot prove that a model has read a missing policy, understood a clause or noticed a change in how a maintainer applies it. The batch can preserve a mistaken interpretation or fail to include a decisive uncited passage. Confirm high-impact decisions directly with the original materials.
 
+For a continuous full-text conversation, use `node scripts/issues.mjs --codex --full --advise --share-history` followed by the public issue URLs. This opt-in mode keeps the current full reading and all questions on one temporary thread. Each new question references the earlier numbered text and instructs Codex to disregard other issues. Previous issue facts and answers still occupy context and may influence later reasoning. They also count towards input usage, even when cached. The local evidence check requires the current issue number. A changed or incomplete scan breaks continuity. A rejected reading, failed question or rejected task citation prevents reuse on the next issue. Only the latest eligible thread can be reused, even if a tip later moves back.
+
 ## Read the cost report
 
 For a separate check of a single policy reading, add `--audit` to `scripts/semantic.mjs` with `--codex`. Each claim retains its own paragraph and exception IDs. The reviewer sees the exact cited lines and up to four surrounding lines on either side. Overlapping windows share one copy of each line. Uncited context lines over 800 characters are omitted. A distant condition may still be missed. Look at `support.reviews` for the verdicts and `needsReview` for anything without a supported verdict. The audit can fail independently of the first reading.

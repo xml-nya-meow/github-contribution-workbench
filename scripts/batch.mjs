@@ -14,26 +14,38 @@ export function issueTargets(urls,scope='') {
   return targets
 }
 
-export function policyBatch(server,mode='full') {
-  const memo=policyMemo()
+export function policyBatch(server,mode='full',{shareHistory=false}={}) {
+  if (shareHistory && mode!=='full') throw Error('Shared history requires the full reading')
+  let memo=policyMemo(),active
   return async (snapshot,docs)=>{
     const start=performance.now()
     if (snapshot.target.kind!=='issue' || !snapshot.work || !docs?.length) throw Error('Incomplete issue or sources')
     const reader=await sectionReader(docs,mode)
     const reusable=await memo.reuse(snapshot,reader)
-    if (reusable) {
-      return {...reusable,mode,reused:true,recheckMs:performance.now()-start,cost:null}
+    if (reusable && (!shareHistory || active)) {
+      return {...reusable,mode,reused:true,recheckMs:performance.now()-start,cost:null,
+        ...(shareHistory?{thread:active}:{})}
+    }
+    // The server has a single active thread. Never reopen an earlier
+    // conversation if a tip moves back or a previous reading was invalid.
+    if (shareHistory) {
+      memo=policyMemo()
+      active=undefined
     }
     const fresh=await runReader(server,reader,start)
-    const saved=memo.remember(snapshot,fresh.receipt)
+    const saved=!(shareHistory && fresh.report.rejected.length) && memo.remember(snapshot,fresh.receipt)
+    if (shareHistory && saved) active=fresh.thread
     return {...fresh,reused:false,saved}
   }
 }
 
-// Fetch issue state afresh, even for a repeated URL. Only immutable GitHub
-// resources and policy receipts live as long as the calling process.
-export async function inspectIssues(server,targets,{mode='full',scope='',fetcher,signal,inspect}={}) {
-  const cache=new Map(),acquire=policyBatch(server,mode),rows=[]
+// Fetch issue state afresh, even for a repeated URL. Only explicitly shared
+// conversations retain earlier questions in the temporary Codex thread.
+export async function inspectIssues(server,targets,{mode='full',scope='',fetcher,signal,inspect,shareHistory=false}={}) {
+  if (shareHistory && !inspect) throw Error('Shared history requires issue questions')
+  const cache=new Map(),rows=[]
+  const freshBatch=()=>policyBatch(server,mode,{shareHistory})
+  let acquire=freshBatch()
   for (const {url} of targets) {
     const start=performance.now()
     let docs,s
@@ -41,10 +53,12 @@ export async function inspectIssues(server,targets,{mode='full',scope='',fetcher
       s=await scan(url,{cache,fetcher,scope,signal,onSources:files=>{docs=files}})
     } catch {
       signal?.throwIfAborted()
+      if (shareHistory) acquire=freshBatch()
       rows.push({url,policy:{unavailable:true},gaps:['无法重新核对公开仓库，未使用历史结果。'],totalMs:performance.now()-start})
       continue
     }
     const row={url,at:s.at,rev:s.profile.rev,gaps:s.gaps,metrics:s.metrics,decision:decide(s)}
+    if (shareHistory && s.gaps.length) acquire=freshBatch()
     if (!s.work || !docs?.length) row.policy={unavailable:true}
     else {
       try {
@@ -52,7 +66,7 @@ export async function inspectIssues(server,targets,{mode='full',scope='',fetcher
         row.policy={reused:read.reused,from:read.from,saved:read.saved,recheckMs:read.recheckMs,
           cost:read.cost,coverage:read.report.coverage,snapshot:read.report.snapshot,
           ...(read.reused?{}:{report:read.report,lookups:read.steps})}
-        if (inspect) row.advice=await inspect(server,s,read)
+        if (inspect) row.advice=await inspect(server,s,read,shareHistory?read.thread:undefined)
       } catch {
         // Preserve earlier rows and the independent public checks. Do not
         // replace a missing answer with a guess or silently retry the turn.
@@ -63,6 +77,8 @@ export async function inspectIssues(server,targets,{mode='full',scope='',fetcher
       }
     }
     row.totalMs=performance.now()-start
+    if (shareHistory && (s.gaps.length || row.policy.unavailable || row.advice?.unavailable ||
+        row.advice?.report?.rows.some(r=>r.rejected))) acquire=freshBatch()
     rows.push(row)
   }
   return rows
