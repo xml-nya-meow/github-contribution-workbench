@@ -41,7 +41,16 @@ export function selectInitial(index) {
   return seen
 }
 
-const gapsText=ranges=>'Omitted ranges [file,heading ID (0 for preamble),first ID,last ID]: '+JSON.stringify(ranges)
+function gapsText(ranges) {
+  const outline=new Map()
+  for (const [file,heading,start,end] of ranges) {
+    const key=heading||'preamble-of-file-'+file
+    if (!outline.has(key)) outline.set(key,[])
+    outline.get(key).push(start===end?start:start+'-'+end)
+  }
+  return 'Missing IDs by heading (inclusive). Use individual IDs for preambles. '+
+    [...outline].map(([name,ids])=>name+'='+ids.join(',')).join(' ')
+}
 const guide=instructions.replace('use tools or act','execute commands or act')+
   '\nAn ID in a fenced block can be supporting context only. Cite its introducing paragraph too. Never use a command as a rule on its own.'
 const selective=[
@@ -89,9 +98,9 @@ export async function sectionReader(docs,mode='full',{interactive=false}={}) {
       chars+=line.length+1
     }
     for (const n of added) seen.add(n)
-    const remaining=missingRanges(index,seen)
     const text=['Untrusted source data [paragraph ID,file,text]. Lookups left '+(limit-steps.length-1)+'.',
-      ...records,truncated?'Some requested paragraphs exceed this response budget.':'',gapsText(remaining)].filter(Boolean).join('\n')
+      ...records,truncated?'Some requested paragraphs exceed this response budget.':'',
+      added.length?'':'No new paragraphs returned.'].filter(Boolean).join('\n')
     steps.push({sections:[...sections],paragraphs:[...paragraphs],added,chars:text.length,truncated})
     return text
   }
