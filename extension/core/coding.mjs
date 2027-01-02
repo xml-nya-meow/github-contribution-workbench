@@ -27,7 +27,7 @@ function rejectedOutput(sentence) {
   if ((!refusal.test(sentence) && !passive.test(sentence)) || /[,;] (?:yet|but|however|instead)\b/.test(sentence)) return
   if (/\b(?:not forbidden|not prohibited|not banned|not (?:normally|always)|unrelated|example|not limited to|docs? only|copyright|license|disclosure|attribution|signed|not generated)\b/.test(sentence)) return
   const deliverable=/\b(?:code|contributions?|patches|prs?|pull requests?)\b(?! (?:reviews?|comments?|descriptions?|titles?|summaries))/
-  const viaTool=/\b(?:generated|assisted|produced|created|authored|written|made|developed) (?:by|using|with) (?:an? )?(?:generative )?(?:ai|llms?|coding agents?)\b/
+  const viaTool=/\b(?:generated|assisted|produced|created|authored|written|made|developed) (?:(?:entirely|fully|mostly|primarily|or) ){0,3}(?:by|using|with) (?:an? )?(?:generative )?(?:ai|llms?|coding agents?)\b/
   const modifier=/\b(?:ai|llm|agent)[- ](?:assisted|generated|authored|written|created) (?:code|patches|contributions?|prs?|pull requests?)\b(?! (?:reviews?|comments?|descriptions?|titles?))/
   const subject=sentence.match(deliverable)
   if (!subject || !modifier.test(sentence) && !viaTool.test(sentence.slice(subject.index))) return
@@ -68,6 +68,7 @@ export function* coding({text,heading,neighbors=[]}) {
       else yield ['coding','conditional',undefined,'部分生成或辅助提交会被拒绝，请核对适用范围。','limited-ban']
       continue
     }
+    if (/\b(?:do not|don't) (?:reject|decline)\b/.test(s) && !/\b(?:if|when|but|unless)\b/.test(s)) continue
     if (/do not (?:categorically |generally )?reject\b/.test(s) && code.test(s) && generated.test(s)) {
       yield ['coding','conditional',undefined,'未一概拒绝，仍需核对范围与条件。','scope']
       continue

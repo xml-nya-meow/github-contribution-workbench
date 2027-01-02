@@ -9,7 +9,26 @@ const descriptions=/\b(?:prs?|pull requests?) (?:descriptions?|bod(?:y|ies))\b/
 const edits=/\b(?:translat\w*|proof[- ]?read\w*|grammar|copy[- ]?editing)\b/
 const agent=/\b(?:agents?|bots?|automated tools?)\b/
 
+// Universal quantifiers must apply to the submitted material itself.
+// A ban on generated images or on a specific class of patches is narrower.
+function* universal(body) {
+  const sentences=body.split(/(?<=[.!?])\s+/)
+  for (let i=0;i<sentences.length;i++) {
+    const s=sentences[i]
+    if (exceptions.test(s) || /\b(?:(?:not|don't|never) (?:decline|reject|ban)|no longer|examples?|may|some|most|might|typically|usually)\b/.test(s)) continue
+    const reject=/\b(?:decline|reject|ban|do not accept|don't accept) (?:all |any )?(?:contributions?|submissions?) (?:that |which )?(?:contain|include|with) (?:any )?(?:ai|llm)[- ]generated content[.!]?$/.test(s)
+    const author=automation.test(body) && /\ball (?:submitted content|submissions?)\b.{0,52}\bmust be (?:entirely )?written\b.{0,42}\bby (?:you|the (?:author|contributor)|a human)\b/.test(s)
+    if (!reject && !author) continue
+    const note='针对全部提交内容的限制，核对语言辅助等例外。'
+    yield ['coding','forbid',undefined,note]
+    yield ['description','forbid',undefined,note]
+    const scope=sentences[i+1] || ''
+    if (/^(?:this|that) includes?\b/.test(scope) && comments.test(scope) && !/\bnot\b/.test(scope)) yield ['prose','forbid',undefined,note]
+  }
+}
+
 export function* usageLimits({body,heading,lead}) {
+  if (automation.test(body) && !/good first issues?/.test(body)) yield* universal(body)
   const title=lead || heading
   const list=useHeading.exec(title)
   const contextual=list && !/\b(?:not|no|never)\b/.test(title) && automation.test(title+' '+heading+' '+body)
