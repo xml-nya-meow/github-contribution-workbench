@@ -1,6 +1,8 @@
 # Acceptance record · 0.1.0
 
-The [long-guide comparison](continued/README.md) covers an additional six projects and eighteen issues with both readers keeping the same thread. Run `node evaluation/comparison/build.mjs comparison.html --both` from the root to inspect the two studies in a standalone Chinese report.
+The [final comparison](followup/README.md) covers three new projects and nine issues after changing how interrupted readings resume. A [live check](followup/discovery.md) shows what was available outside the fixed source set and why an unchecked guide can block reuse.
+
+The [long-guide comparison](continued/README.md) covers six projects and eighteen issues with both readers keeping the same thread. Run `node evaluation/comparison/build.mjs comparison.html --all` from the root to inspect the three studies separately in a standalone Chinese report.
 
 For the current Codex workflow, see the [incremental reading and multi-issue comparison](incremental/README.md), its [live and historical controls](incremental/checks.md) and [replay instructions](incremental/replay.md). The [earlier ten-project test](numbered/README.md) resent all text after a request. The [original semantic comparison](semantic/README.md) used copied quotes.
 

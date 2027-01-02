@@ -4,6 +4,8 @@
 
 [Protocol](protocol.md) · [Selection](selection.md) · [Pinned files and tasks](roster.json) · [Reference notes](reference.md) · [Labels](reference.json) · [Observations](observations.jsonl) · [Review usage](overhead.json)
 
+The [next study](../followup/README.md) uses three other projects and reports which evidence an issue question recovered in the original thread. Its results are separate from this comparison.
+
 ## What the comparison measures
 
 This is a second, separate holdout. The [previous 12-project study](../incremental/README.md) gave each new issue an isolated context in the on-demand arm. Only four of those projects actually had shorter openings. Here **both arms** read the rules and handle three different issues in one Codex thread whenever possible. All six guides qualify for a shorter opening. We took the first six eligible new owners in a fixed candidate order. Neither earlier group is included. No claim is made about model training data.
