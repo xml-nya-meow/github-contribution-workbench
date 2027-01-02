@@ -5,6 +5,7 @@ import {checkObservation} from '../incremental/observations.mjs'
 import {aggregate} from '../incremental/summary.mjs'
 import {validRepo} from '../../extension/core/target.mjs'
 import {sourceUrl} from '../../extension/core/sources.mjs'
+import {retainedResults,jointCounts} from './retention.mjs'
 
 const methods=['full','demand']
 const windows=['cold','first','later','total']
@@ -79,11 +80,15 @@ export async function comparison(choice) {
         additional:rows.filter(r=>r.want==='unknown' && r[k].value!=='unknown').length,
         solo:known.filter(r=>r[k].strict&&!r[k==='full'?'demand':'full'].strict).length}
     })
-    return {count:known.length,faster:a.demand.paired[w].ms.lower,...measures}
+    const result={count:known.length,faster:a.demand.paired[w].ms.lower,...measures}
+    if (indices.length===1) result.retention=retainedResults(rows,result)
+    return result
   }
   for (const [i,p] of projects.entries()) {
     p.cut=summary.pairs[i].cut
     p.windows=table(w=>metrics([i],w))
   }
-  return {continued,followup,projects,windows:table(w=>metrics(projects.map((_,i)=>i),w))}
+  const all=table(w=>metrics(projects.map((_,i)=>i),w))
+  for (const w of windows) all[w].joint=jointCounts(projects.map(p=>p.windows[w].retention))
+  return {continued,followup,projects,windows:all}
 }

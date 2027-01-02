@@ -1,5 +1,7 @@
 # Acceptance record · 0.1.0
 
+The [per-repository comparison](comparison/retention.md) checks when cumulative input and elapsed time both fell while the same correct judgments retained their support. It uses the three frozen studies below.
+
 The [final comparison](followup/README.md) covers three new projects and nine issues after changing how interrupted readings resume. A [live check](followup/discovery.md) shows what was available outside the fixed source set and why an unchecked guide can block reuse.
 
 The [long-guide comparison](continued/README.md) covers six projects and eighteen issues with both readers keeping the same thread. Run `node evaluation/comparison/build.mjs comparison.html --all` from the root to inspect the three studies separately in a standalone Chinese report.
