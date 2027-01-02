@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 
 const [round,root='.',cache]=process.argv.slice(2)
-assert.match(round||'',/^[ABC]$/)
+assert.match(round||'',/^[ABCD]$/)
 const data=name=>JSON.parse(readFileSync(new URL('./'+round+'/'+name+'.json',import.meta.url),'utf8'))
 const core=name=>import(pathToFileURL(resolve(root,'extension/core/'+name+'.mjs')).href)
 const {policy,actions}=await core('policy')
@@ -18,6 +18,7 @@ const keys='coding prose description posting disclosure review assignment claim 
 assert.ok(keys.every(k=>actions[k]))
 const metrics=()=>({exact:0,anchored:0,miss:0,wrong:0,unsupported:0,silent:0})
 const summary={direct:metrics(),reachable:metrics(),model:metrics(),pairs:0,correctPairs:0}
+summary.leads={anchored:0,elsewhere:0,unmarked:0}
 const references=data('policies')
 const readings=existsSync(new URL('./'+round+'/model.json',import.meta.url))?data('model'):null
 if (!readings) delete summary.model
@@ -32,6 +33,12 @@ function score(mode,repo,key,reference,rule) {
   const anchor=category==='exact' && lines.some(e=>e.file===reference.path &&
     e.line<=reference.line+2 && e.end>=reference.line-2 && (!e.effect || e.effect===want))
   if (anchor) m.anchored++
+  if (mode==='reachable' && rule?.lead) {
+    assert.equal(status,'unknown')
+    const lead=rule.lead
+    const nearby=reference && lead.file===reference.path && lead.line<=reference.line+2 && lead.end>=reference.line-2
+    summary.leads[!reference?'unmarked':nearby?'anchored':'elsewhere']++
+  }
   if (status!==want) failures.push({mode,repo,key,want,status,reference:reference?.line,actual:lines.map(e=>e.line)})
   if (mode==='direct' && status!=='unknown') predictions.push([repo,key,status,lines.map(e=>[e.file,e.line,e.end,e.effect])])
 }
@@ -79,7 +86,7 @@ for (const sample of references) {
     if (model) score('model',repo,key,ref,model.checks.find(c=>c.key===key))
   }
 }
-for (const pair of data('pairs')) {
+for (const pair of round==='D'?[]:data('pairs')) {
   const {repo,issue,pr,branch,base,state,body,relation}=pair
   const pull={number:pr,body,base:{ref:base,repo:{full_name:repo}},state:state==='open'?'open':'closed',merged:state==='merged'}
   const row=analyzeWork({repo,branch,item:{number:issue,state:'open'},pulls:[pull]}).related[0]

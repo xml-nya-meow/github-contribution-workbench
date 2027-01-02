@@ -1,5 +1,6 @@
 import {coding} from './coding.mjs'
 import {usageLimits} from './limits.mjs'
+import {leads} from './leads.mjs'
 import {authorship} from './assistance.mjs'
 import {workflow} from './workflow.mjs'
 import {contextualPassages} from './passages.mjs'
@@ -25,6 +26,11 @@ export function policy(files, labels = []) {
     if (!file.text || !['readme','guide','agents','pullTemplate','policy'].includes(file.type)) continue
     for (const passage of contextualPassages(file.text)) {
       const {line,end,quote}=passage
+      for (const [key,rank] of leads(passage,file)) {
+        const rule=rules[key]
+        if (rule.evidence.length || (rule.lead?.rank??0)>=rank) continue
+        rule.lead={rank,file:file.path,scope:file.scope,repo:file.repo,line,end,quote,url:sourceUrl(file,line,end)}
+      }
       for (const [key,effect,condition,note,detail] of [...workflow(passage),...authorship(passage,file.type),...coding(passage),...usageLimits(passage)]) {
         const list = rules[key].evidence
         if (list.some(e=>e.file===file.path && e.repo===file.repo && e.end>=line && e.effect===effect && (e.condition||null)===(condition||null) &&
@@ -34,6 +40,7 @@ export function policy(files, labels = []) {
     }
   }
   for (const rule of Object.values(rules)) {
+    if (rule.evidence.length) delete rule.lead
     const seen = new Set(rule.evidence.map(e=>e.effect))
     if ((rule===rules.access || rule===rules.claim) && seen.has('conditional') && !seen.has('forbid') && !seen.has('free')) {
       rule.status='conditional'

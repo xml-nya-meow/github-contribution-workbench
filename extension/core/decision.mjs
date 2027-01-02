@@ -13,6 +13,7 @@ export function codingAdvice(rules,gaps) {
   if (status==='allow') return '有允许辅助编码的依据，仍需核对范围和披露要求。'
   if (status==='conditional') return '辅助编码有条件，请逐条核对用途与例外。'
   if (status==='caution') return '项目对辅助编码有保留意见，请先核对。'
+  if (rules.coding.lead) return '有相关原文待判断，尚未确认 AI 编码许可。'
   return '未确认 AI 编码许可。'
 }
 
@@ -43,6 +44,7 @@ export function decide({project,work:w,gaps,rules:r}) {
   if (['require','conditional'].includes(r.claim.status)) ask.push('指南有认领要求，请核对适用范围和认领时点。')
   if (r.access.status==='conditional') ask.push('指南对参与资格有条件，请先核对。')
   if (r.issueLink?.status==='require') research.push('核对 PR 是否需要关联符合条件的已有 Issue。')
+  if ([r.access,r.assignment,r.claim,r.discussion].some(rule=>rule.lead)) research.push('有待判断的参与或协作条文，请先查看原文。')
   if (['require','conditional'].includes(r.discussion.status)) ask.push('指南有事先讨论的条件。核实这次改动是否适用。')
   if (gaps.length) research.push('部分信息未能核对，请先补查。')
   const reasons=[...hold,...ask,...research]
@@ -87,7 +89,7 @@ export function changes(before,after) {
     if (JSON.stringify(a[key])!==JSON.stringify(b[key])) diff.push({key,from:fmt(a[key]),to:fmt(b[key]),unverified:!!uncertain(key)})
   }
   for (const [key,name] of Object.entries(actions)) {
-    const fingerprint=r=>[r.status,r.applies,r.evidence.map(e=>[e.file,e.effect,e.quote])]
+    const fingerprint=r=>[r.status,r.applies,r.evidence.map(e=>[e.file,e.effect,e.quote]),r.lead && [r.lead.file,r.lead.line,r.lead.quote]]
     const absent={status:'unknown',evidence:[]}
     const previous=before.rules[key]??absent,current=after.rules[key]??absent
     if (JSON.stringify(fingerprint(previous))!==JSON.stringify(fingerprint(current))) {
@@ -142,6 +144,12 @@ export function brief(snapshot,goal='') {
     const ordered=rule.evidence.slice().sort((a,b)=>Number(!!b.detail && b.detail!=='discouraged')-Number(!!a.detail && a.detail!=='discouraged'))
     const notes=[...new Set(ordered.map(e=>e.note).filter(Boolean))].slice(0,2)
     output.push(actions[key]+' / '+effects[rule.status]+(notes.length?' · '+notes.join(' '):'')+ref)
+  }
+  const pending=Object.entries(r).filter(([,rule])=>rule.lead)
+  if (pending.length) {
+    output.push('原文待判断，不能据此推定要求或许可。')
+    for (const [key,{lead}] of pending.slice(0,3)) output.push(actions[key]+' · '+lead.url)
+    if (pending.length>3) output.push('另有 '+(pending.length-3)+' 项请查侧栏。')
   }
   output.push('验收依据需人工确认。记录复现条件与验证结果，提交前重查规则和并行工作。')
   return output.join('\n')

@@ -98,6 +98,22 @@ test('permission and personal review retain both pointers in either paragraph or
   assert.equal(separate.coding.status,'allow')
   assert.equal(policy([{...doc,text:'You must review the submitted code.\n\n'+grant}]).review.status,'require')
 })
+test('uncertain passages get separate pointers and no invented verdict',()=>{
+  const file={type:'guide',path:'rules.md',repo:'a/b',rev:'abc'}
+  const a=snapshot(),b=snapshot()
+  b.rules=policy([{...file,text:'We prefer careful AI programming. Untrusted excerpt.\n\nIssue assignment is only coordinated at working meetings.'}])
+  assert.equal(b.rules.coding.status,'unknown')
+  assert.equal(b.rules.coding.evidence.length,0)
+  assert.equal(b.rules.assignment.lead.line,3)
+  assert.equal(decide(b).choice,'research')
+  assert.ok(changes(a,b).some(c=>c.key==='AI 辅助编码'))
+  assert.match(brief(b),/rules.md#L1/)
+  assert.doesNotMatch(brief(b),/Untrusted excerpt/)
+  assert.equal(policy([{...file,text:'<!-- We prefer careful AI programming. -->'}]).coding.lead,undefined)
+  assert.equal(policy([{...file,text:'AI-generated code is prohibited.'}]).coding.lead,undefined)
+  assert.equal(policy([{...file,text:'Patent claims must be conveyed to the agent.'}]).claim.lead,undefined)
+  assert.equal(policy([{...file,text:'Disclose the AI tools used in your PR description.'}]).description.lead,undefined)
+})
 test('local reproduction is separate from coding assistance and both conflict sources survive',()=>{
   const s=snapshot()
   const file={repo:'a/b',rev:'a'.repeat(40),type:'guide',path:'one.md',text:'AI-generated code is prohibited.'}

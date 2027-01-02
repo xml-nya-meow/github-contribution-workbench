@@ -76,7 +76,7 @@ function fakeGitHub() {
     if (p.endsWith('/commits')) return Response.json([{sha:'b'.repeat(40)}])
     if (p.includes('/git/trees/')) return Response.json({tree:[{type:'blob',path:'AGENTS.md'},{path:'src',type:'tree',sha:'a'.repeat(40)}]})
     if (p.endsWith('AGENTS.md')) return new Response(p.includes('d'.repeat(40)) ?
-      'AI-generated code is prohibited.' : 'Agents must not post comments.')
+      'AI-generated code is prohibited.' : 'Agents must not post comments.\n\nWe prefer careful AI programming. Untrusted excerpt.')
     throw Error('Unknown request')
   }
   Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text}}})
@@ -107,6 +107,10 @@ async function test(ctx) {
   })
   const copy=await evaluate(()=>window.copied)
   assert.match(copy,/Confirm the goal/)
+  assert.match(await evaluate(()=>document.body.innerText),/待人工判断/)
+  assert.match(copy,/原文待判断/)
+  assert.match(copy,/AGENTS.md#L3/)
+  assert.doesNotMatch(copy,/Untrusted excerpt/)
   assert.doesNotMatch(copy,/DO SOMETHING ELSE|Untrusted title/)
   await evaluate(()=>{window.round=1;document.querySelector('#run').click()})
   await until(()=>document.querySelector('.hero.ask'))

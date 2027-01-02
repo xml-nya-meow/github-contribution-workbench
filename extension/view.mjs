@@ -89,7 +89,17 @@ function rules(s) {
     }
     box.append(item)
   }
-  const unknown=Object.entries(s.rules).filter(([,r])=>r.status==='unknown').map(([key])=>actions[key])
+  const pending=Object.entries(s.rules).filter(([,r])=>r.lead)
+  if (pending.length) {
+    const review=fold('待人工判断 · '+pending.length+' 项','row')
+    review.append(el('p','找到相关文字，尚不能确认是否适用。请结合上下文核对。','muted'))
+    for (const [key,{lead}] of pending) {
+      review.append(el('p',actions[key]+' · '+(lead.scope||'仓库范围'),'footnote'),
+        link(lead.file+' L'+lead.line,lead.url),el('blockquote',lead.quote))
+    }
+    box.append(review)
+  }
+  const unknown=Object.entries(s.rules).filter(([,r])=>r.status==='unknown' && !r.lead).map(([key])=>actions[key])
   if (unknown.length) box.append(el('p','未识别明确规则 · '+unknown.join('、')+'。不能由此推定允许或禁止。','footnote'))
   return box
 }
