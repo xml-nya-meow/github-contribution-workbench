@@ -1,6 +1,6 @@
 # Sequential repository evaluation
 
-Freeze 54bdc3f before reviewing cases. Keep the three directed regressions (Luanti, QEMU and Godot) out of both samples. Use A for diagnosis. Freeze all inference code before commissioning B. Keep owners distinct across policy splits. The sample is purposive. It cannot estimate prevalence.
+See [the sequential results](results.md). We kept the three directed regressions (Luanti, QEMU and Godot) outside the five samples. A through D became development data after the first scores were recorded. E remains the final holdout. The samples are purposive. They cannot estimate prevalence.
 
 ## Fixed scoring rules
 
@@ -11,10 +11,13 @@ Check the 12 fields in run.mjs per repository, once per action regardless of the
 * **Direct** supplies every named file. **Reachable** runs source selection with at most four followed links on the partial inventory provided. It measures documented routes, without claiming coverage of the entire live tree.
 * **Pairs** scores real short PR excerpts plus state and target branch. Relation and state must agree where a relationship exists. Search recall is outside this test.
 * **Model** scores a single recorded independent reading. The separate fixhunt classifier has a different output space. We record its headline and signal counts without treating absent workflow fields as errors.
+* **Leads** counts separate suggestions to read a passage when the rule remains unknown. The three counters record a nearby primary citation, a different passage for a marked field and a suggestion for an unmarked field. These do not raise the exact score.
 
 Source links use https://github.com/OWNER/REPO/blob/REV/PATH#LLINE with the JSON fields. SHA-256 digests cover the supplied documents. The PR excerpts are attributed in each round's pairs.md.
 
 ## Run
+
+Use A–E for policies. A–C also include PR pairs. Run `node evaluation/blind/audit.mjs` to compare the current tree against the recorded 1633125 results using public raw files. A full audit fetches 89 documents. To check an offline frozen revision, run e.g. `node evaluation/blind/audit.mjs /path/to/unpacked-engine /path/to/corpus ab5ee7c`. The corpus directory contains A-cache to E-cache, each with the layout below. The audit checks disjoint owners across repository sets, model and reference citations, frozen digests, aggregate metrics, missing routes and pair counts. Use run.mjs to inspect individual predictions and failures. A matching aggregate still permits different individual errors.
 
 From the repository root with Node 22+, run `node evaluation/blind/run.mjs A`. It fetches pinned public raw documents and checks each digest. Supply a trusted frozen checkout root as the second argument to compare an older engine. For offline use, also pass a third argument pointing at a corpus arranged as OWNER/REPO/PATH. Use Git archive to extract the extension in a scratch directory.
 

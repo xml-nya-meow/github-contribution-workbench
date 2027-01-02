@@ -1,0 +1,751 @@
+[
+  {
+    "round": "A",
+    "files": 32,
+    "repos": 12,
+    "refs": 79,
+    "engines": {
+      "1633125": {
+        "direct": {
+          "exact": 78,
+          "anchored": 76,
+          "miss": 0,
+          "wrong": 1,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "reachable": {
+          "exact": 78,
+          "anchored": 76,
+          "miss": 0,
+          "wrong": 1,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "unreached": [],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 8
+        },
+        "correctPairs": 15
+      },
+      "54bdc3f": {
+        "direct": {
+          "exact": 3,
+          "anchored": 2,
+          "miss": 76,
+          "wrong": 0,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "reachable": {
+          "exact": 3,
+          "anchored": 2,
+          "miss": 76,
+          "wrong": 0,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "unreached": [
+          "JuliaLang/julia/doc/src/devdocs/contributing/code-changes.md",
+          "pypa/packaging/docs/development/index.rst",
+          "pypa/packaging/docs/development/submitting-patches.rst"
+        ],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 0
+        },
+        "correctPairs": 15
+      },
+      "ab5ee7c": {
+        "direct": {
+          "exact": 79,
+          "anchored": 77,
+          "miss": 0,
+          "wrong": 0,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "reachable": {
+          "exact": 79,
+          "anchored": 77,
+          "miss": 0,
+          "wrong": 0,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "unreached": [],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 0
+        },
+        "correctPairs": 15
+      },
+      "93d57cd": {
+        "direct": {
+          "exact": 78,
+          "anchored": 76,
+          "miss": 0,
+          "wrong": 1,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "reachable": {
+          "exact": 78,
+          "anchored": 76,
+          "miss": 0,
+          "wrong": 1,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "unreached": [],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 0
+        },
+        "correctPairs": 15
+      },
+      "8188c18": {
+        "direct": {
+          "exact": 78,
+          "anchored": 76,
+          "miss": 0,
+          "wrong": 1,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "reachable": {
+          "exact": 78,
+          "anchored": 76,
+          "miss": 0,
+          "wrong": 1,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "unreached": [],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 8
+        },
+        "correctPairs": 15
+      }
+    },
+    "model": {
+      "exact": 75,
+      "anchored": 72,
+      "miss": 0,
+      "wrong": 4,
+      "unsupported": 2,
+      "silent": 63
+    },
+    "pairs": 15
+  },
+  {
+    "round": "B",
+    "files": 32,
+    "repos": 12,
+    "refs": 76,
+    "engines": {
+      "1633125": {
+        "direct": {
+          "exact": 67,
+          "anchored": 64,
+          "miss": 8,
+          "wrong": 1,
+          "unsupported": 0,
+          "silent": 68
+        },
+        "reachable": {
+          "exact": 67,
+          "anchored": 64,
+          "miss": 8,
+          "wrong": 1,
+          "unsupported": 0,
+          "silent": 68
+        },
+        "unreached": [
+          "yt-dlp/yt-dlp/.NO_AI/README.md",
+          "LadybirdBrowser/ladybird/ISSUES.md"
+        ],
+        "leads": {
+          "anchored": 1,
+          "elsewhere": 3,
+          "unmarked": 2
+        },
+        "correctPairs": 16
+      },
+      "54bdc3f": {
+        "direct": {
+          "exact": 1,
+          "anchored": 1,
+          "miss": 75,
+          "wrong": 0,
+          "unsupported": 0,
+          "silent": 68
+        },
+        "reachable": {
+          "exact": 1,
+          "anchored": 1,
+          "miss": 75,
+          "wrong": 0,
+          "unsupported": 0,
+          "silent": 68
+        },
+        "unreached": [
+          "matplotlib/matplotlib/doc/devel/contribute.rst",
+          "matplotlib/matplotlib/doc/devel/pr_guide_authors.rst",
+          "pydata/xarray/doc/contribute/ai-policy.md",
+          "pydata/xarray/doc/contribute/contributing.md",
+          "yt-dlp/yt-dlp/.NO_AI/README.md",
+          "LadybirdBrowser/ladybird/ISSUES.md",
+          "eslint/eslint/docs/src/contribute/ai-policy.md",
+          "eslint/eslint/docs/src/contribute/work-on-issue.md",
+          "eslint/eslint/docs/src/contribute/pull-requests.md"
+        ],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 0
+        },
+        "correctPairs": 14
+      },
+      "ab5ee7c": {
+        "direct": {
+          "exact": 20,
+          "anchored": 17,
+          "miss": 50,
+          "wrong": 6,
+          "unsupported": 1,
+          "silent": 67
+        },
+        "reachable": {
+          "exact": 12,
+          "anchored": 11,
+          "miss": 60,
+          "wrong": 4,
+          "unsupported": 0,
+          "silent": 68
+        },
+        "unreached": [
+          "matplotlib/matplotlib/doc/devel/contribute.rst",
+          "matplotlib/matplotlib/doc/devel/pr_guide_authors.rst",
+          "pydata/xarray/doc/contribute/ai-policy.md",
+          "pydata/xarray/doc/contribute/contributing.md",
+          "yt-dlp/yt-dlp/.NO_AI/README.md",
+          "LadybirdBrowser/ladybird/ISSUES.md",
+          "eslint/eslint/docs/src/contribute/ai-policy.md",
+          "eslint/eslint/docs/src/contribute/work-on-issue.md",
+          "eslint/eslint/docs/src/contribute/pull-requests.md"
+        ],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 0
+        },
+        "correctPairs": 14
+      },
+      "93d57cd": {
+        "direct": {
+          "exact": 67,
+          "anchored": 64,
+          "miss": 8,
+          "wrong": 1,
+          "unsupported": 0,
+          "silent": 68
+        },
+        "reachable": {
+          "exact": 67,
+          "anchored": 64,
+          "miss": 8,
+          "wrong": 1,
+          "unsupported": 0,
+          "silent": 68
+        },
+        "unreached": [
+          "yt-dlp/yt-dlp/.NO_AI/README.md",
+          "LadybirdBrowser/ladybird/ISSUES.md"
+        ],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 0
+        },
+        "correctPairs": 16
+      },
+      "8188c18": {
+        "direct": {
+          "exact": 67,
+          "anchored": 64,
+          "miss": 8,
+          "wrong": 1,
+          "unsupported": 0,
+          "silent": 68
+        },
+        "reachable": {
+          "exact": 67,
+          "anchored": 64,
+          "miss": 8,
+          "wrong": 1,
+          "unsupported": 0,
+          "silent": 68
+        },
+        "unreached": [
+          "yt-dlp/yt-dlp/.NO_AI/README.md",
+          "LadybirdBrowser/ladybird/ISSUES.md"
+        ],
+        "leads": {
+          "anchored": 1,
+          "elsewhere": 3,
+          "unmarked": 2
+        },
+        "correctPairs": 16
+      }
+    },
+    "model": {
+      "exact": 62,
+      "anchored": 57,
+      "miss": 0,
+      "wrong": 14,
+      "unsupported": 1,
+      "silent": 67
+    },
+    "pairs": 16
+  },
+  {
+    "round": "C",
+    "files": 10,
+    "repos": 8,
+    "refs": 39,
+    "engines": {
+      "1633125": {
+        "direct": {
+          "exact": 26,
+          "anchored": 25,
+          "miss": 12,
+          "wrong": 1,
+          "unsupported": 0,
+          "silent": 57
+        },
+        "reachable": {
+          "exact": 26,
+          "anchored": 25,
+          "miss": 12,
+          "wrong": 1,
+          "unsupported": 0,
+          "silent": 57
+        },
+        "unreached": [],
+        "leads": {
+          "anchored": 2,
+          "elsewhere": 5,
+          "unmarked": 2
+        },
+        "correctPairs": 12
+      },
+      "54bdc3f": {
+        "direct": {
+          "exact": 0,
+          "anchored": 0,
+          "miss": 39,
+          "wrong": 0,
+          "unsupported": 0,
+          "silent": 57
+        },
+        "reachable": {
+          "exact": 0,
+          "anchored": 0,
+          "miss": 39,
+          "wrong": 0,
+          "unsupported": 0,
+          "silent": 57
+        },
+        "unreached": [
+          "webis-de/small-text/AI_USAGE_POLICY.md"
+        ],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 0
+        },
+        "correctPairs": 10
+      },
+      "ab5ee7c": {
+        "direct": {
+          "exact": 8,
+          "anchored": 7,
+          "miss": 28,
+          "wrong": 3,
+          "unsupported": 1,
+          "silent": 56
+        },
+        "reachable": {
+          "exact": 8,
+          "anchored": 7,
+          "miss": 28,
+          "wrong": 3,
+          "unsupported": 0,
+          "silent": 57
+        },
+        "unreached": [
+          "webis-de/small-text/AI_USAGE_POLICY.md"
+        ],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 0
+        },
+        "correctPairs": 10
+      },
+      "93d57cd": {
+        "direct": {
+          "exact": 8,
+          "anchored": 7,
+          "miss": 28,
+          "wrong": 3,
+          "unsupported": 1,
+          "silent": 56
+        },
+        "reachable": {
+          "exact": 8,
+          "anchored": 7,
+          "miss": 28,
+          "wrong": 3,
+          "unsupported": 0,
+          "silent": 57
+        },
+        "unreached": [
+          "webis-de/small-text/AI_USAGE_POLICY.md"
+        ],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 0
+        },
+        "correctPairs": 12
+      },
+      "8188c18": {
+        "direct": {
+          "exact": 24,
+          "anchored": 23,
+          "miss": 12,
+          "wrong": 3,
+          "unsupported": 0,
+          "silent": 57
+        },
+        "reachable": {
+          "exact": 24,
+          "anchored": 23,
+          "miss": 12,
+          "wrong": 3,
+          "unsupported": 0,
+          "silent": 57
+        },
+        "unreached": [],
+        "leads": {
+          "anchored": 2,
+          "elsewhere": 5,
+          "unmarked": 2
+        },
+        "correctPairs": 12
+      }
+    },
+    "model": {
+      "exact": 33,
+      "anchored": 30,
+      "miss": 2,
+      "wrong": 4,
+      "unsupported": 1,
+      "silent": 56
+    },
+    "pairs": 12
+  },
+  {
+    "round": "D",
+    "files": 8,
+    "repos": 8,
+    "refs": 31,
+    "engines": {
+      "1633125": {
+        "direct": {
+          "exact": 28,
+          "anchored": 26,
+          "miss": 3,
+          "wrong": 0,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "reachable": {
+          "exact": 28,
+          "anchored": 26,
+          "miss": 3,
+          "wrong": 0,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "unreached": [],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 4
+        },
+        "correctPairs": 0
+      },
+      "54bdc3f": {
+        "direct": {
+          "exact": 0,
+          "anchored": 0,
+          "miss": 31,
+          "wrong": 0,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "reachable": {
+          "exact": 0,
+          "anchored": 0,
+          "miss": 31,
+          "wrong": 0,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "unreached": [],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 0
+        },
+        "correctPairs": 0
+      },
+      "ab5ee7c": {
+        "direct": {
+          "exact": 11,
+          "anchored": 10,
+          "miss": 17,
+          "wrong": 3,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "reachable": {
+          "exact": 11,
+          "anchored": 10,
+          "miss": 17,
+          "wrong": 3,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "unreached": [],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 0
+        },
+        "correctPairs": 0
+      },
+      "93d57cd": {
+        "direct": {
+          "exact": 11,
+          "anchored": 10,
+          "miss": 17,
+          "wrong": 3,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "reachable": {
+          "exact": 11,
+          "anchored": 10,
+          "miss": 17,
+          "wrong": 3,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "unreached": [],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 0
+        },
+        "correctPairs": 0
+      },
+      "8188c18": {
+        "direct": {
+          "exact": 11,
+          "anchored": 10,
+          "miss": 17,
+          "wrong": 3,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "reachable": {
+          "exact": 11,
+          "anchored": 10,
+          "miss": 17,
+          "wrong": 3,
+          "unsupported": 0,
+          "silent": 65
+        },
+        "unreached": [],
+        "leads": {
+          "anchored": 7,
+          "elsewhere": 2,
+          "unmarked": 4
+        },
+        "correctPairs": 0
+      }
+    },
+    "model": {
+      "exact": 29,
+      "anchored": 27,
+      "miss": 0,
+      "wrong": 2,
+      "unsupported": 1,
+      "silent": 64
+    },
+    "pairs": 0
+  },
+  {
+    "round": "E",
+    "files": 7,
+    "repos": 6,
+    "refs": 28,
+    "engines": {
+      "1633125": {
+        "direct": {
+          "exact": 10,
+          "anchored": 9,
+          "miss": 15,
+          "wrong": 3,
+          "unsupported": 1,
+          "silent": 43
+        },
+        "reachable": {
+          "exact": 10,
+          "anchored": 9,
+          "miss": 15,
+          "wrong": 3,
+          "unsupported": 1,
+          "silent": 43
+        },
+        "unreached": [],
+        "leads": {
+          "anchored": 2,
+          "elsewhere": 3,
+          "unmarked": 1
+        },
+        "correctPairs": 0
+      },
+      "54bdc3f": {
+        "direct": {
+          "exact": 0,
+          "anchored": 0,
+          "miss": 28,
+          "wrong": 0,
+          "unsupported": 0,
+          "silent": 44
+        },
+        "reachable": {
+          "exact": 0,
+          "anchored": 0,
+          "miss": 28,
+          "wrong": 0,
+          "unsupported": 0,
+          "silent": 44
+        },
+        "unreached": [],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 0
+        },
+        "correctPairs": 0
+      },
+      "ab5ee7c": {
+        "direct": {
+          "exact": 10,
+          "anchored": 9,
+          "miss": 15,
+          "wrong": 3,
+          "unsupported": 1,
+          "silent": 43
+        },
+        "reachable": {
+          "exact": 10,
+          "anchored": 9,
+          "miss": 15,
+          "wrong": 3,
+          "unsupported": 1,
+          "silent": 43
+        },
+        "unreached": [],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 0
+        },
+        "correctPairs": 0
+      },
+      "93d57cd": {
+        "direct": {
+          "exact": 10,
+          "anchored": 9,
+          "miss": 15,
+          "wrong": 3,
+          "unsupported": 1,
+          "silent": 43
+        },
+        "reachable": {
+          "exact": 10,
+          "anchored": 9,
+          "miss": 15,
+          "wrong": 3,
+          "unsupported": 1,
+          "silent": 43
+        },
+        "unreached": [],
+        "leads": {
+          "anchored": 0,
+          "elsewhere": 0,
+          "unmarked": 0
+        },
+        "correctPairs": 0
+      },
+      "8188c18": {
+        "direct": {
+          "exact": 10,
+          "anchored": 9,
+          "miss": 15,
+          "wrong": 3,
+          "unsupported": 1,
+          "silent": 43
+        },
+        "reachable": {
+          "exact": 10,
+          "anchored": 9,
+          "miss": 15,
+          "wrong": 3,
+          "unsupported": 1,
+          "silent": 43
+        },
+        "unreached": [],
+        "leads": {
+          "anchored": 2,
+          "elsewhere": 3,
+          "unmarked": 1
+        },
+        "correctPairs": 0
+      }
+    },
+    "model": {
+      "exact": 28,
+      "anchored": 25,
+      "miss": 0,
+      "wrong": 0,
+      "unsupported": 0,
+      "silent": 44
+    },
+    "pairs": 0
+  }
+]

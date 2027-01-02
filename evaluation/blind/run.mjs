@@ -21,6 +21,7 @@ const summary={direct:metrics(),reachable:metrics(),model:metrics(),pairs:0,corr
 summary.leads={anchored:0,elsewhere:0,unmarked:0}
 const references=data('policies')
 const readings=existsSync(new URL('./'+round+'/model.json',import.meta.url))?data('model'):null
+if (readings) assert.deepEqual(readings.map(x=>x.repo).sort(),references.map(x=>x.repo).sort())
 if (!readings) delete summary.model
 const failures=[],predictions=[],routes=[]
 function score(mode,repo,key,reference,rule) {
@@ -61,10 +62,14 @@ for (const sample of references) {
     const entry=selected.find(s=>s.path===path)
     docs.push({repo,rev,path,scope:'',type:entry?.type||'policy',text:bytes.toString('utf8')})
   }
-  assert.equal(new Set(checks.map(c=>c.key)).size,checks.length)
-  for (const c of checks) {
-    const doc=docs.find(d=>d.path===c.path)
-    assert.ok(keys.includes(c.key) && doc && c.line>0 && c.line<=doc.text.split('\n').length,JSON.stringify(c))
+  const model=readings?.find(row=>row.repo===repo)
+  for (const labels of [checks,model?.checks??[]]) {
+    assert.equal(new Set(labels.map(c=>c.key)).size,labels.length)
+    for (const c of labels) {
+      const doc=docs.find(d=>d.path===c.path)
+      assert.ok(keys.includes(c.key) && doc && Number.isInteger(c.line) && c.line>0 && c.line<=doc.text.split('\n').length,JSON.stringify(c))
+      assert.ok(['allow','require','conditional','caution','free','forbid','conflict'].includes(c.status))
+    }
   }
   // The inventory is limited to the supplied documents, not a live full-tree scan.
   const reachable=new Set(selected.map(f=>f.path))
@@ -77,7 +82,6 @@ for (const sample of references) {
   const hit=docs.filter(d=>reachable.has(d.path))
   routes.push({repo,files:files.length,unreached:files.filter(f=>!reachable.has(f))})
   const direct=policy(docs),limited=policy(hit)
-  const model=readings?.find(row=>row.repo===repo)
   if (readings) assert.ok(model,repo)
   for (const key of keys) {
     const ref=checks.find(c=>c.key===key)
