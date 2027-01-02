@@ -48,6 +48,14 @@ test('AI usage fields can require disclosure without a separate mandate',()=>{
   assert.equal(parse('Do not list the AI models used.').disclosure.status,'unknown')
   assert.equal(parse('If you share a chat with AI, disclose it as AI-generated.').disclosure.status,'conditional')
 })
+test('reviewing generated work is distinct from a tool assisting a reviewer',()=>{
+  for (const text of [
+    'Review: AI-assisted coding can introduce defects.',
+    'Review: You may use AI to help during code review.',
+    'You may use an AI tool during code review only after you form your own opinion.'
+  ]) assert.equal(parse(text).review.status,'unknown',text)
+  assert.equal(parse('Review: You must review AI-generated output.').review.status,'require')
+})
 test('reStructuredText heading underlines are not opening code fences',()=>{
   const r=parse('.. _guide:\n\nContributors\n~~~~~~~~~~~~\n\n- Do not allow an AI agent to submit PRs on your behalf.')
   assert.equal(r.posting.status,'forbid')

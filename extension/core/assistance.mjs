@@ -53,11 +53,14 @@ export function* authorship({text:s,prior,heading,neighbors=[]},type) {
   if (/必须披露.{0,5}ai/.test(s)) yield ['disclosure','require']
   const gate=/\b(?:before|prior to) merg(?:e|ing)\b/.test(s) ||
     /^(?:for )?(?:maintainers?|reviewers?)(?: only| requirements?)?$/.test(heading)
+  const reviewService=/^(?:code )?review:|(?:during|for|perform|with) (?:a |the )?(?:code|pr|pull request) review\b/.test(s)
+  const checksOutput=/\b(?:review|inspect|verify)\b.{0,60}\b(?:output|(?:ai|llm)[- ](?:generated|assisted)|generated (?:code|changes))\b/.test(s)
   const personalReview=/\bmust be reviewed\b.{0,35}\bby (?:the |a )?human/.test(s)
   const joint=/\b(?:must|need to|have to) (?:review and understand|understand and review)\b.{0,65}\b(?:code|output|changes|work)\b/.test(s)
   const adjacentCode=neighbors.some(line=>automation.test(line) && /\b(?:code|coding|programming|patches)\b/.test(line))
   const contributor=joint || /\byou (?:must|need to|have to) review\b.{0,65}\b(?:code|output|changes|work)\b/.test(s)
-  if ((inAI || contributor && adjacentCode) && !gate && ownReview.test(s) && !excluded.test(s) && !/^\[[ x]\]|(?:tool|agent) review your|automated review tools/.test(s) &&
+  if ((inAI || contributor && adjacentCode) && !gate && (!reviewService || contributor || checksOutput && /\b(?:must|need to|required)\b/.test(s)) &&
+      ownReview.test(s) && !excluded.test(s) && !/^\[[ x]\]|(?:tool|agent) review your|automated review tools/.test(s) &&
       !/\bmaintainers? (?:should|must|are)|\breviewers? (?:should|must)|\bnot review\b|\bdo not review\b/.test(s) &&
       (joint || personalReview || reviewAction.test(s) || /^(?:review|read through)\b|fully reviewed and understood|human.{0,60}read the output|review and edit|review all changes/.test(s))) {
     yield ['review','require',undefined,joint?'提交者必须亲自审查并理解改动。':'核对贡献者本人需要检查的内容。',joint?'personal-review':undefined]
