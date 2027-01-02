@@ -1,0 +1,26 @@
+{
+  "asciinema/asciinema": {
+    "label": "disclosure",
+    "signals": 4
+  },
+  "PostgREST/postgrest": {
+    "label": "mentions",
+    "signals": 3
+  },
+  "tj/commander.js": {
+    "label": "conditions",
+    "signals": 10
+  },
+  "micropython/micropython": {
+    "label": "forbids",
+    "signals": 10
+  },
+  "lodash/lodash": {
+    "label": "none",
+    "signals": 0
+  },
+  "mockito/mockito": {
+    "label": "none",
+    "signals": 0
+  }
+}

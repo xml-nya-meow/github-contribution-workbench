@@ -1,0 +1,272 @@
+[
+  {
+    "repo": "asciinema/asciinema",
+    "rev": "563c3a051aac68f43b93e0e022b8666427de1a3c",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 117,
+        "note": "Use of coding tools carries a disclosure duty and personal responsibility for the submitted change."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 99,
+        "note": "The contributor must personally write discussion posts and responses to reviewers."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 99,
+        "note": "The author must explain the PR personally in their own language."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 117,
+        "note": "Identify the coding tool and describe its role in the PR."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 121,
+        "note": "The submitter must understand and test the result even when assisted."
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 56,
+        "note": "Consult maintainers before work beyond a small fix. Feature PRs need a positive response first."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 95,
+        "note": "Run the suite and cover new behavior with tests."
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 86,
+        "note": "Direct fixes are welcome. Feature submissions depend on earlier maintainer approval."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "77115c037465128d7102119ee3eb3760d9dc02aec5074278cbed1cd0ed4b4c11"
+    }
+  },
+  {
+    "repo": "PostgREST/postgrest",
+    "rev": "e472f41185e53a5c7a2309f97c02fe803a597614",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "coding",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 7,
+        "note": "The adopted ban covers contributions made with NLP tools, including LLM-generated code."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 7,
+        "note": "The blanket ban on contributing NLP-assisted content covers generated public text."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 7,
+        "note": "The ban on all NLP-assisted contribution content covers generated PR text."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 38,
+        "note": "Tests must pass for merge and each fix or feature needs its own evidence."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "4a65d012ed48030ee54a7b46a5a291683a6a681e56d40240518bfdd4e297c415"
+    }
+  },
+  {
+    "repo": "tj/commander.js",
+    "rev": "6d7d1143f1a681dae2116f216cf255212a6208f8",
+    "files": [
+      "CONTRIBUTING.md",
+      "AI_POLICY.md"
+    ],
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "AI_POLICY.md",
+        "line": 11,
+        "note": "Some assistance is accepted, but the bulk of the implementation must come from people."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "AI_POLICY.md",
+        "line": 13,
+        "note": "An autonomous agent cannot submit the PR."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "AI_POLICY.md",
+        "line": 12,
+        "note": "A human participant must approve the work and be able to explain it."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 17,
+        "note": "An issue must exist and a maintainer must invite the PR before submission."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 25,
+        "note": "Confirm test, formatting and lint checks pass."
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 18,
+        "note": "Only maintainer-invited PRs may be opened."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "9eb1e89eccbb484ac0d251b591d1a19c3f1440f3929dc69bd7c582ca7398375e",
+      "AI_POLICY.md": "5d85fab155e972f2bdccc1a37c011bca2eb4c727bf43dbc97301d766b887d841"
+    }
+  },
+  {
+    "repo": "micropython/micropython",
+    "rev": "f96cd97824d6b037593a27a8a39709ccb8df538b",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 200,
+        "note": "Generative tools are welcome if a person validates their output and participates in review."
+      },
+      {
+        "key": "prose",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 204,
+        "note": "Review replies must come from a person. Chatbot translation to or from English is permitted."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 209,
+        "note": "Agents must not submit PRs independently."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 202,
+        "note": "Contributors must check generated code before submitting. Unevaluated submissions risk closure."
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 118,
+        "note": "Advance feedback is generally encouraged and specifically requested for new generic hardware APIs."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 10,
+        "note": "The project invites contributions in many areas."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "d1c2c885010c02db317862398a7927235154a8505e83f714d6f92d6e66b75a02"
+    }
+  },
+  {
+    "repo": "lodash/lodash",
+    "rev": "2b5e6f7399a7b48005140b5d5c6bc6c0e62919a8",
+    "files": [
+      ".github/CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "tests",
+        "status": "require",
+        "path": ".github/CONTRIBUTING.md",
+        "line": 22,
+        "note": "Include updated unit tests with additions and fixes."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": ".github/CONTRIBUTING.md",
+        "line": 3,
+        "note": "The guide welcomes outside contributions through forks and PRs."
+      }
+    ],
+    "digests": {
+      ".github/CONTRIBUTING.md": "cd019eb65867d46b913ae5751c050c6c6f66f9b8d68b7933d3c972fd725cb287"
+    }
+  },
+  {
+    "repo": "mockito/mockito",
+    "rev": "660f57630fd3e2e8c11115e97832bf6d4cd1f7ba",
+    "files": [
+      ".github/CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "tests",
+        "status": "require",
+        "path": ".github/CONTRIBUTING.md",
+        "line": 21,
+        "note": "Tests are part of the PR criteria, including unit and acceptance coverage."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": ".github/CONTRIBUTING.md",
+        "line": 34,
+        "note": "Contributors are invited to use a fork and send a PR."
+      }
+    ],
+    "digests": {
+      ".github/CONTRIBUTING.md": "ee2a50911a6951f06a5c88bd8d2cce08a3c559a3f1183b9de0036cd679461506"
+    }
+  }
+]

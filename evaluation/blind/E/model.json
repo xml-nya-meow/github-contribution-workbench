@@ -1,0 +1,228 @@
+[
+  {
+    "repo": "asciinema/asciinema",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 117,
+        "note": "AI coding carries disclosure and personal verification duties."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 99,
+        "note": "Discussion threads and review responses must be personally authored."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 99,
+        "note": "The contributor must personally compose the PR explanation."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 117,
+        "note": "Identify the coding tool and its role in the PR description."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 121,
+        "note": "The submitter is responsible for understanding and testing AI-assisted work."
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 56,
+        "note": "Discuss changes beyond small bug fixes before implementation and seek approval for features."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 95,
+        "note": "The test suite must pass and new behavior needs coverage."
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 86,
+        "note": "Direct fixes are welcome while feature PRs need prior support."
+      }
+    ]
+  },
+  {
+    "repo": "lodash/lodash",
+    "checks": [
+      {
+        "key": "tests",
+        "status": "require",
+        "path": ".github/CONTRIBUTING.md",
+        "line": 22,
+        "note": "Submit unit test updates with additions or fixes."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": ".github/CONTRIBUTING.md",
+        "line": 3,
+        "note": "External contributors are welcome to fork and submit PRs."
+      }
+    ]
+  },
+  {
+    "repo": "micropython/micropython",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 200,
+        "note": "AI coding is welcome with human validation and participation."
+      },
+      {
+        "key": "prose",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 204,
+        "note": "Review exchanges must be personal, with an exception for English translation."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 209,
+        "note": "Agents may not independently file PRs."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 202,
+        "note": "A person must evaluate generated code before submission or risk closure."
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 118,
+        "note": "Early feedback is generally advised and expressly requested for new machine API drivers."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 10,
+        "note": "The project expressly welcomes contributions in many domains."
+      }
+    ]
+  },
+  {
+    "repo": "mockito/mockito",
+    "checks": [
+      {
+        "key": "tests",
+        "status": "require",
+        "path": ".github/CONTRIBUTING.md",
+        "line": 68,
+        "note": "Cover changes in both unit and acceptance tests."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": ".github/CONTRIBUTING.md",
+        "line": 34,
+        "note": "Contributors are invited to submit changes through forks."
+      }
+    ]
+  },
+  {
+    "repo": "PostgREST/postgrest",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 7,
+        "note": "The adopted ban on NLP AI assistance covers contributed code."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 7,
+        "note": "The blanket restriction covers contributed text, including discussion content."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 7,
+        "note": "The restriction applies to all contributed content, including PR text."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 41,
+        "note": "Fixes and new features need tests demonstrating the change."
+      }
+    ]
+  },
+  {
+    "repo": "tj/commander.js",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "AI_POLICY.md",
+        "line": 11,
+        "note": "Humans must contribute substantively and AI cannot generate most of the PR."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "AI_POLICY.md",
+        "line": 13,
+        "note": "Autonomous agents cannot initiate PRs."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "AI_POLICY.md",
+        "line": 12,
+        "note": "A human contributor must approve and be able to explain the work."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "AI_POLICY.md",
+        "line": 9,
+        "note": "An issue and a maintainer invitation must precede a PR."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 25,
+        "note": "Verify test, format and lint results."
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 18,
+        "note": "Only invited PRs are accepted for consideration."
+      }
+    ]
+  }
+]

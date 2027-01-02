@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 
 const [round,root='.',cache]=process.argv.slice(2)
-assert.match(round||'',/^[ABCD]$/)
+assert.match(round||'',/^[ABCDE]$/)
 const data=name=>JSON.parse(readFileSync(new URL('./'+round+'/'+name+'.json',import.meta.url),'utf8'))
 const core=name=>import(pathToFileURL(resolve(root,'extension/core/'+name+'.mjs')).href)
 const {policy,actions}=await core('policy')
@@ -86,7 +86,7 @@ for (const sample of references) {
     if (model) score('model',repo,key,ref,model.checks.find(c=>c.key===key))
   }
 }
-for (const pair of round==='D'?[]:data('pairs')) {
+for (const pair of 'ABC'.includes(round)?data('pairs'):[]) {
   const {repo,issue,pr,branch,base,state,body,relation}=pair
   const pull={number:pr,body,base:{ref:base,repo:{full_name:repo}},state:state==='open'?'open':'closed',merged:state==='merged'}
   const row=analyzeWork({repo,branch,item:{number:issue,state:'open'},pulls:[pull]}).related[0]
