@@ -19,7 +19,7 @@ function normalize(text) {
 // loses qualifiers and can turn a negated requirement into an instruction.
 export function* passages(text) {
   const lines=visibleLines(text)
-  let heading='',alert=false,lead=null,prior=''
+  let heading='',sectionId=0,alert=false,lead=null,prior=''
   for (let i=0;i<lines.length;i++) {
     let raw=lines[i].trim()
     if (!raw) {alert=false;continue}
@@ -30,7 +30,7 @@ export function* passages(text) {
     raw=raw.replace(/^>\s*/,'')
     if (/^#{1,6}\s/.test(raw) || underline.test(lines[i+1]?.trim()||'')) {
       heading=normalize(raw.replace(/^#+\s*/,''))
-      prior=''; lead=null
+      sectionId++;prior=''; lead=null
       continue
     }
     if (underline.test(raw) || /^\[.+?\]:/.test(raw) || /^\.\.\s+_/.test(raw)) continue
@@ -48,8 +48,27 @@ export function* passages(text) {
     if (listContext.test(plain) || (!isItem && usageTitle.test(plain))) lead={start,plain}
     const prefix=isItem && lead && lead.start<start ? lead : null
     const value=prefix?prefix.plain+' '+plain:plain
-    yield {line:(prefix?.start??start)+1,end:i+1,text:value,heading,prior,body:plain,lead:prefix?.plain,
+    yield {line:(prefix?.start??start)+1,end:i+1,text:value,heading,sectionId,prior,body:plain,lead:prefix?.plain,
       quote:((prefix?prefix.plain+' … ':'')+section).slice(0,480)}
     prior=plain.slice(-800)
+  }
+}
+
+// Adjacent safeguards can precede or follow permission. Keep independent
+// spans so both original locations can be cited without copying a section.
+export function* contextualPassages(text) {
+  let previous,current
+  const adjacent=(a,b)=>a && b && a.sectionId===b.sectionId && b.line>a.end && b.line-a.end<=3
+  for (const next of passages(text)) {
+    if (current) {
+      current.neighbors=[adjacent(previous,current)?previous.body:'',adjacent(current,next)?next.body:'']
+      yield current
+    }
+    previous=current
+    current=next
+  }
+  if (current) {
+    current.neighbors=[adjacent(previous,current)?previous.body:'','']
+    yield current
   }
 }

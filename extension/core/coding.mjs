@@ -18,7 +18,7 @@ const qualified=[
 ]
 const safeguard=/\b(?:must (?:understand|explain|review)|without (?:that|full) understanding|(?:able to|can't) explain|responsib\w* for|human oversight|human in the loop)\b/
 
-export function* coding({text,heading,prior=''}) {
+export function* coding({text,heading,neighbors=[]}) {
   if (text.endsWith(':') && !text.includes('. ')) return
   if (/禁止使用\s*ai\s*(?:生成|编写)代码/.test(text)) yield ['coding','forbid']
   if (/\b(?:can|may) use (?:any|whatever) tools\b.{0,140}human in the loop/.test(text)) yield ['coding','conditional']
@@ -69,7 +69,7 @@ export function* coding({text,heading,prior=''}) {
     if (/^do not use ai for:/.test(text)) continue
     if (automation.test(s) && !/\b(?:not|never|avoid|don't|instead of|no longer)\b/.test(s)) {
       if (qualified.some(pattern=>pattern.test(s)) || welcome.test(s) &&
-          (limit.test(s) || safeguard.test(prior+' '+text) || /\b(?:but|unless|except)\b/.test(s))) {
+          (limit.test(s) || safeguard.test(text) || neighbors.some(line=>safeguard.test(line) && !/maintainers? must|reviewers? must|before merg/.test(line)) || /\b(?:but|unless|except)\b/.test(s))) {
         yield ['coding','conditional',undefined,'核对适用任务、本人理解或其他使用条件。','scope']
         continue
       }
@@ -87,7 +87,7 @@ export function* coding({text,heading,prior=''}) {
     } else if (permissive.test(s) && !/descriptions?|repl(?:y|ies)|comment|writing|text|conversation|communication|discussions?|issues? and|review (?:is|your)|to help (?:with )?review|disclosure (?:is|of)/.test(s)) {
       const explicit=/(?:you (?:can|may)|free to|fine to) use (?:generative )?(?:ai|llms?)\b|\bai use (?:is |was )?(?:allowed|permitted)|welcome the use of ai|ai tool\w*.{0,55}no problem with/.test(s)
       if (automation.test(s) && (code.test(s) || explicit) && !/\b(?:limits?|unrelated)\b/.test(s)) {
-        const conditional=limit.test(s) || /may use llms? (?:and|to)|(?:can|may) be used to assist/.test(s)
+        const conditional=limit.test(s) || neighbors.some(line=>/\byou must (?:review|understand)\b.{0,65}\b(?:code|changes|output)\b/.test(line)) || /may use llms? (?:and|to)|(?:can|may) be used to assist/.test(s)
         yield ['coding',conditional?'conditional':'allow']
       }
     }

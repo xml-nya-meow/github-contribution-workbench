@@ -30,7 +30,7 @@ function* agentRules(s) {
   }
 }
 
-export function* authorship({text:s,prior,heading},type) {
+export function* authorship({text:s,prior,heading,neighbors=[]},type) {
   if (type==='agents') yield* agentRules(s)
   const here=automation.test(s)
   const context=here || automation.test(heading)
@@ -54,10 +54,13 @@ export function* authorship({text:s,prior,heading},type) {
   const gate=/\b(?:before|prior to) merg(?:e|ing)\b/.test(s) ||
     /^(?:for )?(?:maintainers?|reviewers?)(?: only| requirements?)?$/.test(heading)
   const personalReview=/\bmust be reviewed\b.{0,35}\bby (?:the |a )?human/.test(s)
-  if (inAI && !gate && ownReview.test(s) && !excluded.test(s) && !/^\[[ x]\]|(?:tool|agent) review your|automated review tools/.test(s) &&
+  const joint=/\b(?:must|need to|have to) (?:review and understand|understand and review)\b.{0,65}\b(?:code|output|changes|work)\b/.test(s)
+  const adjacentCode=neighbors.some(line=>automation.test(line) && /\b(?:code|coding|programming|patches)\b/.test(line))
+  const contributor=joint || /\byou (?:must|need to|have to) review\b.{0,65}\b(?:code|output|changes|work)\b/.test(s)
+  if ((inAI || contributor && adjacentCode) && !gate && ownReview.test(s) && !excluded.test(s) && !/^\[[ x]\]|(?:tool|agent) review your|automated review tools/.test(s) &&
       !/\bmaintainers? (?:should|must|are)|\breviewers? (?:should|must)|\bnot review\b|\bdo not review\b/.test(s) &&
-      (personalReview || reviewAction.test(s) || /^(?:review|read through)\b|fully reviewed and understood|human.{0,60}read the output|review and edit|review all changes/.test(s))) {
-    yield ['review','require',undefined,'核对贡献者本人需要检查的内容。']
+      (joint || personalReview || reviewAction.test(s) || /^(?:review|read through)\b|fully reviewed and understood|human.{0,60}read the output|review and edit|review all changes/.test(s))) {
+    yield ['review','require',undefined,joint?'提交者必须亲自审查并理解改动。':'核对贡献者本人需要检查的内容。',joint?'personal-review':undefined]
   }
   if (/必须人工审查/.test(s)) yield ['review','require']
 

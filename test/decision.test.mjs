@@ -76,6 +76,28 @@ test('a newly recognized submission rule survives rechecking an older snapshot',
   assert.ok(changes(a,b).some(c=>c.key==='PR 关联已有 Issue' && c.to==='有要求'))
   assert.match(brief(b),/关联已有 Issue/)
 })
+test('permission and personal review retain both pointers in either paragraph order',()=>{
+  const grant='AI coding tools are welcome.'
+  const review='You must review and understand all code you submit.'
+  const doc={repo:'a/b',path:'guide.md',type:'guide',rev:'abc'}
+  for (const lines of [[grant,review],[review,grant]]) {
+    const s=snapshot()
+    s.rules=policy([{...doc,text:lines.join('\n\n')}])
+    assert.equal(s.rules.coding.status,'conditional')
+    assert.equal(s.rules.review.status,'require')
+    const result=brief(s)
+    assert.match(result,/审查并理解/)
+    for (const [key,text] of [['coding',grant],['review',review]]) {
+      const line=1+2*lines.indexOf(text)
+      assert.ok(result.includes('guide.md#L'+line))
+      assert.ok(s.rules[key].evidence.some(e=>e.line===line && e.quote===text))
+    }
+  }
+  const separate=policy([{...doc,text:grant+'\n## Reviewers\n'+review}])
+  assert.equal(separate.review.status,'unknown')
+  assert.equal(separate.coding.status,'allow')
+  assert.equal(policy([{...doc,text:'You must review the submitted code.\n\n'+grant}]).review.status,'require')
+})
 test('local reproduction is separate from coding assistance and both conflict sources survive',()=>{
   const s=snapshot()
   const file={repo:'a/b',rev:'a'.repeat(40),type:'guide',path:'one.md',text:'AI-generated code is prohibited.'}

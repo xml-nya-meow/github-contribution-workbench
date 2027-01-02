@@ -2,7 +2,7 @@ import {coding} from './coding.mjs'
 import {usageLimits} from './limits.mjs'
 import {authorship} from './assistance.mjs'
 import {workflow} from './workflow.mjs'
-import {passages} from './passages.mjs'
+import {contextualPassages} from './passages.mjs'
 import {sourceUrl} from './sources.mjs'
 
 // Each match is a lead for a reader. Never treat the surrounding document
@@ -23,7 +23,7 @@ export function policy(files, labels = []) {
   const rules = Object.fromEntries(Object.keys(actions).map(key=>[key,{status:'unknown',evidence:[]}]))
   for (const file of files) {
     if (!file.text || !['readme','guide','agents','pullTemplate','policy'].includes(file.type)) continue
-    for (const passage of passages(file.text)) {
+    for (const passage of contextualPassages(file.text)) {
       const {line,end,quote}=passage
       for (const [key,effect,condition,note,detail] of [...workflow(passage),...authorship(passage,file.type),...coding(passage),...usageLimits(passage)]) {
         const list = rules[key].evidence

@@ -136,7 +136,8 @@ export function brief(snapshot,goal='') {
       }
       continue
     }
-    const src=rule.evidence.find(e=>e.effect===rule.status) || rule.evidence[0]
+    const src=rule.evidence.find(e=>e.effect===rule.status && e.detail==='personal-review') ||
+      rule.evidence.find(e=>e.effect===rule.status) || rule.evidence[0]
     const ref=src ? ' · '+src.repo+'/'+encodeURI(src.file).slice(0,100)+'#L'+src.line : ''
     const ordered=rule.evidence.slice().sort((a,b)=>Number(!!b.detail && b.detail!=='discouraged')-Number(!!a.detail && a.detail!=='discouraged'))
     const notes=[...new Set(ordered.map(e=>e.note).filter(Boolean))].slice(0,2)
