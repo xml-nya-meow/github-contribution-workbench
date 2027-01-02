@@ -8,7 +8,7 @@ const columns=new Set(('repo fullFirst full demand reuse accounts cold first lat
   'cached_input_tokens output_tokens reasoning_output_tokens uncached peak requests calls lookups tasks number topic '+
   'want fit ids rejected required id selected cited citations anchored issueCosts sourceMs preparedMs durationMs '+
   'adviceMs from available reread cost model promptChars prepareMs modelMs verifyMs totalMs wallMs setupMs exitMs '+
-  'policy rows action raw status path line kind exceptionIds turns initialChars addedChars coverage additions '+
+  'policy rows action raw status path line end kind exceptionIds turns initialChars addedChars coverage additions '+
   'sections paragraphs added chars truncated grade gap explicit initial atPolicy').split(' '))
 const fixedStrings=new Set([...dimensions,...topics,model,...('unknown allow forbid require conditional caution free conflict '+
   'applies depends exempt rule condition exception supported partial contradicted unclear none actor scope timing force '+
@@ -33,6 +33,10 @@ export function checkObservation(sample,spec,ref) {
   assert.equal(sample.repo,spec.repo)
   assert.equal(sample.repo,ref.repo)
   const grade=(row,positive)=>{
+    for (const p of row.required) {
+      assert.ok(spec.files.includes(p.path) && Number.isSafeInteger(p.line) && Number.isSafeInteger(p.end))
+      assert.ok(p.line>0 && p.line<=p.end)
+    }
     if (positive) {
       assert.ok(validGrades.includes(row.grade))
       assert.equal(row.grade==='supported',row.gap==='none')

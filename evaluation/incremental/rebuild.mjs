@@ -61,5 +61,18 @@ export async function rebuild(root,folder,i,spec=roster[i],ref=reference[i]) {
     }
   }
   const facts=cases.map(c=>publicFacts(c.snapshot))
+  // Include locators for missed evidence too, even when no arm cited it.
+  // They are added to the public diagnostics, never the grading prompt.
+  for (const arm of arms) {
+    const {policy,tasks}=sample[arm]
+    for (const row of [...(policy?.rows??[]),...tasks.flat()]) {
+      for (const p of row.required) {
+        const {file,line,end}=index.rows[p.id-1]
+        const path=index.files[file-1].path
+        if (p.path) assert.deepEqual([p.path,p.line],[path,line])
+        Object.assign(p,{path,line,end})
+      }
+    }
+  }
   return {sample,packet:blindPacket(index,ref,facts,candidates)}
 }
