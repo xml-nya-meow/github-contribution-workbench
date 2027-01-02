@@ -2,11 +2,11 @@
 
 在动手前核对仓库要求和已有工作，提交前再看一次变化。首版面向公开 GitHub 仓库、Issue 和 PR，界面为简体中文。
 
-**当前开发版**可从 [main 分支下载](https://github.com/xml-nya-meow/github-contribution-workbench/archive/refs/heads/main.zip)。已发布的 0.1.0 早于这轮修改。最后一批陌生项目的 28 项有据规则中，引擎判对 10 项，漏掉 15 项，判错 3 项，另有 1 处把缺少依据的事项当成要求。请把工作台用于找原文、看同题工作和重查变化，提交前亲自核实具体限制。[五轮测试记录](../evaluation/blind/results.md)
+**当前开发版**可从 [main 分支下载](https://github.com/xml-nya-meow/github-contribution-workbench/archive/refs/heads/main.zip)。已发布的 0.1.0 早于这轮修改。[本地规则匹配的早期测试](../evaluation/blind/results.md)发现了遗漏。现在可以选用已有 Codex 阅读原文、定位证据，并核实限制和例外。
 
 ## 安装
 
-1. [下载最新版本](https://github.com/xml-nya-meow/github-contribution-workbench/releases/latest)并解压到长期保留的目录。使用源码时可以直接打开仓库目录。
+1. [下载开发版](https://github.com/xml-nya-meow/github-contribution-workbench/archive/refs/heads/main.zip)并解压到长期保留的目录。使用源码时可以直接打开仓库目录。
 2. 在 Chrome 116 或更高版本的地址栏输入 `chrome://extensions`，打开「开发者模式」，选择「加载已解压的扩展程序」。
 3. 选择解压后的 **extension** 文件夹。该层可直接看到 `manifest.json`。安装后保留文件夹，浏览器会从这里加载扩展。
 4. 在扩展菜单找到 GitHub Contribution Workbench，点击分支图标打开侧边栏。可按需固定到工具栏。无需 Node、GitHub 登录或令牌。
@@ -26,6 +26,26 @@
 试试 [github/gitignore](https://github.com/github/gitignore) 的「来源与版本」。它使用自身贡献指南，同时继承账户默认行为准则。下图使用虚构数据演示「有人正在做」的情况。
 
 <img src="side-panel.png" width="320" alt="虚构示例，PR 9 已提出解决 Issue 4 的方案">
+
+## 让已有的 Codex 阅读规则
+
+点击检查后，展开「用已有 Codex 核对规则」。默认提供已找到的文件全文。请先看「未核对」和来源列表，未发现的文件、站外政策仍需另查。选择「改用节选」可以缩短输入，可能丢掉关键前提。
+
+1. 预览材料后点击「复制阅读材料」，放进新的只读 Codex 对话。不要允许它执行原文里的命令。此操作与描述开发目标的「给 Codex 的摘要」分开。
+2. 将模型返回的纯 JSON 粘贴回来，点击「核对引文与版本」。只接受当前快照中可唯一定位的引文。点「核对前后文」看完整句子，核实谁在何时、什么条件下可以做什么。真实引文也可能被误解。模型判断不会覆盖协作建议。
+3. 提交前重查。如果目标、来源和阅读材料相同，可点「重新定位上次引文」。侧栏只在本次会话内保留已定位的判断，不保留粘贴框原文。旧错误会一起沿用。请单独查看新认领、关联 PR 与任务变化。
+
+也可在项目根目录用 Node 22.12 或更高版本和已登录的 Codex CLI 运行。第一行只生成阅读材料，第二行调用 Codex，第三行在有可定位结论时再调用一次，核对附近原文和关键条件。调用会使用账户额度。
+
+```sh
+node scripts/semantic.mjs https://github.com/tj/commander.js
+node scripts/semantic.mjs https://github.com/tj/commander.js --codex
+node scripts/semantic.mjs https://github.com/tj/commander.js --codex --audit
+```
+
+用 `--verify` 从标准输入读取原始回答，可对重新获取的材料做定位核对。用 `--compact` 选择节选。原文超过 90,000 字符时，自动调用需明确指定 `--full` 或 `--compact`。CLI 的 `accepted` 仅表示引文已定位，`support` 是可选复核结果，`needsReview` 列出尚无完整支持的已定位判断。即使复核通过，也要检查远处条文和例外。
+
+[12 个新仓库的对照](../evaluation/semantic/README.md)中，节选省下 27.2% 输入 token 和 12.1% 总耗时。92 项有据规则中，状态正确、引用接近标注位置且独立模型盲审认为条件完整的结论从全文的 52 项降到 36 项。初读建议保留全文。
 
 ## 怎样理解建议
 

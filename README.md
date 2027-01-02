@@ -6,21 +6,37 @@ Before spending an evening on a fix, check what the project asks of contributors
 
 This is a read-only Chromium side panel for public GitHub pages. The interface is in Simplified Chinese. The rule detector handles a limited set of English patterns and a few Chinese phrases. Read the linked sources before acting.
 
-**Development snapshot.** On the [final unseen sample](evaluation/blind/results.md) the detector matched 10 of 28 explicit decisions. It missed an invitation requirement for opening PRs and an adopted AI policy. Check the contribution and PR sections yourself, including referenced policies. For the current development version use [main](https://github.com/xml-nya-meow/github-contribution-workbench/archive/refs/heads/main.zip). The published release predates these checks.
+**Development snapshot.** Download [main](https://github.com/xml-nya-meow/github-contribution-workbench/archive/refs/heads/main.zip) for the optional Codex reader. The published release predates this work. The [local pattern detector](evaluation/blind/results.md) missed an invitation requirement and an adopted policy in earlier tests. Always check the eligibility rules and exceptions yourself.
 
 <img align="right" width="246" alt="Side panel showing an open PR that may cover the issue. Synthetic demo project." src="docs/side-panel.png">
 
 ## Try it
 
-1. Download the [latest release](https://github.com/xml-nya-meow/github-contribution-workbench/releases/latest) or clone this repository. Extract the ZIP first.
+1. Download [main](https://github.com/xml-nya-meow/github-contribution-workbench/archive/refs/heads/main.zip) or clone this repository. Extract the ZIP first.
 2. In Chrome 116 or later, open `chrome://extensions`, enable Developer mode and choose **Load unpacked**. Select the **extension** directory containing manifest.json. No build, package install, sign-in or token is required.
 3. Open a public [repository](https://github.com/github/gitignore), [issue](https://github.com/pandas-dev/pandas/issues/72622) or [PR](https://github.com/pandas-dev/pandas/pull/72505). Click the extension icon. Check the target and optionally specify a code directory.
 4. Select **检查贡献条件** to read public evidence. Expand each rule to inspect its source. The screenshot shows a synthetic issue where a PR already proposes a fix.
 5. Look for **待人工判断** to inspect passages with no automatic verdict. For PRs, verify the target branch and pinned commit. Use **提交前重查** to compare against the first check. **给 Codex 的摘要** lets you enter your own goal and preview a brief before copying it.
 
-No comments, claims, pushes or model calls are made. The panel suggests whether to investigate, discuss, start local reproduction or wait. The decision stays with you.
+The panel makes no comments, claims, pushes or model calls. It suggests whether to investigate, discuss, start local reproduction or wait. The decision stays with you.
 
 <br clear="right">
+
+## Read the rules with Codex
+
+Open **用已有 Codex 核对规则** after a check. Preview the public guides, copy them to a fresh read-only Codex conversation and paste the JSON back. Verify the snapshot and exact quotes, then expand nearby lines to check context. Located findings remain separate from the task recommendation. An unchanged recheck can revalidate a previous reading in memory without a new model call. This preserves previous mistakes too.
+
+Full text is the default for the documents found. On [12 new repositories](evaluation/semantic/README.md), excerpt selection saved 27% of input tokens and 12% of elapsed time. Strict matches fell from 52 to 36 out of 92 reference decisions. A strict match requires a correct status, a nearby source citation and a blinded model review for substantive conditions.
+
+For a terminal workflow use Node 22.12+ and a compatible signed-in [Codex CLI](https://developers.openai.com/codex/noninteractive/). Only `--codex` sends public source passages for inference. This consumes account usage. The optional `--audit` adds another turn for nearby context when at least one finding has a verified location.
+
+```sh
+node scripts/semantic.mjs https://github.com/tj/commander.js
+node scripts/semantic.mjs https://github.com/tj/commander.js --codex
+node scripts/semantic.mjs https://github.com/tj/commander.js --codex --audit
+```
+
+The first command previews the prompt. Use `--verify` with a raw JSON answer on stdin to re-read the sources and check citations. Choose the same mode as the preview. `--compact` opts into lossy excerpts. Beyond 90,000 source characters, explicitly select `--full` or `--compact` for an automated call. The CLI starts in a temporary directory, ignores user configuration and requests an ephemeral read-only run with tools disabled. Use a trusted CLI installation. Treat all source and model text as untrusted. Check `gaps`, `unknown`, `rejected` and `needsReview`. A second opinion can miss exceptions in distant passages.
 
 ## What to verify
 
@@ -37,7 +53,7 @@ Anonymous REST requests have a [shared budget](https://docs.github.com/en/rest/u
 
 ## Test and package
 
-Use Node 22 or newer. The runtime and default tests have no package dependencies.
+Use Node 22.12 or newer. The runtime and default tests have no package dependencies.
 
 ```sh
 npm test
@@ -48,6 +64,6 @@ The packager uses Git archive on a clean checkout and prints the commit and ZIP 
 
 ## Next
 
-The first priority is broader independent evaluation of missed rules, exceptions and incomplete work links. A local PR preflight, maintainer policy preview and CLI or MCP clients can build on the [core](extension/core) later.
+Next, evaluate whether citing passage IDs can avoid losing correct findings to transcription errors. Use a fresh sample and measure exceptions and material prerequisites separately.
 
 [Apache-2.0](LICENSE). The referenced projects retain their own licenses.
