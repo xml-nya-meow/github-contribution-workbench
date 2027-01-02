@@ -1,10 +1,15 @@
 import {sectionReader} from '../extension/core/sections.mjs'
+import {receipt} from '../extension/core/transcript.mjs'
 import {judgmentSchema} from '../extension/core/judgment.mjs'
 import {reviewRequest,reviewResults,reviewSchema} from '../extension/core/support.mjs'
 
 export async function readPolicy(server,docs,mode='full') {
   const start=performance.now()
   const reader=await sectionReader(docs,mode)
+  return runReader(server,reader,start)
+}
+
+export async function runReader(server,reader,start=performance.now()) {
   const ready=performance.now()
   const thread=await server.start(reader.tool?reader.read:null)
   const reply=await thread.ask(reader.start.prompt,judgmentSchema)
@@ -12,7 +17,7 @@ export async function readPolicy(server,docs,mode='full') {
   const reading=await reader.finish(reply.result)
   if (reader.steps.length!==reply.lookups) throw Error('Incomplete evidence receipt')
   const end=performance.now()
-  return {...reading,thread,mode,cost:{
+  return {...reading,thread,receipt:receipt(reader,reading.report),mode:reader.mode,cost:{
     model:reply.model,tokens:reply.tokens,requests:reply.requests,turns:1,lookups:reply.lookups,
     initialChars:reader.start.prompt.length,addedChars:reading.steps.reduce((n,s)=>n+s.chars,0),
     prepareMs:ready-start,modelMs:returned-ready,verifyMs:end-returned,totalMs:end-start
