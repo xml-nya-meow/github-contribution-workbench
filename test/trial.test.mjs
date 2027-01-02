@@ -15,7 +15,7 @@ const row={repo:'a/demo',rev:'1'.repeat(40),branch:'main',issues:[1,2,3].map(num
 const docs=[{repo:row.repo,rev:row.rev,path:'guide.md',type:'guide',
   text:'# Local\n\nContact us.\n\n# Background\n\n'+'Historical fact.\n\n'.repeat(360)}]
 const load=async i=>({docs,snapshot:fixture(row,row.issues[i],'Task '+(i+1))})
-function mock(log) {
+function mock(log,after=false) {
   let id=0
   const tokens={input_tokens:100,cached_input_tokens:50,output_tokens:20,reasoning_output_tokens:0}
   return async (fn,options)=>{
@@ -27,6 +27,10 @@ function mock(log) {
         log.push({thread,prompt})
         if (prompt.includes('Current issue ')) {
           const {number}=JSON.parse(prompt.split('Current issue ').at(-1))
+          if (read && after && number===2) {
+            read({sections:[],paragraphs:[4]})
+            reply.lookups++
+          }
           return {...reply,result:{number,discussion:{fit:'applies',detail:'先沟通',ids:[2]},
             coding:{fit:'unknown',detail:'',ids:[]},tests:{fit:'unknown',detail:'',ids:[]}}}
         }
@@ -41,6 +45,23 @@ function mock(log) {
     }})
   }
 }
+test('continued arm keeps one thread and charges late evidence to its own question',async()=>{
+  const log=[]
+  const run=await trial(row,'demand',load,{continued:true,host:mock(log,true)})
+  assert.ok(!run.failed,run.error)
+  assert.deepEqual(sequence(0,true),['full','demand'])
+  assert.deepEqual(sequence(1,true),['demand','full'])
+  assert.deepEqual(log.map(t=>t.thread),[1,1,1,1])
+  assert.deepEqual(run.issues.map(t=>t.cost.lookups),[0,1,0])
+  assert.deepEqual(run.issues.map(t=>t.available.includes(4)),[false,true,true])
+  assert.equal(run.policy.steps.length,1)
+  assert.equal(run.issues[0].snapshot,run.policy.result.snapshot)
+  assert.equal(run.issues[1].snapshot,run.issues[2].snapshot)
+  assert.notEqual(run.issues[1].snapshot,run.issues[0].snapshot)
+  assert.deepEqual(run.issues[1].delivery.steps[0].added,[4])
+  assert.equal(run.issues[0].delivery.remaining,2)
+  assert.equal(run.issues[2].delivery.remaining,1)
+})
 test('full keeps a single conversation, incremental revalidates the union and diagnostic shares the full result',async()=>{
   const logs={full:[],demand:[],reuse:[]}
   const arms={}

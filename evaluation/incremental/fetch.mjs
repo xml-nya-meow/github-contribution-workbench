@@ -8,6 +8,7 @@ import {publicFacts} from '../../extension/core/applicability.mjs'
 import {fixture} from './fixtures.mjs'
 import {sha} from './source.mjs'
 import roster from './roster.json' with {type:'json'}
+import {experiment} from './study.mjs'
 
 export async function fetchInputs(folder,{rows=roster,fetcher=fetch}={}) {
   const root=await realpath(fileURLToPath(new URL('../../',import.meta.url)))
@@ -53,7 +54,7 @@ export async function fetchInputs(folder,{rows=roster,fetcher=fetch}={}) {
   return {files,issues}
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
-  const [folder,flag]=process.argv.slice(2)
+  const {args:[folder,flag],roster:rows}=experiment()
   if (!folder || flag!=='--github') throw Error('Provide a new external corpus directory and --github')
-  console.log(await fetchInputs(folder))
+  console.log(await fetchInputs(folder,{rows}))
 }

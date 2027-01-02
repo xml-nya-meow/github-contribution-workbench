@@ -7,7 +7,8 @@ import {receipt,restore} from '../../extension/core/transcript.mjs'
 import {inputs} from './fixtures.mjs'
 
 export const model='gpt-6.3-astra'
-export const sequence=i=>[0,3].includes(i%4)?['full','demand','reuse']:['demand','full','reuse']
+export const sequence=(i,continued=false)=>continued?(i%2?['demand','full']:['full','demand']):
+  [0,3].includes(i%4)?['full','demand','reuse']:['demand','full','reuse']
 const now=()=>performance.now()
 function summarize(read) {
   return {result:read.result,steps:read.steps,coverage:read.report.coverage,
@@ -26,14 +27,15 @@ export async function reconstruct(docs,mode,stored) {
   return {...restored,mode,receipt:receipt(reader,restored.report)}
 }
 
-export async function trial(row,arm,load,{host=withCodex,reference}={}) {
+export async function trial(row,arm,load,{host=withCodex,reference,continued=false}={}) {
   const out={repo:row.repo,rev:row.rev,arm,model,issues:[],started:new Date().toISOString()}
   const start=now()
   try {
-    if (!['full','demand','reuse'].includes(arm)) throw Error('Unknown arm')
+    if (!sequence(0,continued).includes(arm)) throw Error('Unknown arm')
+    if (continued) out.continued=true
     await host(async server=>{
       out.setupMs=now()-start
-      const acquire=policyBatch(server,'demand')
+      let acquire=policyBatch(server,'demand',{shareHistory:continued})
       let full,receiptForReplay
       for (let i=0;i<row.issues.length;i++) {
         const checkpoint=now()
@@ -64,14 +66,18 @@ export async function trial(row,arm,load,{host=withCodex,reference}={}) {
         }
         current.preparedMs=now()-checkpoint
         const adviceStart=now()
-        const result=await advise(server,snapshot,read,arm==='full'?full.thread:undefined)
+        const result=await advise(server,snapshot,read,arm==='full'?full.thread:continued?read.thread:undefined)
         current.adviceMs=now()-adviceStart
         current.durationMs=i?now()-checkpoint:current.adviceMs
-        current.snapshot=read.packet.snapshot
+        current.snapshot=result.delivery?.after??read.packet.snapshot
+        if (result.delivery) current.delivery=result.delivery
         current.cost=result.cost
         current.rows=result.report.rows.map(({evidence,...row})=>row)
         current.available=result.available
         out.issues.push(current)
+        if (continued && arm==='demand' && result.report.rows.some(r=>r.rejected)) {
+          acquire=policyBatch(server,'demand',{shareHistory:true})
+        }
         if (!i) out.firstMs=arm==='reuse'?out.coldMs+current.durationMs:now()-start
       }
       out.beforeExitMs=now()-start
@@ -88,4 +94,4 @@ export async function trial(row,arm,load,{host=withCodex,reference}={}) {
     out.coldMs+out.issues.reduce((sum,r)=>sum+r.durationMs,0)+out.exitMs:out.wallMs
   return out
 }
-export const measure=(root,row,arm,reference)=>trial(row,arm,i=>inputs(root,row,i),{reference})
+export const measure=(root,row,arm,reference,continued=false)=>trial(row,arm,i=>inputs(root,row,i),{reference,continued})

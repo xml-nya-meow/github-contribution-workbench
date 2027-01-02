@@ -4,9 +4,9 @@ import {fileURLToPath} from 'node:url'
 import {isAbsolute,relative,resolve} from 'node:path'
 import {measure,sequence} from './trial.mjs'
 import {inputs} from './fixtures.mjs'
-import roster from './roster.json' with {type:'json'}
+import {experiment} from './study.mjs'
 
-const [root,folder,flag]=process.argv.slice(2)
+const {args:[root,folder,flag],roster,continued}=experiment()
 if (!root || !folder || flag!=='--codex') throw Error('Supply corpus, a new output folder outside the checkout and --codex')
 const checkout=await realpath(fileURLToPath(new URL('../../',import.meta.url)))
 const parent=await realpath(resolve(folder,'..'))
@@ -15,10 +15,10 @@ if (!isAbsolute(path) && path!=='..' && !path.startsWith('../') && !path.startsW
 for (const row of roster) for (const i of row.issues.keys()) await inputs(root,row,i)
 await mkdir(folder)
 for (const [i,row] of roster.entries()) {
-  for (const arm of sequence(i)) {
+  for (const arm of sequence(i,continued)) {
     const output=resolve(folder,i+'-'+arm+'.json')
     const reference=arm==='reuse'?JSON.parse(await readFile(resolve(folder,i+'-full.json'))):undefined
-    const result=await measure(root,row,arm,reference)
+    const result=await measure(root,row,arm,reference,continued)
     await writeFile(output,JSON.stringify(result),{flag:'wx'})
     console.log(i,row.repo,arm,result.failed?'FAILED':'complete',result.issues.length,Math.round(result.wallMs))
   }
