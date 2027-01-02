@@ -15,6 +15,43 @@ const fixedStrings=new Set([...dimensions,...topics,model,...('unknown allow for
   'steps evidence other shape duplicate unmatched').split(' ')])
 const validGrades=['supported','partial','contradicted','unclear']
 
+// Recompute the objective part of support from the public receipt. All
+// arms must agree on the one source location for a given paragraph ID.
+export function checkEvidence(row,expected,files,positions) {
+  const policy=!!row.action
+  const required=policy?(expected?['rule','condition','exception'].flatMap(kind=>
+    expected[kind+'s'].map(id=>[id,kind])):[]):expected.ids.map(id=>[id,undefined])
+  assert.deepEqual(row.required.map(p=>[p.id,p.kind]),required)
+  const locate=(id,place)=>{
+    const [path,a,b]=place
+    assert.ok(Number.isSafeInteger(id) && id>0 && files.includes(path))
+    assert.ok(Number.isSafeInteger(a) && Number.isSafeInteger(b) && a>0 && a<=b)
+    if (positions.has(id)) assert.deepEqual(place,positions.get(id))
+    positions.set(id,place)
+  }
+  assert.equal(row.ids.length,new Set(row.ids).size)
+  assert.equal(row.citations.length,row.ids.length)
+  row.ids.forEach((id,i)=>locate(id,row.citations[i]))
+  const value=row.status??row.fit
+  assert.equal(value!=='unknown',row.ids.length>0)
+  for (const p of row.required) {
+    locate(p.id,[p.path,p.line,p.end])
+    assert.equal(p.cited,row.ids.includes(p.id))
+    assert.ok(!p.cited || p.selected)
+    assert.ok(!p.initial || (p.atPolicy??p.selected))
+    if (!policy) assert.ok(!p.selected || p.atPolicy)
+    if (p.kind==='exception') assert.equal(p.explicit,row.exceptionIds.includes(p.id))
+  }
+  let near
+  if (policy) {
+    const primary=row.required.find(p=>p.id===expected?.primary)
+    assert.equal(row.selected,primary?.selected??null)
+    assert.ok(row.exceptionIds.every(id=>row.ids.includes(id)))
+    near=primary && row.citations.some(([path,a,b])=>path===primary.path && a<=primary.line+2 && b>=primary.line-2)
+  } else near=row.required.some(p=>p.cited)
+  assert.equal(row.anchored,!!near && value===row.want)
+}
+
 // Publishing is by allowlist. Free text, titles, prompts, model reasoning,
 // original passages, author names and local directories cannot enter a row.
 export function checkObservation(sample,spec,ref) {
@@ -32,11 +69,8 @@ export function checkObservation(sample,spec,ref) {
   validate(sample)
   assert.equal(sample.repo,spec.repo)
   assert.equal(sample.repo,ref.repo)
+  const positions=new Map()
   const grade=(row,positive)=>{
-    for (const p of row.required) {
-      assert.ok(spec.files.includes(p.path) && Number.isSafeInteger(p.line) && Number.isSafeInteger(p.end))
-      assert.ok(p.line>0 && p.line<=p.end)
-    }
     if (positive) {
       assert.ok(validGrades.includes(row.grade))
       assert.equal(row.grade==='supported',row.gap==='none')
@@ -49,7 +83,9 @@ export function checkObservation(sample,spec,ref) {
     if (arm!=='reuse') {
       assert.deepEqual(policy.rows.map(r=>r.action),dimensions)
       for (const row of policy.rows) {
-        assert.equal(row.want,ref.checks.find(c=>c.key===row.action)?.status??'unknown')
+        const expected=ref.checks.find(c=>c.key===row.action)
+        assert.equal(row.want,expected?.status??'unknown')
+        checkEvidence(row,expected,spec.files,positions)
         grade(row,row.status!=='unknown')
       }
     } else assert.equal(policy,undefined)
@@ -59,6 +95,7 @@ export function checkObservation(sample,spec,ref) {
       for (const row of task) {
         assert.equal(row.number,spec.issues[j].number)
         assert.equal(row.want,ref.tasks[j][row.topic].fit)
+        checkEvidence(row,ref.tasks[j][row.topic],spec.files,positions)
         grade(row,row.fit!=='unknown')
       }
     }
