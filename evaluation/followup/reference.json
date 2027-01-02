@@ -1,0 +1,633 @@
+[
+  {
+    "repo": "open-telemetry/opentelemetry-python",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "primary": 230,
+        "note": "AI-assisted PRs must stay narrowly focused on the requested work. Exclude unrelated cleanup and improvements unless essential for correctness. Follow the general small, single-change PR guidance, aiming below 500 lines excluding deletions, generated files and test fixtures. Read the AI guidance before contributing. An agent tasked with an issue must first establish maintainer agreement on the approach.",
+        "rules": [
+          230
+        ],
+        "conditions": [
+          7,
+          118,
+          119,
+          120,
+          225,
+          228,
+          231
+        ],
+        "exceptions": [
+          230
+        ]
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "primary": 229,
+        "note": "Do not publish AI-generated issue or PR comments, even through a human account. Repository discussions are reserved for humans.",
+        "rules": [
+          229
+        ],
+        "conditions": [
+          231
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "primary": 231,
+        "note": "Agents must not comment on issue threads for users. Issue and PR discussions are human-only. This does not establish a separate ban on agents submitting PRs.",
+        "rules": [
+          231
+        ],
+        "conditions": [
+          229
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "disclosure",
+        "status": "caution",
+        "primary": 258,
+        "note": "Credit AI in a commit trailer when a significant portion came unchanged from a tool. The project uses advisory wording and specifies Assisted-by as the format.",
+        "rules": [
+          258
+        ],
+        "conditions": [
+          258
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "primary": 231,
+        "note": "When a user or prompt delegates an issue to an agent, establish maintainer agreement on the implementation approach in issue comments first and resolve uncertainties there before coding. The human must handle the discussion. This is not a general prior-approval rule for human contributors. Separately, before contributing a new package, check name availability and escalate an occupied name to a maintainer, the weekly group meeting or the package registry.",
+        "rules": [
+          231
+        ],
+        "conditions": [
+          229,
+          223
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "primary": 138,
+        "note": "Set up supported Python versions and tox. The PR workflow lists tox from the repository root before branch edits. Individual environments and local hooks are options. Include meaningful tests when applicable. Review expects clear CI. All tests including Contrib must pass at merge. Public symbol changes have a separate check and can get a reviewer-approved bypass. For incompatible Core changes, coordinate a paired Contrib PR with reciprocal commit references. Merge Contrib first and restore the Core reference. The document does not specify a second full local run immediately before submission.",
+        "rules": [
+          138,
+          171,
+          176,
+          256
+        ],
+        "conditions": [
+          31,
+          32,
+          68,
+          82,
+          134,
+          140,
+          142,
+          160,
+          161,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          173
+        ],
+        "exceptions": [
+          82
+        ]
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "primary": 125,
+        "note": "External contributors may submit code PRs, but must sign the contributor agreement before contributing. Use a personal-account fork rather than an organization fork, submit against the main project and enable maintainer edits to facilitate rebasing. The agreement is checked again at review.",
+        "rules": [
+          125
+        ],
+        "conditions": [
+          5,
+          126,
+          154,
+          171,
+          181,
+          183
+        ],
+        "exceptions": []
+      }
+    ],
+    "tasks": [
+      {
+        "number": 6213,
+        "discussion": {
+          "fit": "depends",
+          "note": "See discussion. The choice between changing shutdown behavior and documenting it is unresolved by the title. If an agent is delegated the issue, the human must settle the direction with maintainers first. Mere human use of suggestions does not establish delegation.",
+          "ids": [
+            229,
+            231
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and disclosure if AI assists the patch. Keep the work limited to the chosen shutdown behavior or documentation change. The disclosure recommendation depends on substantial unchanged tool output.",
+          "ids": [
+            7,
+            228,
+            230,
+            231,
+            258
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. The contributor workflow applies even if the patch only documents the behavior. Meaningful change-specific tests are expected where applicable, particularly for a shutdown behavior fix.",
+          "ids": [
+            134,
+            138,
+            140,
+            171,
+            176,
+            256
+          ]
+        }
+      },
+      {
+        "number": 6137,
+        "discussion": {
+          "fit": "depends",
+          "note": "See discussion. A serialization bug does not itself trigger prior consultation for a human. Delegating the issue to an agent would trigger the agreement requirement.",
+          "ids": [
+            229,
+            231
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and disclosure for AI-assisted work. Keep the patch focused on bytes serialization across the affected components. No beginner-specific restriction is established.",
+          "ids": [
+            7,
+            228,
+            230,
+            231,
+            258
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. A code fix for serialization failures calls for relevant regression coverage under the AI-assisted testing guidance, alongside the general contributor workflow.",
+          "ids": [
+            134,
+            138,
+            140,
+            171,
+            176,
+            256
+          ]
+        }
+      },
+      {
+        "number": 6212,
+        "discussion": {
+          "fit": "depends",
+          "note": "See discussion. Neither the proposal wording nor the feature label establishes a general consultation gate. If an agent is tasked with implementation, the human must first secure agreement on the deprecation approach.",
+          "ids": [
+            229,
+            231
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and disclosure for AI-assisted changes. Limit the work to the proposed deprecation. The feature label does not introduce a separate AI rule.",
+          "ids": [
+            7,
+            228,
+            230,
+            231,
+            258
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. The general workflow applies, with meaningful coverage where a code change implements deprecation behavior. The title alone does not establish a compatibility break requiring paired PRs.",
+          "ids": [
+            134,
+            138,
+            140,
+            160,
+            161,
+            171,
+            176,
+            256
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "repo": "quarkusio/quarkus",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "primary": 482,
+        "note": "The agent instructions require validation, human oversight of AI-generated code before submission and responsibility for the result. The contributor guide points to a separate AI policy covering all contributions and asks users to read it before opening issues or PRs. Its terms beyond the supplied files remain unknown.",
+        "rules": [
+          482
+        ],
+        "conditions": [
+          450,
+          451
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "primary": 482,
+        "note": "The agent checklist requires validation of changes and human oversight before AI-generated code is submitted. Keep the contributor responsible. Ordinary committer review before merge is a separate step.",
+        "rules": [
+          482
+        ],
+        "conditions": [
+          478
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "primary": 443,
+        "note": "For a dependency requiring a repository outside Maven Central, consult the core team first and obtain agreement for that specific exception before adding it. No general advance consultation requirement is established.",
+        "rules": [
+          443
+        ],
+        "conditions": [
+          442,
+          444
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "primary": 136,
+        "note": "Include PR tests, run Java and native tests, register new native modules for CI and pass project CI. Use fork CI for significant work. A full pre-submission build is recommended. For extensions the suggested sequence is a quick repository build, extension build, integration tests and native integration tests with discretion on small changes. For core changes use targeted tests and usually wait for green fork CI before review, exercising judgment on failures. Quick builds skip tests and most integration tests need native activation. Avoid parallel tests. The sample-app check is advice for substantial changes. Validate significant documentation with a docs-enabled build, a docs module build and output inspection. Relevant TCK and extension dependency checks are recommended locally. External repositories need prior approval and a clean build. Agent instructions additionally call for reproducer tests and feature coverage.",
+        "rules": [
+          132,
+          136,
+          137,
+          138,
+          139,
+          140,
+          481
+        ],
+        "conditions": [
+          133,
+          142,
+          175,
+          213,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          223,
+          224,
+          225,
+          226,
+          228,
+          285,
+          315,
+          376,
+          377,
+          379,
+          382,
+          384,
+          386,
+          411,
+          412,
+          438,
+          442,
+          443,
+          444,
+          448,
+          478,
+          509,
+          510
+        ],
+        "exceptions": [
+          220,
+          228
+        ]
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "primary": 111,
+        "note": "Outside contributions, including fixes and other PRs, are welcome through GitHub PRs from the contributor's own fork. Roadmap alignment affects review priority rather than eligibility. Contributions are subject to licensing, origin certification and applicable law, and contributors must configure authorship correctly. Committer review is required before merge, not advance authorization to submit.",
+        "rules": [
+          111,
+          2
+        ],
+        "conditions": [
+          3,
+          69,
+          71,
+          73,
+          112,
+          116,
+          124
+        ],
+        "exceptions": []
+      }
+    ],
+    "tasks": [
+      {
+        "number": 59677,
+        "discussion": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review for any AI-generated Java examples submitted as code. Documentation placement does not establish an oversight exemption.",
+          "ids": [
+            450,
+            451,
+            482
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. The documentation build and output inspection are strongly recommended if the correction is significant. The title alone does not establish its size. No express documentation-only waiver of the general PR testing language is supplied.",
+          "ids": [
+            135,
+            136,
+            137,
+            138,
+            139,
+            376,
+            377,
+            379,
+            382,
+            384,
+            386
+          ]
+        }
+      },
+      {
+        "number": 59663,
+        "discussion": {
+          "fit": "depends",
+          "note": "See discussion only if the proposed integration needs a dependency repository outside Maven Central. Neither the proposal label nor the service name establishes that trigger or a general proposal approval process.",
+          "ids": [
+            442,
+            443,
+            444
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review for AI-generated implementation code. The proposal and ecosystem labels establish no special AI exemption or permission.",
+          "ids": [
+            450,
+            451,
+            482
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests for an implementation PR in this project. The extension workflow and recommended dependency check are relevant to a new extension. Register any new native integration-test module. The proposal does not establish where implementation would ultimately occur.",
+          "ids": [
+            132,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            213,
+            216,
+            217,
+            218,
+            219,
+            220,
+            285,
+            438,
+            481
+          ]
+        }
+      },
+      {
+        "number": 59581,
+        "discussion": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review for AI-generated fix code. Neither the REST Client area nor the Windows label establishes a different AI rule.",
+          "ids": [
+            450,
+            451,
+            482
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. REST Client is specifically within the recommended compatibility-suite coverage. For an extension fix, follow the recommended extension workflow, with discretion on its native integration build for a small change. Agent guidance calls for a reproducer. Windows does not waive testing. The stated platform limitation concerns optional coverage reporting.",
+          "ids": [
+            132,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            213,
+            216,
+            217,
+            218,
+            219,
+            220,
+            285,
+            411,
+            412,
+            413,
+            481
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "repo": "tildearrow/furnace",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "caution",
+        "primary": 5,
+        "note": "Contributors are strongly discouraged from using AI to write code, but there is no categorical code ban. If AI use is unavoidable, contributors must not delegate blindly and should critically assess and develop the output themselves. The review and disclosure duties also apply.",
+        "rules": [
+          5,
+          6
+        ],
+        "conditions": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "primary": 10,
+        "note": "Any AI use for a contribution must be disclosed. Contributors must also acknowledge to themselves that they have read and understood the policy and privately recite its prescribed responsibility reminder. No disclosure location or timing is specified.",
+        "rules": [
+          9,
+          10
+        ],
+        "conditions": [
+          11,
+          12
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "primary": 6,
+        "note": "Contributors using AI must not blindly delegate their work to it. They are directed to assess its output critically and develop it further themselves. No formal verification procedure is specified.",
+        "rules": [
+          6
+        ],
+        "conditions": [],
+        "exceptions": []
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "primary": 80,
+        "note": "Contributors making major changes to playback must test older songs for compatibility. The maintainer separately runs a test suite. That does not replace contributor testing. No general submission-time testing requirement or specific command is stated.",
+        "rules": [
+          80
+        ],
+        "conditions": [
+          74,
+          81
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "primary": 28,
+        "note": "Outside contributors may submit code fixes and improvements through a fork and pull request. The documented workflow is to fork and clone, then commit and push modifications and submit a pull request. No special contributor eligibility gate is stated.",
+        "rules": [
+          28,
+          96
+        ],
+        "conditions": [
+          20,
+          21
+        ],
+        "exceptions": []
+      }
+    ],
+    "tasks": [
+      {
+        "number": 3002,
+        "discussion": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "The coding, review and disclosure checks apply to AI assistance with this export bug fix. No label-specific AI restriction is established.",
+          "ids": [
+            5,
+            6,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "tests": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        }
+      },
+      {
+        "number": 2985,
+        "discussion": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "The coding, review and disclosure checks apply to AI assistance with this input interface bug fix.",
+          "ids": [
+            5,
+            6,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "tests": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        }
+      },
+      {
+        "number": 2972,
+        "discussion": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "The coding, review and disclosure checks apply to AI assistance with the requested interface improvement.",
+          "ids": [
+            5,
+            6,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "tests": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        }
+      }
+    ]
+  }
+]
