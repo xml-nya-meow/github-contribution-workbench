@@ -20,7 +20,8 @@ function show() {
   $('run').className=''
   $('run').textContent=s?'提交前重查':'检查贡献条件'
   if (s) {
-    status('读取于 '+new Date(s.latest.at).toLocaleString('zh-CN')+(s.start===s.latest?' · 起始快照':' · 复查结果'))
+    status('读取于 '+new Date(s.latest.at).toLocaleString('zh-CN')+
+      (!s.isCurrent()?' · 历史快照，需重查':s.start===s.latest?' · 起始快照':' · 复查结果'))
     const entry=render(s.latest,s.start,()=>{s.start=s.latest;show()},s)
     $('result').append(entry)
   } else status(current?'点击后才会读取 GitHub 公开数据。':'打开 GitHub 仓库、Issue 或 PR，也可以手动指定链接。')
@@ -85,7 +86,8 @@ $('target').onsubmit=async e=>{
     const previous=history.get(k)
     history.delete(k)
     if (history.size>=8) history.delete(history.keys().next().value)
-    history.set(k,{start:previous?.start||result,latest:result,goal:previous?.goal,sources,readings})
+    history.set(k,{start:previous?.start||result,latest:result,goal:previous?.goal,sources,readings,
+      isCurrent:()=>sequence===id && key()===k && parseTarget($('url').value.trim())?.url===t.url})
     show()
   } catch(error) {
     if (sequence!==id) return

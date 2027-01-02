@@ -177,8 +177,9 @@ function reviewPanel(entry) {
   reuse.hidden=true
   const results=el('section')
   results.setAttribute('aria-live','polite')
-  const {latest,readings}=entry
-  let reader,packet,mode=readings.preferred(latest)??'full'
+  const {latest,readings,isCurrent}=entry
+  if (!isCurrent()) box.append(el('p','这是历史快照。仍可查看上次材料，重查任务和来源后才能保存或复用判断。','warn'))
+  let reader,packet,mode=(isCurrent() && readings.preferred(latest))||'full'
   async function build() {
     packet=null
     reuse.hidden=true
@@ -189,7 +190,7 @@ function reviewPanel(entry) {
     try {
       reader=await sectionReader(entry.sources,mode,{interactive:true})
       packet=reader.start
-      const prior=readings.match(latest,reader)
+      const prior=isCurrent() && readings.match(latest,reader)
       reuse.hidden=!prior
       reuse.textContent=prior && prior.from!==latest.target.number ?
         '复用同仓规则 · 来自 #'+prior.from : '重新定位上次引文'
@@ -212,10 +213,18 @@ function reviewPanel(entry) {
     check.disabled=toggle.disabled=reuse.disabled=answer.disabled=true
     results.replaceChildren()
     try {
+      if (previous && !isCurrent()) {
+        results.append(el('p','当前任务或范围已变化，请重新检查后复用。','warn'))
+        return
+      }
       // Keep prior supplemental passages out of any new manual conversation.
       const reply=previous
         ? await readings.reuse(latest,await sectionReader(entry.sources,mode,{interactive:true}))
         : await acceptReply(reader,JSON.parse(answer.value))
+      if (previous && !isCurrent()) {
+        results.append(el('p','材料已变化，请重新检查。','warn'))
+        return
+      }
       const {report}=reply
       packet=reply.packet
       reuse.hidden=true
@@ -235,7 +244,9 @@ function reviewPanel(entry) {
         status.textContent='复用的阅读范围 · '+packet.included+' / '+packet.total+' 行正文'
       } else {
         const located=receipt(reader,report)
-        if (located && !readings.remember(latest,located)) results.append(el('p','来源或任务未核齐，未保存供复用。','warn'))
+        if (located && (!isCurrent() || !readings.remember(latest,located))) {
+          results.append(el('p','来源或任务未核齐，未保存供复用。','warn'))
+        }
       }
       results.append(el('p','已定位 '+report.accepted.length+' 项 · 未通过 '+report.rejected.length+' 项','meta'),
         el('p','以下是模型判断。原句可定位，仍需核实语义、范围与例外。结果不会覆盖上方建议。','warn'))
