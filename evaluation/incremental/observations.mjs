@@ -91,9 +91,16 @@ export function checkObservation(sample,spec,ref,continued=false) {
         grade(row,row.status!=='unknown')
       }
     } else assert.equal(policy,undefined)
-    let added=new Set(),calls=0
+    let added=new Set(),calls=0,origin
     for (const [j,task] of tasks.entries()) {
       const spent=issueCosts[j]
+      if (arm==='demand') {
+        if (j===0) assert.ok(!spent.reread)
+        if (!j || spent.reread) {
+          assert.equal(spent.from,undefined)
+          origin=spent.number
+        } else assert.equal(spent.from,origin)
+      } else assert.ok(!spent.reread && spent.from===undefined)
       if (continued && arm==='demand') {
         if (!j || spent.reread) {
           added=new Set()
@@ -122,7 +129,10 @@ export function checkObservation(sample,spec,ref,continued=false) {
         grade(row,row.fit!=='unknown')
       }
     }
-    const run={model,policy:policy??sample.full.policy,issues:issueCosts,
+    // The public export keeps only the cost of each reread. Restore the
+    // private record's nesting before checking all per-request token sums.
+    const issues=issueCosts.map(({reread,...item})=>({...item,reread:reread && {cost:reread}}))
+    const run={model,policy:policy??sample.full.policy,issues,
       coldMs:spent.cold.ms,firstMs:spent.first.ms,totalMs:spent.total.ms}
     const rebuilt=accounts(run)
     assert.deepEqual(rebuilt,spent)

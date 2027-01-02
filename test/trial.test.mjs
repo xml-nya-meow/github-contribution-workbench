@@ -15,7 +15,7 @@ const row={repo:'a/demo',rev:'1'.repeat(40),branch:'main',issues:[1,2,3].map(num
 const docs=[{repo:row.repo,rev:row.rev,path:'guide.md',type:'guide',
   text:'# Local\n\nContact us.\n\n# Background\n\n'+'Historical fact.\n\n'.repeat(360)}]
 const load=async i=>({docs,snapshot:fixture(row,row.issues[i],'Task '+(i+1))})
-function mock(log,after=false) {
+function mock(log,after=false,rejectFirst=false) {
   let id=0
   const tokens={input_tokens:100,cached_input_tokens:50,output_tokens:20,reasoning_output_tokens:0}
   return async (fn,options)=>{
@@ -31,7 +31,7 @@ function mock(log,after=false) {
             read({sections:[],paragraphs:[4]})
             reply.lookups++
           }
-          return {...reply,result:{number,discussion:{fit:'applies',detail:'先沟通',ids:[2]},
+          return {...reply,result:{number,discussion:{fit:'applies',detail:'先沟通',ids:[rejectFirst && number===1?999:2]},
             coding:{fit:'unknown',detail:'',ids:[]},tests:{fit:'unknown',detail:'',ids:[]}}}
         }
         if (read) {
@@ -166,4 +166,23 @@ test('local evidence replay can produce blinded cards without disclosing the arm
   saved.issues[1].delivery.after=saved.issues[0].snapshot
   await writeFile(dest,JSON.stringify(saved))
   await assert.rejects(rebuild(folder,continued,0,spec,gold,true))
+  // A rejected first issue forced another policy call in the frozen
+  // comparison. Its public receipt contains the cost but no raw rereading.
+  const rerun=await trial(row,'demand',load,{host:mock([],true,true),continued:true})
+  await writeFile(dest,JSON.stringify(rerun))
+  const again=await rebuild(folder,continued,0,spec,gold,true)
+  distribute(again.packet,{hash:again.packet.hash,result:{reviews:again.packet.ordered.map((_,i)=>(
+    {id:i+1,grade:'supported',gap:'none'}))}})
+  const exported=JSON.parse(JSON.stringify(again.sample))
+  const arm=exported.demand
+  assert.equal(arm.issueCosts[1].reread.tokens.input_tokens,100)
+  assert.equal(arm.issueCosts[2].from,2)
+  assert.equal(arm.accounts.later.tokens.input_tokens,300)
+  assert.equal(arm.accounts.total.calls,5)
+  checkObservation(exported,spec,gold,true)
+  arm.issueCosts[2].from=1
+  assert.throws(()=>checkObservation(exported,spec,gold,true))
+  arm.issueCosts[2].from=2
+  arm.issueCosts[1].reread.tokens.input_tokens--
+  assert.throws(()=>checkObservation(exported,spec,gold,true),/usage total/)
 })
