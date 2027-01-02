@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {advise} from '../scripts/advice.mjs'
 import {sectionReader} from '../extension/core/sections.mjs'
-import {checkIssue,issueQuestion} from '../extension/core/applicability.mjs'
+import {checkIssue,issueQuestion,publicFacts} from '../extension/core/applicability.mjs'
 const s=n=>({target:{kind:'issue',number:n},project:{archived:false},gaps:[],
   work:{kind:'issue',number:n,title:'Example '+n,summary:'Private goal',assignees:['NotAField'],
     labels:['docs'],state:'open',locked:false,claims:[],related:[]}})
@@ -16,6 +16,18 @@ async function fixture() {
 }
 const blank=()=>({fit:'unknown',detail:'',ids:[]})
 const proposal=number=>({number,discussion:blank(),coding:blank(),tests:{fit:'exempt',detail:'文档豁免',ids:[3,5]}})
+
+test('unverified issue history cannot be passed to a reader as a negative observation',()=>{
+  const issue=s(2)
+  assert.equal(publicFacts(issue).overlap,false)
+  issue.gaps.push('PR search unavailable')
+  assert.equal(publicFacts(issue).overlap,null)
+  assert.equal(publicFacts(issue).claimed,null)
+  issue.work.related.push({relation:'closing',state:'open'})
+  issue.work.claims.push({stale:false})
+  assert.equal(publicFacts(issue).overlap,true)
+  assert.equal(publicFacts(issue).claimed,true)
+})
 
 test('issue questions preserve exceptions, isolate public facts and reject stale numbers or undelivered IDs',async()=>{
   const f=await fixture()

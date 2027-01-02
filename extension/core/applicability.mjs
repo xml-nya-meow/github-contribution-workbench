@@ -11,8 +11,8 @@ export function publicFacts({target,project,work,gaps}) {
   return {number:work.number,title:work.title.slice(0,300),labels:work.missing?.includes('labels')?null:work.labels,
     state:work.state,locked:work.locked,archived:project.archived,
     assigned:work.missing?.includes('assignees')?null:!!work.assignees.length,
-    claimed:work.claims.some(c=>!c.stale),
-    overlap:work.related.some(p=>p.relation==='closing' && ['open','merged'].includes(p.state)),
+    claimed:work.claims.some(c=>!c.stale) || (gaps.length?null:false),
+    overlap:work.related.some(p=>p.relation==='closing' && ['open','merged'].includes(p.state)) || (gaps.length?null:false),
     gaps:gaps.length}
 }
 
