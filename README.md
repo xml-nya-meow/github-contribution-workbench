@@ -6,6 +6,8 @@ Before spending an evening on a fix, check what the project asks of contributors
 
 This is a read-only Chromium side panel for public GitHub pages. The interface is in Simplified Chinese. The rule detector handles a limited set of English patterns and a few Chinese phrases. Read the linked sources before acting.
 
+**Development snapshot.** On the [final unseen sample](evaluation/blind/results.md) the detector matched 10 of 28 explicit decisions. It missed an invitation requirement for opening PRs and an adopted AI policy. Check the contribution and PR sections yourself, including referenced policies. For the current development version use [main](https://github.com/xml-nya-meow/github-contribution-workbench/archive/refs/heads/main.zip). The published release predates these checks.
+
 <img align="right" width="246" alt="Side panel showing an open PR that may cover the issue. Synthetic demo project." src="docs/side-panel.png">
 
 ## Try it
@@ -14,7 +16,7 @@ This is a read-only Chromium side panel for public GitHub pages. The interface i
 2. In Chrome 116 or later, open `chrome://extensions`, enable Developer mode and choose **Load unpacked**. Select the **extension** directory containing manifest.json. No build, package install, sign-in or token is required.
 3. Open a public [repository](https://github.com/github/gitignore), [issue](https://github.com/pandas-dev/pandas/issues/72622) or [PR](https://github.com/pandas-dev/pandas/pull/72505). Click the extension icon. Check the target and optionally specify a code directory.
 4. Select **检查贡献条件** to read public evidence. Expand each rule to inspect its source. The screenshot shows a synthetic issue where a PR already proposes a fix.
-5. Use **提交前重查** to compare against the first check. **给 Codex 的摘要** lets you enter your own goal and preview a brief before copying it.
+5. Look for **待人工判断** to inspect passages with no automatic verdict. For PRs, verify the target branch and pinned commit. Use **提交前重查** to compare against the first check. **给 Codex 的摘要** lets you enter your own goal and preview a brief before copying it.
 
 No comments, claims, pushes or model calls are made. The panel suggests whether to investigate, discuss, start local reproduction or wait. The decision stays with you.
 
