@@ -24,6 +24,8 @@ The panel makes no comments, claims, pushes or model calls. It suggests whether 
 
 ## Read the rules with Codex
 
+**Use full text for the first check.** In the [ten-repository comparison](evaluation/numbered/README.md), all eight shortened inputs led to a full reread. Measured input rose 76.9% and elapsed time rose 41.1%. The other two sets were already complete. Original scores and later locator repairs are reported separately.
+
 Open **用已有 Codex 核对规则** after a check. Preview the public guides, copy them to a fresh read-only Codex conversation and paste the JSON back. Select **核对段落与版本**. Codex supplies paragraph numbers. The panel reconstructs the pinned text and links locally. Check the actor, timing, prerequisites and independently cited exceptions in context. Located findings remain separate from the task recommendation. An unchanged recheck can revalidate a previous reading in memory without a new model call. This preserves previous mistakes too.
 
 Full text is the default for the documents found. **改用按需阅读** keeps an outline and selected passages. If Codex asks for more, copy the full prompt and check the new answer. The [quote-based experiment](evaluation/semantic/README.md) remains available for regression. Older answers need a fresh reading.

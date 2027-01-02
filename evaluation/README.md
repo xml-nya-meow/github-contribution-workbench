@@ -1,6 +1,6 @@
 # Acceptance record · 0.1.0
 
-For the current Codex reading workflow, see the [12-repository paired comparison](semantic/README.md) and [row-level results](semantic/results.json).
+For the current Codex workflow, see the [numbered paragraph comparison](numbered/README.md) and [per-action results](numbered/results.json). The [earlier 12-repository comparison](semantic/README.md) used copied quotes.
 
 For the subsequent main branch, see [the five sequential evaluations](blind/results.md), including the final unseen sample, model baseline, errors, fixed-commit checks and updated request counts. The measurements below describe 0.1.0.
 

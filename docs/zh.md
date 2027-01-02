@@ -45,7 +45,7 @@ node scripts/semantic.mjs https://github.com/tj/commander.js --codex --audit
 
 用 `--verify` 从标准输入读取原始回答，可对重新获取的材料做定位核对。旧版逐字引文格式需要重新阅读。用 `--demand`（兼容参数 `--compact`）启用按需阅读，自动调用可能补读一次全文，加上 `--audit` 最多调用三次。原文超过 90,000 字符时，自动调用需明确指定 `--full` 或 `--demand`。CLI 的 `accepted` 仅表示引文已定位，`support` 是可选复核结果，`needsReview` 列出尚无完整支持的已定位判断。即使复核通过，也要检查远处条文和例外。
 
-[旧版 12 仓库对照](../evaluation/semantic/README.md)仅用作回归。初读建议保留全文。
+**初读建议保留全文。** [新一轮 10 仓库对照](../evaluation/numbered/README.md)中，8 个缩短了输入的仓库全部触发补读，另 2 个仓库起初就提供了全文。计入全部调用后，按需阅读的输入 token 增加 76.9%，耗时增加 41.1%。64 项有据判断中，严格匹配分别为全文 24 项、按需 27 项。两组最终收到的原文相同，不能把差异归因于选文。实验后的定位修复没有改写成绩。[旧版 12 仓库对照](../evaluation/semantic/README.md)仅用作回归。
 
 ## 怎样理解建议
 
