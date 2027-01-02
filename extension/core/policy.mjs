@@ -1,3 +1,4 @@
+import {workflow} from './workflow.mjs'
 import {passages} from './passages.mjs'
 import {sourceUrl} from './sources.mjs'
 
@@ -23,13 +24,9 @@ function* classify(s) {
     yield ['prose','forbid',undefined,'评论需手写。少量带标记的引用另有条件。']
   }
   if (/always declare tool usage.{0,100}\bai\b|disclose ai usage\./.test(s)) yield ['disclosure','require',undefined,'按原文要求披露工具及用途。']
-  if (/significant way.{0,70}check in with us first/.test(s)) yield ['discussion','caution',undefined,'大量使用模型前建议先联系项目方。']
   if (/you may use llms and other tools to help you work/.test(s)) yield ['coding','conditional',undefined,'可使用模型辅助，请核对人工责任。']
   if (/every issue and pull request must be submitted.{0,60}by a human/.test(s)) yield ['posting','forbid',undefined,'Issue 与 PR 由人提交并跟进。']
   if (/all issues and pr descriptions must be human written/.test(s)) yield ['description','forbid',undefined,'Issue 与 PR 描述都须由人编写。']
-  if (/open an issue and get.{0,40}agreement before.{0,100}new feature/.test(s)) yield ['discussion','conditional',undefined,'新功能等改动需要先开 Issue 并达成一致，请核实适用范围与关联要求。']
-  if (/bug fixes.{0,100}without prior discussion.{0,50}verified/.test(s)) yield ['discussion','conditional',undefined,'本人遇到且已验证的明确修复可免预先讨论。']
-  if (/bug fix must come with a reproducer/.test(s)) yield ['tests','require',undefined,'修复需附复现步骤或失败测试。']
   if (/\bnot (?:required|obliged) to\b|\b(?:do not|don't|never) (?:wait|get assigned|discuss|disclose|claim)\b/.test(s)) return
   if (/llm to generate the explanation is not acceptable/.test(s)) yield ['prose','forbid',undefined,'限制生成代码原理的解释，其他文字辅助请查原文。']
   if (/must not.{0,40}use ai to speak|do not use ai to speak|llm to generate the explanation is not acceptable|ai[- ](?:generated|written) (?:replies|comments|responses) (?:are )?(?:not allowed|forbidden)|禁止.{0,9}ai.{0,6}(?:代写|回复)/.test(s)) yield ['prose','forbid']
@@ -47,22 +44,16 @@ function* classify(s) {
   }
   if (/(?:must|required to|please) disclose.{0,80}(ai|automated tool|agent|llm)|(?:ai usage|use of (?:ai|generative)).{0,165}must be disclosed|必须披露.{0,5}ai/.test(s)) yield ['disclosure','require']
   if (/must (?:fully |read and )?review (?:and modify )?(?:the result of the automated tool|all ai-generated)|fully reviewed and understood all code|human in the loop.{0,70}reviews all ai|必须人工审查/.test(s)) yield ['review','require']
-  if (/wait for (?:the )?issue to be assigned.{0,35}before|(?:get|be) assigned before you start|must be assigned before|动工前.{0,6}(?:获|被)分配/.test(s)) yield ['assignment','require']
-  if (/unassigned issues are free to pick up|no assignment (?:is )?required before/.test(s)) yield ['assignment','free']
-  if (/before opening a pull request,? claim|pull request must be linked to an issue that is assigned to you/.test(s)) yield ['claim','require']
-  if (/talk first when|(?:please |must )?discuss .{0,55}before (?:starting|implementing|working)|先讨论再/.test(s)) yield ['discussion','conditional']
-  if (!/do not (?:add|run)|no tests|tests? (?:are |is )?(?:optional|not required)/.test(s) &&
-    /(?:^|\s)(?:add (?:regression |unit )?tests for|ensure you have appropriate tests|must (?:include|run|add) (?:new |the |unit )?tests|run .{0,75}test.{0,12}before you (?:push|submit))|必须.{0,10}测试/.test(s)) yield ['tests','require']
-  if (/successfully passes the ci tests|must pass (?:all )?ci (?:checks|tests)/.test(s)) yield ['tests','require']
-  if (/^(?:we (?:do not|don't)|(?:this (?:project|repository)|the [\w -]+ project) does not) accept (?:external |outside )?(?:contributions|pull requests)[.!]?$|^this is a read-only (?:repository|tracker)[.!]?$|^不接受外部贡献。?$/.test(s)) yield ['access','forbid']
+
 }
 
 export function policy(files, labels = []) {
   const rules = Object.fromEntries(Object.keys(actions).map(key=>[key,{status:'unknown',evidence:[]}]))
   for (const file of files) {
     if (!file.text || !['readme','guide','agents','pullTemplate','policy'].includes(file.type)) continue
-    for (const {line,end,text,quote} of passages(file.text)) {
-      for (const [key,effect,condition,note] of classify(text)) {
+    for (const passage of passages(file.text)) {
+      const {line,end,text,quote}=passage
+      for (const [key,effect,condition,note] of [...workflow(passage),...classify(text)]) {
         const list = rules[key].evidence
         if (list.some(e=>e.file===file.path && e.repo===file.repo && e.end>=line && e.effect===effect && (e.condition||null)===(condition||null) && (!note || e.note===note))) continue
         list.push({effect,condition,note,file:file.path,scope:file.scope,repo:file.repo,line,end,quote,url:sourceUrl(file,line,end)})
@@ -71,6 +62,10 @@ export function policy(files, labels = []) {
   }
   for (const rule of Object.values(rules)) {
     const seen = new Set(rule.evidence.map(e=>e.effect))
+    if ((rule===rules.access || rule===rules.claim) && seen.has('conditional') && !seen.has('forbid') && !seen.has('free')) {
+      rule.status='conditional'
+      continue
+    }
     if ((seen.has('free') && seen.has('require')) || (seen.has('forbid') && (seen.has('allow') || seen.has('conditional')) && rule!==rules.prose)) {
       rule.status = 'conflict'
     } else {

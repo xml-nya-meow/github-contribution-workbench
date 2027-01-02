@@ -1,0 +1,59 @@
+// Look for a specific action, timing and strength in the same instruction.
+// A suggestion to coordinate is weaker than a prerequisite for submitting.
+const soft=/\b(?:recommend(?:ed)?|encourag(?:e|ed)|should|helpful|good idea|suggest|ideally|prefer(?:red)?|when in doubt)\b/
+const first=/\b(?:first|before|prior to|in advance|up front|ahead of|early on|always need)\b/
+const talk=/\b(?:discuss(?:ion|ed|ing)?|consult|ask before|check(?:ing)? (?:in )?with|talk (?:to|with|first)|open (?:an|a new) issue|propose (?:the )?changes)\b/
+const pr=/\b(?:pr|pull request)s?\b/
+const mandate=/\b(?:must|mandatory|required|needs? to|have to|ensure|make sure|please)\b/
+const invitation=/\b(?:welcomes?|appreciate|accept(?:ing)?)\s+(?:(?:all|any|outside|external|your|new|community|code|and|welcome)\W+){0,4}contributions?\b|\b(?:contributions?|pull requests?) (?:are |is )?(?:always )?welcome\b|\bwelcome to contribute\b|\b(?:feel free to (?:open|submit)|submit patches as)(?: github)? pull requests?\b/
+const restricted=/\b(?:only accept|not accept|don't accept|cannot accept|not welcome|not accepting|not currently accepting|no longer accept)\b/
+const tests=/\b(?:unit |regression |integration |automated |new |existing )?tests?\b/
+const testVerb=/\b(?:add|write|run|include|create|provide|execute|update|cover|pass|have|accompanied by|accompany|require)\b.{0,48}\btests?\b|\btests? (?:must |should )?(?:be (?:provided|included|added|written)|pass|are required)\b|\btest (?:it|the changes?|your (?:code|changes?|work))\b/
+const beforeWork=/\b(?:before (?:you )?(?:start|begin|work|cod|writ|implement)|prior to (?:start|work)|beforehand)/
+
+export function* workflow({text,heading,prior}) {
+  for (const s of text.split(/(?<=[.!?])\s+/)) {
+    if (/^(?:(?:we (?:do not|don't)|(?:this (?:project|repository)|the [\w -]+ project) does not) accept|we are (?:currently )?not accepting) (?:external |outside )?(?:contributions|pull requests)[.!]?$|^this is a read-only (?:repository|tracker)[.!]?$|^不接受外部贡献。?$/.test(s)) {
+      yield ['access','forbid']
+    } else if (/\b(?:must|need to) be (?:vouched|sponsored|approved|invited)|\b(?:outside|external|new) (?:contributors|authors|the maintainer team).{0,60}(?:only|when|if|must|need)/.test(s)) {
+      yield ['access','conditional',undefined,'外部贡献者可能需要先满足资格条件。']
+    } else if (invitation.test(s.replace(/\(and welcome!\)/g,'')) && !restricted.test(s) && !/only |unless |except |contributions? (?:to|from) (?:our|the) docs/.test(s)) {
+      yield ['access','allow',undefined,'有参与邀请，具体改动仍需核实范围。']
+    }
+
+    if (/\b(?:do not|don't|need not|never|not required to|not necessary to) (?:wait|get assigned|claim|ask to be assigned)\b/.test(s)) continue
+    const assigned=/\b(?:claim(?:ed)?|assign(?:ed|ment)?|reserved)\b/.test(s) &&
+      !/assign.{0,25}(?:reviewer|review team)|\b(?:reviewer|review) assignment/.test(s)
+    const free=/unassigned issues (?:are )?(?:free|available)|no assignment (?:is )?required|(?:no need to|don't|do not) ask for permission|without (?:being assigned|assignment|permission)/.test(s)
+    if (free && !/unless|except/.test(s)) {
+      yield ['assignment','free']
+      if (pr.test(text) && /no need to.{0,90}(?:comment|claim)/.test(text)) yield ['claim','free']
+    } else if (assigned || /动工前.{0,6}(?:获|被)分配/.test(s)) {
+      if ((beforeWork.test(s) && /(?:wait|must|need|please|get|be) .{0,60}assign|assign.{0,20}first/.test(s)) || /动工前.{0,6}(?:获|被)分配/.test(s)) yield ['assignment','require']
+      const alternative=/\bor\b.{0,80}(?:help wanted|label)|first[- ]time|new contributors?/.test(s)
+      if ((pr.test(s) && /before|must|require|need|assigned to you/.test(s) && /claim|issue|assigned to you/.test(s)) || (alternative && /assigned.{0,25}to you/.test(s))) {
+        yield ['claim',alternative?'conditional':'require',undefined,alternative?'认领条件包含适用对象或标签例外。':undefined]
+      }
+    }
+    if (/working on an issue|work on (?:an?|this) issue/.test(s) && soft.test(s) && /let .*know|comment|leave a note/.test(s)) yield ['claim','caution']
+
+    const exemption=/\b(?:without|no need|no prior|do not need|don't need|not necessary|not required|optional|need not)\b/.test(s)
+    if (exemption && /without prior discussion/.test(s) && /fix|bug/.test(s)) {
+      yield ['discussion','conditional',undefined,'部分修复可免预先讨论，请核实例外。']
+    } else if (!exemption && !/\b(?:do not|never|don't) (?:open|discuss|talk)|needs discussion|draft (?:pr|pull request)|if you want to discuss/.test(s) &&
+      ((talk.test(s) && (first.test(s) || /strongly recommend|highly recommend|must discuss/.test(s))) || /先讨论再/.test(s))) {
+      const narrow=/\bwhen\b.{0,45}\b(?:significant|substantial|larger?|non-trivial)\b/.test(s)
+      yield ['discussion',soft.test(s)?'caution':narrow && !mandate.test(s)?'conditional':'require',undefined,'先核对哪些改动需要沟通，以及沟通时点。']
+    }
+
+    if (exemption || /\b(?:must not|do not|don't|never|no|avoid) (?:add|run|write|include|require|tests?)\b|\bnot (?:required|needed|necessary|mandatory)\b/.test(s)) continue
+    const imperative=/^(?:please )?(?:add|write|run|include|create|provide|execute|update|test|cover|pass|check|verify|ensure)\b/
+    if ((tests.test(s) && testVerb.test(s) && (mandate.test(s) || soft.test(s) ||
+        (imperative.test(s) && (!/^(?:run|execute)\b/.test(s) || first.test(s) || /before|checklist/.test(heading))) ||
+        /before you (?:push|submit)|successfully passes the ci tests/.test(s))) ||
+        /必须.{0,10}测试|must pass (?:all )?ci (?:checks|tests)|successfully passes the ci tests|must come with a reproducer|should (?:also )?test the\b/.test(s) ||
+        (/\bensure\b.+:$/.test(prior) && /^(?:unit|integration) tested\b/.test(s))) {
+      yield ['tests',!/\bmust\b/.test(s) && soft.test(s) && !/please (?:add|run)|ensure/.test(s)?'caution':'require']
+    }
+  }
+}
