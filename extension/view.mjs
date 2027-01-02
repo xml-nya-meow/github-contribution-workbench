@@ -2,6 +2,7 @@ import {decide,choices,changes,brief,displayEffect} from './core/decision.mjs'
 import {actions} from './core/policy.mjs'
 import {reading} from './core/reading.mjs'
 import {verify} from './core/semantic.mjs'
+import {nearby} from './core/support.mjs'
 
 const states = {open:'开放',closed:'已关闭',merged:'已合并'}
 const relations = {closing:'有关闭意向',mention:'仅提及',reference:'时间线关联',unverified:'目标分支待核'}
@@ -207,7 +208,19 @@ function reviewPanel(entry) {
       for (const item of report.accepted) {
         const block=row()
         block.append(el('strong',actions[item.action]+' · '+displayEffect(item.action,item.status)),el('p',item.condition))
-        for (const src of item.evidence) block.append(link(src.path+' L'+src.line,src.url),el('blockquote',src.quote))
+          for (const src of item.evidence) {
+            const context=fold('核对前后文','row')
+            for (const [n,text] of nearby(entry.sources,src)) {
+              if (!text.trim()) continue
+              const cited=n>=src.line && n<=src.end
+              const p=el('p',undefined,'excerpt')
+              const line=text==='[long line omitted]'?'本行较长，请打开原文核对。':text
+              p.append(el(cited?'strong':'span','L'+n+'  '+line))
+              context.append(p)
+            }
+            const range=' L'+src.line+(src.line===src.end?'':'–'+src.end)
+            block.append(link(src.path+range,src.url),el('blockquote',src.quote),context)
+          }
         results.append(block)
       }
       for (const rejected of report.rejected) {
