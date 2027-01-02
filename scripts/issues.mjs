@@ -1,6 +1,7 @@
 import {issueTargets,inspectIssues} from './batch.mjs'
 import {withCodex} from './session.mjs'
 import {advise} from './advice.mjs'
+import {batchUsage} from './usage.mjs'
 
 const args=process.argv.slice(2)
 if (!args.length || args.includes('--help')) {
@@ -14,8 +15,13 @@ if (!args.length || args.includes('--help')) {
   const targets=issueTargets(args.filter(a=>!a.startsWith('--')),scope)
   const start=performance.now()
   const inspect=flags.includes('--advise')?advise:undefined
-  const issues=await withCodex(server=>inspectIssues(server,targets,{mode,scope,inspect}))
-  console.log(JSON.stringify({mode,scope,issues,totalMs:performance.now()-start,
+  let setupMs
+  const issues=await withCodex(server=>{
+    setupMs=performance.now()-start
+    return inspectIssues(server,targets,{mode,scope,inspect})
+  })
+  const totalMs=performance.now()-start
+  console.log(JSON.stringify({mode,scope,issues,totalMs,usage:batchUsage(issues,totalMs,setupMs),
     notice:'Reuse confirms locations only. Review conditions and exceptions for each new issue. Decisions use fresh public checks.'},null,2))
   if (issues.some(row=>row.policy.unavailable || row.advice?.unavailable)) process.exitCode=1
 } catch (error) {

@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {accounts,groupCosts,pairedCosts} from '../evaluation/incremental/costs.mjs'
+import {batchUsage,usage} from '../scripts/usage.mjs'
 const cost=(a,b,c,d)=>{
   const tokens={input_tokens:a,cached_input_tokens:b,output_tokens:c,reasoning_output_tokens:d}
   return {tokens,model:'m',requests:[{...tokens}]}
@@ -34,4 +35,25 @@ test('usage changes, negative subsets and failed cases cannot produce fictitious
   sample.issues[0].cost=cost(10,15,6,0)
   assert.throws(()=>accounts(sample),/subsets/)
   assert.throws(()=>accounts({...example(),failed:true}),/Incomplete/)
+})
+test('user batch totals separate saved rules from new issue calls and expose incomplete telemetry',()=>{
+  const first={policy:{cost:cost(100,0,20,0)},advice:{cost:cost(30,10,20,2)},totalMs:50}
+  const second={policy:{reused:true,cost:null},advice:{cost:cost(25,5,12,0)},totalMs:20}
+  const batch=batchUsage([first,second],85,10)
+  assert.equal(batch.first.ms,60)
+  assert.equal(batch.later.ms,20)
+  assert.equal(batch.total.ms,85)
+  assert.equal(batch.total.tokens.input_tokens,155)
+  assert.equal(batch.total.uncached,140)
+  assert.equal(batch.later.requests,1)
+  assert.equal(batch.reused,1)
+  assert.equal(batch.unavailable,0)
+  const noCall=batchUsage([first,{...second,advice:undefined}],85,10)
+  assert.equal(noCall.later.tokens.input_tokens,0)
+  const bad=batchUsage([first,{...second,advice:{unavailable:true,usageIncomplete:true}}],85,10)
+  assert.equal(bad.unavailable,1)
+  assert.equal(bad.total.incomplete,true)
+  assert.equal(bad.total.tokens,null)
+  assert.equal(bad.total.observed.tokens.input_tokens,130)
+  assert.equal(usage(10,[first.policy.cost,null],true).tokens,null)
 })

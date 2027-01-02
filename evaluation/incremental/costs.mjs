@@ -1,3 +1,4 @@
+import {measuredUsage as window} from '../../scripts/usage.mjs'
 const names=['input_tokens','cached_input_tokens','output_tokens','reasoning_output_tokens']
 const empty=()=>Object.fromEntries(names.map(k=>[k,0]))
 const sum=(list,get)=>list.reduce((n,s)=>n+get(s),0)
@@ -5,27 +6,6 @@ const median=values=>{
   const sorted=values.slice().sort((a,b)=>a-b)
   const middle=Math.floor(sorted.length/2)
   return (sorted[middle]+sorted[sorted.length-1-middle])/2
-}
-function window(ms,calls) {
-  const tokens=empty()
-  let peak=0,requests=0
-  if (!Number.isFinite(ms) || ms<0) throw Error('Invalid time')
-  for (const cost of calls) {
-    if (!cost.requests?.length) throw Error('Missing inference records')
-    for (const key of names) {
-      const value=cost.tokens[key]
-      if (!Number.isSafeInteger(value) || value<0 || value!==sum(cost.requests,r=>r[key])) throw Error('Invalid usage total')
-      tokens[key]+=value
-    }
-    for (const r of cost.requests) {
-      if (names.some(k=>!Number.isSafeInteger(r[k]) || r[k]<0) || r.cached_input_tokens>r.input_tokens ||
-        r.reasoning_output_tokens>r.output_tokens) throw Error('Invalid usage subsets')
-      requests++
-      peak=Math.max(peak,r.input_tokens)
-    }
-  }
-  return {ms,tokens,uncached:tokens.input_tokens-tokens.cached_input_tokens,
-    peak,requests,calls:calls.length,lookups:sum(calls,c=>c.lookups??0)}
 }
 export function accounts(run) {
   if (run.failed || run.issues.length!==3) throw Error('Incomplete trial. Report failures separately')

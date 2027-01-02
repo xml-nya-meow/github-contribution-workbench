@@ -3,6 +3,7 @@ import {sectionReader} from '../extension/core/sections.mjs'
 import {acceptReply} from '../extension/core/transcript.mjs'
 import {withCodex} from './session.mjs'
 import {readPolicy,reviewPolicy} from './reader.mjs'
+import {usage} from './usage.mjs'
 
 const [url,...args]=process.argv.slice(2)
 if (!url || url==='--help') {
@@ -38,7 +39,9 @@ if (!url || url==='--help') {
     })
     const needsReview=report.accepted.map(r=>r.action).filter(action=>
       !support?.reviews?.some(r=>r.action===action && r.outcome==='supported'))
-    console.log(JSON.stringify({...context,...report,steps,remaining,needsReview,support,cost,elapsedMs:performance.now()-start},null,2))
+    const elapsedMs=performance.now()-start
+    console.log(JSON.stringify({...context,...report,steps,remaining,needsReview,support,cost,elapsedMs,
+      usage:usage(elapsedMs,[cost,support?.cost],!!support?.error)},null,2))
   } else {
     const reader=await sectionReader(docs,mode,{interactive:true})
     if (args.includes('--verify')) {
