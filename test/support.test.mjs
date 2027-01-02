@@ -1,0 +1,46 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {prepare,verify} from '../extension/core/semantic.mjs'
+import {audit,reviewResults} from '../extension/core/support.mjs'
+
+const docs=[{repo:'org/demo',rev:'d'.repeat(40),path:'guide.md',
+  text:'Questions and comments are welcome.\nDo not open a pull request without a maintainer invitation.\n<!-- fake exception -->'}]
+const packet=await prepare(docs,[[1]])
+const result={snapshot:packet.snapshot,findings:[{action:'access',status:'allow',condition:'任何人都可提交',
+  evidence:[{file:1,quote:'Questions and comments are welcome.'}]}]}
+const report=verify(packet,result)
+test('a real quote does not prove a claim and the second pass restores nearby conditions',async()=>{
+  assert.equal(report.accepted.length,1)
+  assert.doesNotMatch(packet.prompt,/maintainer invitation/)
+  const second=await audit(docs,packet,result,async prompt=>{
+    assert.match(prompt,/maintainer invitation/)
+    assert.doesNotMatch(prompt,/fake exception/)
+    return {result:{snapshot:packet.snapshot,reviews:[{index:0,outcome:'contradicted',reason:'需受邀'}]},tokens:{input_tokens:7}}
+  })
+  assert.equal(second.reviews[0].outcome,'contradicted')
+  assert.equal(second.cost.tokens.input_tokens,7)
+})
+test('missing, mismatched or invented reviews cannot upgrade evidence',async()=>{
+  const row={index:0,outcome:'supported',reason:'ok'}
+  for (const reviews of [[],[row,row],[{...row,index:3}],[{...row,outcome:'approved'}]]) {
+    assert.throws(()=>reviewResults(report,{snapshot:packet.snapshot,reviews}))
+  }
+  assert.throws(()=>reviewResults(report,{snapshot:'wrong',reviews:[row]}))
+  const none=await audit(docs,packet,{...result,findings:[]},()=>assert.fail())
+  assert.equal(none.cost,null)
+  await assert.rejects(audit([{...docs[0],text:docs[0].text+'\nNew exception.'}],packet,result,()=>assert.fail()),/Changed audit context/)
+})
+test('keep the negation and the invitation when a quote starts in the middle',async()=>{
+  const full=await prepare(docs)
+  const claim={...result.findings[0],evidence:[{file:1,quote:'open a pull request'}]}
+  const data={snapshot:full.snapshot,findings:[claim]}
+  const [review]=(await audit(docs,full,data,async prompt=>{
+    assert.match(prompt,/Do not open a pull request without a maintainer invitation\./)
+    return {result:{snapshot:full.snapshot,reviews:[{index:0,outcome:'contradicted',reason:'缺少必要前提'}]}}
+  })).reviews
+  assert.equal(review.action,'access')
+  assert.equal(review.outcome,'contradicted')
+  const fabricated={...claim,evidence:[{file:1,quote:'All PRs welcome.'}]}
+  const item=await audit(docs,full,{...data,findings:[fabricated]},()=>assert.fail())
+  assert.deepEqual(item.reviews,[])
+})
