@@ -28,7 +28,9 @@ The panel makes no comments, claims, pushes or model calls. It suggests whether 
 
 A [separate six-project comparison on long guides](evaluation/continued/README.md) kept the conversation open for both methods. On-demand reading reduced peak input but used 24.2% more cumulative input and took 30.4% longer. Fully supported results fell from 48 to 37 out of 82.
 
-On [three further projects](evaluation/followup/README.md), the updated reader reused the policy for all six later questions. Those questions used 12.5% less input and took about the same time. Including the first visit, total input rose 13.5% and time rose 5.3%. All three net gains in fully supported decisions came from one disclosure clause. To inspect the three studies separately in Chinese, run `node evaluation/comparison/build.mjs comparison.html --all` with Node 22.12 or later and open the file offline.
+On [three further projects](evaluation/followup/README.md), the updated reader reused the policy for all six later questions. Those questions used 12.5% less input and took about the same time. Including the first visit, total input rose 13.5% and time rose 5.3%. All three net gains in fully supported decisions came from one disclosure clause.
+
+A [per-project check](evaluation/comparison/retention.md) found only one complete batch that saved both input and time while keeping every earlier correct category and strict hit. It began with the full text in both methods. To inspect the three studies separately in Chinese, run `node evaluation/comparison/build.mjs comparison.html --all` with Node 22.12 or later and open the file offline.
 
 Open **用已有 Codex 核对规则** after a check. Preview the public guides, copy them to a fresh read-only Codex conversation and paste the JSON back. Select **核对段落与版本**. Codex supplies paragraph numbers. The panel reconstructs the pinned text and links locally. Check the actor, timing, prerequisites and independently cited exceptions in context. Located findings remain separate from the task recommendation. An unchanged recheck can revalidate a previous reading in memory without a new model call. This preserves previous mistakes too.
 

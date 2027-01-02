@@ -30,6 +30,12 @@
     </div>
     <p id="scope" aria-live="polite"></p>
     <div id="measures"></div>
+    <details id="joint">
+      <summary id="jointTitle"></summary>
+      <p id="jointCounts"></p>
+      <div id="both" class="choices jumps" aria-label="查看同时节省输入和时间的仓库"></div>
+      <p class="small">这是评分后的逐项核对。全文组须至少有一个严格命中。按需组须保留全文组所有正确分类和严格命中，在参考和全文都未定时也保留未定。其他题得分不能抵消丢失项。保留已有判断仍可能遗漏两组都没答对的条件。</p>
+    </details>
     <details>
       <summary>缓存、输出和每项有据判断的成本</summary>
       <div id="costs"></div>
@@ -38,11 +44,13 @@
   </section>
   <section aria-labelledby="cases">
     <div class="heading"><h2 id="cases">逐仓核对</h2><label for="repo">仓库 <select id="repo"></select></label></div>
-    <p id="caseSummary"></p>
+    <p id="caseSummary" aria-live="polite"></p>
+    <p id="comparisonNote"></p>
+    <div id="losses" class="choices jumps" aria-label="跳到未保留的判断"></div>
     <div id="detail"></div>
     <p class="small">展开一行查看冻结的英文参考判断、引用情况和原文链接。“未提供”表示该次判断没拿到对应原文。“题中省略”表示规则阶段已看到，该题的独立上下文没有这段。原文链接在联网时打开 GitHub。</p>
   </section>
-  <footer>模型为 gpt-6.3-astra，低思考强度。只评所列公开文件和固定的 Issue 摘要。已关闭案例按重新启动工作时的规则判断。标注和隐去方法名的复核均有同系列模型参与，可能存在共同偏差。两批样本各运行一次，不能据此推断所有项目的速度或可靠性。</footer>
+  <footer>模型为 gpt-6.3-astra，低思考强度。只评所列公开文件和固定的 Issue 摘要。已关闭案例按重新启动工作时的规则判断。标注和隐去方法名的复核均有同系列模型参与，可能存在共同偏差。每批每个仓库的两种读法各运行一次，不能据此推断所有项目的速度或可靠性。</footer>
 </main>
 <script type="application/json" id="records">{{data}}</script>
 <script>{{js}}</script>

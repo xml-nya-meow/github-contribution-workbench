@@ -21,6 +21,7 @@ const grade={supported:'有支持',partial:'不完整',contradicted:'与原文�
 const where={start:'首次提供',lookup:'规则补读',missing:'未提供',now:'本题补读',earlier:'前题补读'}
 const role={rule:'规则',condition:'条件',exception:'例外'}
 const periods={cold:'只算首次阅读规则',first:'首次阅读规则并判断第一题',later:'只算同仓第二题和第三题',total:'从启动到完成三题并退出'}
+const lossName={support:'条件或证据未通过',category:'分类不再匹配',newJudgment:'未定变成了判断'}
 const fmt=v=>v.toLocaleString('zh-CN')
 const seconds=v=>(v/1000).toFixed(2)
 const signed=n=>(n>0?'+':'')+n
@@ -49,10 +50,34 @@ function measures(target,m,rows) {
   }
   el(target).replaceChildren(grid)
 }
+function showJoint({saved,retained,uncached,complete}) {
+  el('jointTitle').textContent=saved?
+    '同时省输入和时间的有 '+saved+' 个仓库，其中 '+retained+' 个保住了已有判断':
+    '本阶段没有仓库同时节省累计输入和时间'
+  el('jointCounts').textContent=retained?
+    '再要求未缓存输入下降，有 '+uncached+' 个仓库符合。继续要求每项都严格命中、未定项不加推断，有 '+complete+' 个符合。':
+    '同一个仓库须同时减少累计输入和耗时，再逐项核对全文组已答对的内容。'
+  const links=el('both')
+  links.replaceChildren()
+  for (const [i,p] of study.projects.entries()) {
+    const {retention:t}=p.windows[phase]
+    if (!t.saved) continue
+    const label=t.retained?'保留':t.losses.length?'丢失 '+t.losses.length+' 项':'全文无严格命中'
+    const b=create('button',p.repo+' · '+label)
+    b.onclick=()=>{
+      el('repo').value=String(i)
+      updateRepo()
+      el('repo').focus({preventScroll:true})
+      el('cases').scrollIntoView({block:'start'})
+    }
+    links.append(b)
+  }
+}
 function update() {
   for (const b of el('phases').children) b.setAttribute('aria-pressed',b.value===phase)
   const m=study.windows[phase]
   el('scope').textContent=periods[phase]+'。'+study.projects.length+' 个仓库中，按需组用时更短的有 '+m.faster+' 个。'
+  showJoint(m.joint)
   const of=n=>n+' / '+m.count
   measures('measures',m,[['累计输入','input'],['未缓存输入','uncached'],['合计秒数','ms',seconds],
     ['分类一致','exact',of,true],['严格命中','strict',of,true],['仅该组命中','solo',fmt,true]])
@@ -130,7 +155,11 @@ function updateRepo() {
   const p=study.projects[Number(el('repo').value)]
   const m=p.windows[phase],a=m.full,b=m.demand
   el('caseSummary').textContent=(p.cut?'按需首读节选':'两组首读全文')+'。全文 → 按需，输入 '+pair(fmt(a.input),fmt(b.input))+
-    '，用时 '+pair(seconds(a.ms),seconds(b.ms))+' 秒，严格命中 '+pair(a.strict,b.strict)+'，共 '+m.count+' 项可判定。'
+    '，未缓存输入 '+pair(fmt(a.uncached),fmt(b.uncached))+'，用时 '+pair(seconds(a.ms),seconds(b.ms))+' 秒，严格命中 '+pair(a.strict,b.strict)+'，共 '+m.count+' 项可判定。'
+  const {retained,losses}=m.retention
+  el('comparisonNote').textContent=retained?'按需组保留了全文组已答对的分类和严格命中。':
+    losses.length?'按需组有 '+losses.length+' 项未保留。选一项查看参考条件和原文。':'全文组没有严格命中，无法比较保留情况。'
+  el('losses').replaceChildren()
   const panel=el('detail')
   panel.replaceChildren()
   let step
@@ -148,7 +177,18 @@ function updateRepo() {
       }
       panel.append(h,create('p',turn(p,step),'small'))
     }
-    panel.append(trace(p,r))
+    const row=trace(p,r)
+    panel.append(row)
+    const lost=losses.find(x=>x.step===step && x.key===r.key)
+    if (lost) {
+      const b=create('button',(r.number?'#'+r.number:'规则')+' · '+fields[r.key]+' · '+lossName[lost.loss])
+      b.onclick=()=>{
+        row.open=true
+        row.querySelector('summary').focus({preventScroll:true})
+        row.scrollIntoView({block:'start'})
+      }
+      el('losses').append(b)
+    }
   }
 }
 for (const [i,s] of records.entries()) {
