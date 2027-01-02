@@ -77,6 +77,13 @@ test('closing syntax is specific to the issue, repo, description and default bas
   assert.equal(relation('Fixes team/widget#42', { base: { ref: 'main', repo: { full_name: 'other/widget' } } }), 'mention')
   assert.equal(relation('Fixes #42', { base: { ref: 'main', repo: { full_name: 'other/widget' } } }), undefined)
   assert.equal(relation('See https://github.com/team/widget/issues/42'), 'mention')
+  const url='https://github.com/TEAM/widget/issues/42'
+  assert.equal(relation('Resolves '+url),'closing')
+  assert.equal(relation('Fixes: '+url),'closing')
+  assert.equal(relation('Does not fix '+url),'mention')
+  assert.equal(relation('Fixes '+url,{base:{ref:'next'}}),'mention')
+  assert.equal(relation('Fixes '+url.replace('TEAM','other')),undefined)
+  assert.equal(relation('Fixes '+url+'0'),undefined)
   assert.equal(relation('Other change', { title: 'Fixes #42' }), undefined)
 })
 

@@ -95,7 +95,7 @@ function relation(row, id, target, branch, issue) {
     for (const match of line.matchAll(refs)) {
       if (Number(match[3]) !== target.number || !same(match[1] || match[2] || id.repo, target.repo)) continue
       result = 'mention'
-      if (!mayClose || match[1]) continue
+      if (!mayClose) continue
       const prefix = line.slice(0, match.index).trimEnd()
       if (intent.test(prefix)) return 'closing'
     }
