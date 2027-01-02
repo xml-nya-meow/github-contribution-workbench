@@ -4,8 +4,10 @@ export function visibleLines(text) {
   const lines=text.replace(/<!--[\s\S]*?(?:-->|$)/g, m=>m.replace(/[^\n]/g,' '))
     .split(/\r?\n/)
   let fence='',skip=false,blockIndent=null
-  return lines.map(raw=>{
+  const rst=/^\.\.\s+_|^[=']{4,}\s*$/m.test(text)
+  return lines.map((raw,i)=>{
     const line=raw.trim()
+    if (rst && !fence && /^~{3,}$/.test(line) && lines[i-1]?.trim()) return raw
     const mark=line.match(/^(\x60{3,}|~{3,})/)?.[1]
     if (mark && (!fence || (fence[0]===mark[0] && mark.length>=fence.length))) fence=fence?'':mark
     if (mark || fence) return ''
