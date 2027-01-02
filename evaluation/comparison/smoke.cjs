@@ -25,6 +25,7 @@ async function smoke(file,picture) {
         for (let i=0;i<n;i++) {
           await repos.selectOption(String(i))
           assert.equal(await page.locator('#detail details').count(),size)
+          assert.equal(await page.locator('#detail h3 + p').count(),phase==='cold'?1:phase==='total'?4:2)
           assert.doesNotMatch(await page.locator('main').textContent(),/undefined|NaN|Infinity/)
           const hrefs=await page.locator('#detail .links a').evaluateAll(xs=>xs.map(x=>x.href))
           assert.ok(hrefs.every(url=>/^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\/[a-f0-9]{40}\/.+#L\d+/.test(url)))

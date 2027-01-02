@@ -34,6 +34,11 @@ test('every policy and issue result reconciles against the pinned long-guide stu
   }
   const {projects,windows}=await comparison(true)
   assert.equal(projects.filter(p=>p.cut).length,6)
+  const turns=projects.flatMap(p=>p.steps)
+  assert.equal(turns.filter(c=>c.reread).length,4)
+  assert.equal(turns.filter(c=>c.from).length,8)
+  assert.equal(turns.reduce((n,c)=>n+c.issueLookups,0),0)
+  assert.equal(turns.reduce((n,c)=>n+c.policyLookups,0),4)
   assert.equal(windows.cold.count,42)
   assert.equal(windows.total.count,82)
   assert.equal(windows.later.count,26)

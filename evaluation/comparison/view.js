@@ -116,6 +116,13 @@ function trace(project,r) {
   if (!links.length) details.append(create('p','参考未确定规则，两组均无可核对的引用。'))
   return details
 }
+function turn(p,step) {
+  if (!step) return '按需组首次补读 '+p.lookups+' 次'
+  const c=p.steps[step-1]
+  const mode=c.reread?'重新判断规则，补读 '+c.policyLookups+' 次':
+    c.from?(c.restarted?'重开会话，恢复 #':'复用 #')+c.from+' 的规则原文':'首次使用本仓规则'
+  return '按需组'+mode+'，本题另补读 '+c.issueLookups+' 次'
+}
 function updateRepo() {
   const p=study.projects[Number(el('repo').value)]
   const m=p.windows[phase],a=m.full,b=m.demand
@@ -136,7 +143,7 @@ function updateRepo() {
         link.rel='noreferrer noopener'
         h.append(link)
       }
-      panel.append(h)
+      panel.append(h,create('p',turn(p,step),'small'))
     }
     panel.append(trace(p,r))
   }

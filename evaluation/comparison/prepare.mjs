@@ -37,7 +37,11 @@ function project(spec,ref,sample) {
     })
     return {step,number:r.number,key:r.topic??r.action,want:r.want,note,required,full:result(r),demand:result(other)}
   }))
-  return {repo,places,rows}
+  const steps=sample.demand.issueCosts.map(c=>({
+    from:c.from,restarted:c.restarted,reread:!!c.reread,
+    policyLookups:c.reread?.lookups??0,issueLookups:c.cost.lookups??0
+  }))
+  return {repo,places,rows,steps,lookups:sample.demand.policy.cost.lookups}
 }
 
 // Read only the same allowlisted public records as the command-line report.
