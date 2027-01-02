@@ -56,7 +56,8 @@ function update() {
   const of=n=>n+' / '+m.count
   measures('measures',m,[['累计输入','input'],['未缓存输入','uncached'],['合计秒数','ms',seconds],
     ['分类一致','exact',of,true],['严格命中','strict',of,true],['仅该组命中','solo',fmt,true]])
-  measures('costs',m,[['缓存输入','cached'],['单次输入峰值','peak'],['输出','output'],['其中推理','reasoning'],
+  const start=phase==='later'?[]:[['首次请求输入','firstRequest'],['规则首读追加输入','furtherInput']]
+  measures('costs',m,[...start,['缓存输入','cached'],['单次输入峰值','peak'],['输出','output'],['其中推理','reasoning'],
     ['推理请求','requests',fmt,true],['补读次数','lookups',fmt,true],['参考未定仍判断','additional',fmt,true],
     ['每命中用时（秒）',x=>x.strict?x.ms/x.strict:null,seconds],
     ['每命中未缓存输入',x=>x.strict?x.uncached/x.strict:null,v=>fmt(Math.round(v))]])
@@ -65,7 +66,9 @@ function update() {
 function choose(i) {
   study=records[i]
   for (const b of el('studies').children) b.setAttribute('aria-pressed',Number(b.value)===i)
-  el('design').textContent=study.continued?
+  el('design').textContent=study.followup?
+    '最后一批使用新版提示。按需组可在单题引文出错后重开会话，并重新提供核实过的原文。19 个候选中只有 3 个符合标准。各批仓库不同，请在同一批内比较。':
+    study.continued?
     '这批专选可缩短首读的长指南。按需组在同一会话里继续补读，校验失败引起的重读全部计时。':
     '这批有 4 个仓库缩短首读，其余 8 个首读全文。按需组每题另开会话，只带已核实位置的原文和邻近段落。'
   el('repo').replaceChildren(...study.projects.map((p,j)=>new Option(p.repo,j)))
@@ -149,7 +152,7 @@ function updateRepo() {
   }
 }
 for (const [i,s] of records.entries()) {
-  const b=create('button',s.projects.length+' 个仓库 · '+(s.continued?'同会话补读':'每题独立'))
+  const b=create('button',s.projects.length+' 个仓库 · '+(s.followup?'新版同会话':s.continued?'同会话补读':'每题独立'))
   b.value=i
   b.onclick=()=>choose(i)
   el('studies').append(b)

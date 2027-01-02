@@ -46,13 +46,14 @@ function project(spec,ref,sample) {
 
 // Read only the same allowlisted public records as the command-line report.
 // Include the pinned human-readable reference, never raw model output.
-export async function comparison(continued) {
-  const {roster,reference,path}=await reviewStudy(continued?['--continued']:[])
+export async function comparison(choice) {
+  const flags=choice==='followup'?['--followup']:choice?['--continued']:[]
+  const {roster,reference,path,continued,followup}=await reviewStudy(flags)
   const body=await readFile(new URL('observations.jsonl',path),'utf8')
   const samples=body.trim().split(/\r?\n/).map(line=>JSON.parse(line))
   assert.equal(samples.length,roster.length)
   const projects=samples.map((s,i)=>{
-    checkObservation(s,roster[i],reference[i],continued)
+    checkObservation(s,roster[i],reference[i],continued,followup)
     return project(roster[i],reference[i],s)
   })
   const summary=aggregate(samples,continued)
@@ -66,7 +67,12 @@ export async function comparison(continued) {
       const cost=a[k].costs[w]
       const strict=known.filter(r=>r[k].strict).length
       assert.equal(strict,cost.strict)
+      const opening=w==='later'?{}:{
+        firstRequest:a[k].opening.first.tokens.input_tokens,
+        furtherInput:a[k].opening.later.tokens.input_tokens
+      }
       return {input:cost.tokens.input_tokens,cached:cost.tokens.cached_input_tokens,
+        ...opening,
         uncached:cost.uncached,output:cost.tokens.output_tokens,reasoning:cost.tokens.reasoning_output_tokens,
         peak:cost.peak,ms:cost.ms,lookups:cost.lookups,requests:cost.requests,
         strict,exact:known.filter(r=>r[k].value===r.want).length,
@@ -79,5 +85,5 @@ export async function comparison(continued) {
     p.cut=summary.pairs[i].cut
     p.windows=table(w=>metrics([i],w))
   }
-  return {continued,projects,windows:table(w=>metrics(projects.map((_,i)=>i),w))}
+  return {continued,followup,projects,windows:table(w=>metrics(projects.map((_,i)=>i),w))}
 }

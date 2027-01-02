@@ -18,7 +18,7 @@ async function smoke(file,picture) {
       await button.click()
       const repos=page.locator('#repo')
       const n=await repos.locator('option').count()
-      assert.ok([12,6].includes(n))
+      assert.ok([12,6,3].includes(n))
       counts.push(n)
       for (const [phase,size] of Object.entries({cold:13,first:16,later:6,total:22})) {
         await page.locator('#phases [value="'+phase+'"]').click()
@@ -43,6 +43,7 @@ async function smoke(file,picture) {
       await page.emulateMedia({colorScheme:'dark'})
     }
     assert.ok(counts.length)
+    assert.deepEqual(counts,[12,6,3].slice(0,counts.length))
     assert.deepEqual(errors,[])
     assert.deepEqual(remote,[])
     console.log('Offline comparison verified for',counts.join(' and '),'repositories in all four windows')
