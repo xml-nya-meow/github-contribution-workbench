@@ -3,6 +3,7 @@ import {actions} from './core/policy.mjs'
 import {reading} from './core/reading.mjs'
 import {verify} from './core/semantic.mjs'
 import {nearby} from './core/support.mjs'
+import {remember,recall} from './core/reuse.mjs'
 
 const states = {open:'开放',closed:'已关闭',merged:'已合并'}
 const relations = {closing:'有关闭意向',mention:'仅提及',reference:'时间线关联',unverified:'目标分支待核'}
@@ -173,17 +174,21 @@ function reviewPanel(entry) {
   answer.placeholder='粘贴 Codex 返回的 JSON'
   answer.setAttribute('aria-label','Codex 返回的 JSON')
   const check=el('button','核对引文与版本')
+  const reuse=el('button','重新定位上次引文','link')
+  reuse.hidden=true
   const results=el('section')
   results.setAttribute('aria-live','polite')
   let packet,mode='full'
   async function build() {
     packet=null
+    reuse.hidden=true
     toggle.disabled=copy.disabled=check.disabled=true
     results.replaceChildren()
     answer.value=prompt.value=''
     copy.textContent='复制阅读材料'
     try {
       packet=await reading(entry.sources,mode)
+      reuse.hidden=packet.snapshot!==entry.previousReading?.snapshot
       prompt.value=packet.prompt
       status.textContent='提供 '+packet.included+' / '+packet.total+' 行 · '+prompt.value.length+' 字符'+
         (packet.included<packet.total?' · 节选可能缺少条件和例外，请用全文核实':' · 已读文件全文')
@@ -199,10 +204,18 @@ function reviewPanel(entry) {
     catch {prompt.select();copy.textContent='已选中，请手动复制'}
   }
   answer.oninput=()=>results.replaceChildren()
-  check.onclick=()=>{
+  function showReading(previous) {
     results.replaceChildren()
     try {
-      const report=verify(packet,JSON.parse(answer.value))
+      const report=previous?recall(packet,entry.previousReading):verify(packet,JSON.parse(answer.value))
+      if (!report) throw Error('Changed sources')
+      if (previous) {
+        answer.value=''
+        results.append(el('p','已重新定位上次引文。沿用原有判断及其局限，未再次调用模型。请另看最新任务状态。','warn'))
+      } else {
+        entry.previousReading=remember(report)
+        reuse.hidden=true
+      }
       results.append(el('p','已定位 '+report.accepted.length+' 项 · 未通过 '+report.rejected.length+' 项','meta'),
         el('p','以下是模型判断。原句可定位，仍需核实语义、范围与例外。结果不会覆盖上方建议。','warn'))
       for (const item of report.accepted) {
@@ -232,7 +245,9 @@ function reviewPanel(entry) {
       results.append(el('p','格式不符或来源版本不一致。请使用当前材料对应的纯 JSON。','warn'))
     }
   }
-  box.append(explain,status,toggle,prompt,copy,answer,check,results)
+  check.onclick=()=>showReading(false)
+  reuse.onclick=()=>showReading(true)
+  box.append(explain,status,toggle,prompt,copy,answer,check,reuse,results)
   return box
 }
 

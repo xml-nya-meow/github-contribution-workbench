@@ -84,7 +84,12 @@ $('target').onsubmit=async e=>{
     const previous=history.get(k)
     history.delete(k)
     if (history.size>=8) history.delete(history.keys().next().value)
-    history.set(k,{start:previous?.start||result,latest:result,goal:previous?.goal,sources})
+    const prior=previous?.latest
+    const sameBase=prior?.profile.complete && result.profile.complete &&
+      prior.profile.rev===result.profile.rev && prior.project.branch===result.project.branch &&
+      prior.work?.base?.ref===result.work?.base?.ref && prior.work?.base?.sha===result.work?.base?.sha
+    history.set(k,{start:previous?.start||result,latest:result,goal:previous?.goal,sources,
+      previousReading:sameBase?previous?.previousReading:undefined})
     show()
   } catch(error) {
     if (sequence!==id) return
