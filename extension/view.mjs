@@ -1,7 +1,7 @@
 import {decide,choices,changes,brief,displayEffect} from './core/decision.mjs'
 import {actions} from './core/policy.mjs'
-import {makeReading,inspect} from './core/demand.mjs'
-import {checkJudgment,savedJudgment} from './core/judgment.mjs'
+import {sectionReader} from './core/sections.mjs'
+import {acceptReply,receipt,restore} from './core/transcript.mjs'
 import {nearby} from './core/support.mjs'
 
 const states = {open:'开放',closed:'已关闭',merged:'已合并'}
@@ -177,8 +177,8 @@ function reviewPanel(entry) {
   reuse.hidden=true
   const results=el('section')
   results.setAttribute('aria-live','polite')
-  let packet,mode='full'
-  async function build(expanded=false) {
+  let reader,packet,mode='full'
+  async function build() {
     packet=null
     reuse.hidden=true
     toggle.disabled=copy.disabled=check.disabled=true
@@ -186,11 +186,11 @@ function reviewPanel(entry) {
     answer.value=prompt.value=''
     copy.textContent='复制阅读材料'
     try {
-      packet=await makeReading(entry.sources,mode)
-      reuse.hidden=packet.snapshot!==entry.previousReading?.snapshot
+      reader=await sectionReader(entry.sources,mode,{interactive:true})
+      packet=reader.start
+      reuse.hidden=packet.snapshot!==entry.previousReading?.initial
       prompt.value=packet.prompt
-      status.textContent=(expanded?'Codex 请求补读。请重新复制全文并粘贴新回答。':'')+
-        '提供 '+packet.byId.size+' 段 · '+packet.included+' / '+packet.total+' 行正文 · '+prompt.value.length+' 字符'+
+      status.textContent='提供 '+packet.byId.size+' 段 · '+packet.included+' / '+packet.total+' 行正文 · '+prompt.value.length+' 字符'+
         (packet.included<packet.total?' · 按需阅读可能漏掉限制和例外':' · 已读文件全文')
       copy.disabled=check.disabled=false
     } catch { status.textContent='无法生成阅读材料，请核对来源或切换全文。' }
@@ -204,21 +204,28 @@ function reviewPanel(entry) {
     catch {prompt.select();copy.textContent='已选中，请手动复制'}
   }
   answer.oninput=()=>results.replaceChildren()
-  function showReading(previous) {
+  async function showReading(previous) {
+    check.disabled=toggle.disabled=reuse.disabled=answer.disabled=true
     results.replaceChildren()
     try {
-      const report=previous?checkJudgment(packet,entry.previousReading):inspect(packet,JSON.parse(answer.value))
+      const reply=previous?await restore(reader,entry.previousReading):await acceptReply(reader,JSON.parse(answer.value))
+      const {report}=reply
+      packet=reply.packet
+      reuse.hidden=true
       if (!report) {
-        mode='full'
-        build(true)
+        prompt.value=reply.nextPrompt
+        answer.value=''
+        copy.textContent='复制补充原文'
+        status.textContent='请复制到原 Codex 对话 · 补充 '+reply.step.added.length+' 段 · 累计提供 '+
+          packet.included+' / '+packet.total+' 行正文'+(reply.step.truncated?' · 本次未完整展开':'')
         return
       }
       if (previous) {
         answer.value=''
         results.append(el('p','已重新定位上次引文。沿用原有判断及其局限，未再次调用模型。请另看最新任务状态。','warn'))
       } else {
-        entry.previousReading=savedJudgment(report)
-        reuse.hidden=true
+        const located=receipt(reader,report)
+        if (located) entry.previousReading=located
       }
       results.append(el('p','已定位 '+report.accepted.length+' 项 · 未通过 '+report.rejected.length+' 项','meta'),
         el('p','以下是模型判断。原句可定位，仍需核实语义、范围与例外。结果不会覆盖上方建议。','warn'))
@@ -263,7 +270,9 @@ function reviewPanel(entry) {
       }
       if (report.unknown.length) results.append(el('p','未确认 · '+report.unknown.map(k=>actions[k]).join('、'),'muted'))
     } catch {
-      results.append(el('p','格式不符或来源版本不一致。请使用当前材料对应的纯 JSON。','warn'))
+      results.append(el('p','请检查当前版本、段落编号和 JSON 格式。最多补读三次，仍有缺口请切换全文。','warn'))
+    } finally {
+      check.disabled=toggle.disabled=reuse.disabled=answer.disabled=false
     }
   }
   check.onclick=()=>showReading(false)

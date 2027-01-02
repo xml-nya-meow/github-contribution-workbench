@@ -1,5 +1,6 @@
 import {scan} from '../extension/core/scan.mjs'
-import {makeReading,inspect} from '../extension/core/demand.mjs'
+import {sectionReader} from '../extension/core/sections.mjs'
+import {acceptReply} from '../extension/core/transcript.mjs'
 import {withCodex} from './session.mjs'
 import {readPolicy,reviewPolicy} from './reader.mjs'
 
@@ -39,7 +40,7 @@ if (!url || url==='--help') {
       !support?.reviews?.some(r=>r.action===action && r.outcome==='supported'))
     console.log(JSON.stringify({...context,...report,steps,remaining,needsReview,support,cost,elapsedMs:performance.now()-start},null,2))
   } else {
-    const packet=await makeReading(docs,mode)
+    const reader=await sectionReader(docs,mode,{interactive:true})
     if (args.includes('--verify')) {
       let data=''
       process.stdin.setEncoding('utf8')
@@ -47,11 +48,18 @@ if (!url || url==='--help') {
         data+=chunk
         if (data.length>64000) throw Error('Response too large')
       }
-      const report=inspect(packet,JSON.parse(data))
-      console.log(JSON.stringify({...context,...(report??{expand:true,next:'Read --full and verify the new answer with --full'})},null,2))
+      const raw=JSON.parse(data)
+      const replies=Array.isArray(raw)?raw:[raw]
+      if (!replies.length || replies.length>4) throw Error('Invalid conversation length')
+      let last
+      for (const reply of replies) {
+        if (last?.report) throw Error('Unexpected reply after final answer')
+        last=await acceptReply(reader,reply)
+      }
+      console.log(JSON.stringify({...context,...(last.report??{nextPrompt:last.nextPrompt,step:last.step})},null,2))
     } else {
       console.error('Public sources only. Check for untrusted text. Unverified items:',snapshot.gaps.length)
-      console.log(packet.prompt)
+      console.log(reader.start.prompt)
     }
   }
 } catch (error) {

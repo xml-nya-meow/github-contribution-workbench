@@ -123,7 +123,7 @@ async function test(ctx) {
   await evaluate(()=>{
     const snapshot=window.copied.match(/Snapshot ([0-9a-f]+)\./)[1]
     const input=document.querySelectorAll('#semantic textarea')[1]
-    input.value=JSON.stringify({snapshot,expand:false,findings:[
+    input.value=JSON.stringify({snapshot,findings:[
       {action:'posting',status:'forbid',rule:'<img src=x>',when:'发言时',ids:[1,2,3,4,5,7,...Array.from({length:10},(_,i)=>i+9)],exceptions:[{text:'翻译',ids:[4]}]},
       {action:'coding',status:'allow',rule:'unknown',when:'',ids:[99999],exceptions:[]}
     ]})
@@ -148,11 +148,19 @@ async function test(ctx) {
   await evaluate(()=>{
     const [prompt,input]=document.querySelectorAll('#semantic textarea')
     const snapshot=prompt.value.match(/Snapshot ([0-9a-f]+)\./)[1]
-    input.value=JSON.stringify({snapshot,expand:true,findings:[]})
+    window.requestSnapshot=snapshot
+    input.value=JSON.stringify({snapshot,sections:[],paragraphs:[33]})
     document.querySelectorAll('#semantic button')[2].click()
   })
-  await until(()=>document.querySelector('#semantic').innerText.includes('Codex 请求补读'))
-  assert.equal(await evaluate(()=>document.querySelector('#semantic textarea').value===window.copied),true)
+  await until(()=>document.querySelector('#semantic').innerText.includes('补充 1 段'))
+  assert.match(await evaluate(()=>document.querySelector('#semantic textarea').value),/The early years/)
+  assert.doesNotMatch(await evaluate(()=>document.querySelector('#semantic textarea').value),/Agents must not post/)
+  await evaluate(()=>{
+    document.querySelectorAll('#semantic textarea')[1].value=JSON.stringify({
+      snapshot:window.requestSnapshot,findings:[{action:'tests',status:'require',rule:'测试',when:'',ids:[130],exceptions:[]}]})
+    document.querySelectorAll('#semantic button')[2].click()
+  })
+  await until(()=>document.querySelector('#semantic section').innerText.includes('已定位 0 项 · 未通过 1 项'))
   await evaluate(()=>{window.round=1;document.querySelector('#run').click()})
   await until(()=>document.querySelector('.hero.ask'))
   assert.equal(await evaluate(()=>document.querySelectorAll('#semantic textarea')[1].value),'')
@@ -178,7 +186,7 @@ async function test(ctx) {
   await until(()=>document.querySelector('#semantic textarea')?.value.includes('Snapshot '))
   await evaluate(()=>{
     const snapshot=document.querySelector('#semantic textarea').value.match(/Snapshot ([0-9a-f]+)\./)[1]
-    document.querySelectorAll('#semantic textarea')[1].value=JSON.stringify({snapshot,expand:false,findings:[
+    document.querySelectorAll('#semantic textarea')[1].value=JSON.stringify({snapshot,findings:[
       {action:'posting',status:'forbid',rule:'禁止',when:'',ids:[1],exceptions:[]}
     ]})
     document.querySelectorAll('#semantic button')[2].click()

@@ -49,16 +49,21 @@ const selective=[
   'A section ends at the next heading. Use sections for missing sections and paragraphs for individual missing IDs, including neighboring premises and qualifications. Read only what can affect these decisions. Do not request the whole corpus merely because some paragraphs are absent.',
   'Batch requests. Up to '+limit+' lookups. Do not cite unread IDs. If still unsure, omit unsupported decisions. Always return the initial snapshot.'
 ].join('\n')
+const manual=[
+  'Do not use tools. Each section runs up to the next heading. Request missing evidence only if needed for a specific decision.',
+  'For a request return ONLY {"snapshot":"COPY_ID","sections":[3],"paragraphs":[12]} with real heading or paragraph IDs. Use [] for the unused list.',
+  'Up to '+limit+' requests in this conversation. Otherwise return the final findings using the initial snapshot. Do not cite omitted text.'
+].join('\n')
 function ids(list) {
   return Array.isArray(list) && list.length<=64 && list.every(x=>Number.isSafeInteger(x) && x>0)
 }
 
-export async function sectionReader(docs,mode='full') {
+export async function sectionReader(docs,mode='full',{interactive=false}={}) {
   if (!['full','demand'].includes(mode)) throw Error('Unknown reading mode')
   const index=await indexGuides(docs)
   const seen=mode==='full'?new Set(index.rows.map(p=>p.id)):selectInitial(index)
   const first=missingRanges(index,seen)
-  const contract=first.length ? [guide,selective,gapsText(first)].join('\n') : guide
+  const contract=first.length ? [guide,interactive?manual:selective,gapsText(first)].join('\n') : guide
   const start=await numberedPacket(index,[...seen],contract)
   const steps=[]
   let stopped=false
@@ -102,5 +107,5 @@ export async function sectionReader(docs,mode='full') {
     const report=checkJudgment(final,result)
     return {packet:final,result,report,steps,remaining:missingRanges(index,seen)}
   }
-  return {start,tool:first.length?evidenceSpec:null,read,finish,packet,steps}
+  return {start,mode,tool:first.length&&!interactive?evidenceSpec:null,read,finish,packet,steps}
 }
