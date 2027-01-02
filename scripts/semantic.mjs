@@ -2,12 +2,14 @@ import {scan} from '../extension/core/scan.mjs'
 import {reading,analyze} from '../extension/core/reading.mjs'
 import {verify} from '../extension/core/semantic.mjs'
 import {askCodex} from './codex.mjs'
+import {audit} from '../extension/core/support.mjs'
 
 const [url,...args]=process.argv.slice(2)
 if (!url || url==='--help') {
-  console.log('node scripts/semantic.mjs GITHUB_URL [--full] [--codex | --verify]\nDefault prints a prompt for manual review. --codex sends public passages to the signed-in CLI. --verify reads JSON on stdin and checks a fresh snapshot.')
+  console.log('node scripts/semantic.mjs GITHUB_URL [--full] [--codex [--audit] | --verify]\nDefault prints a prompt. --codex sends public passages to the signed-in CLI. --audit adds a separate review with nearby source lines. --verify reads JSON on stdin and checks a fresh snapshot.')
 } else try {
-  if (args.some(a=>!['--full','--codex','--verify'].includes(a)) ||
+  if (args.some(a=>!['--full','--codex','--verify','--audit'].includes(a)) ||
+      args.includes('--audit') && !args.includes('--codex') ||
       args.includes('--codex') && args.includes('--verify')) throw Error('Check arguments with --help')
   const mode=args.includes('--full')?'full':'compact'
   let docs
@@ -15,10 +17,22 @@ if (!url || url==='--help') {
   const snapshot=await scan(url,{onSources:rows=>{docs=rows}})
   const fetchMs=performance.now()-start
   if (!docs?.length) throw Error('No pinned documents available. Check the target and GitHub request budget.')
-  const context={repo:snapshot.target.repo,rev:snapshot.profile.rev,gaps:snapshot.gaps,fetchMs,mode}
+  const context={repo:snapshot.target.repo,rev:snapshot.profile.rev,gaps:snapshot.gaps,fetchMs,mode,
+    verification:'accepted means exact citation location only. Review source and limits before acting.'}
   if (args.includes('--codex')) {
-    const {report,cost}=await analyze(docs,mode,askCodex)
-    console.log(JSON.stringify({...context,...report,cost,elapsedMs:performance.now()-start},null,2))
+    const {packet,result,report,cost}=await analyze(docs,mode,askCodex)
+    let support
+    if (args.includes('--audit')) {
+      try {
+        support=await audit(docs,packet,result,(prompt,format)=>askCodex(prompt,{format}))
+      } catch {
+        support={error:'Audit unavailable. All claims need review.'}
+        process.exitCode=1
+      }
+    }
+    const needsReview=report.accepted.map(r=>r.action).filter(action=>
+      !support?.reviews?.some(r=>r.action===action && r.outcome==='supported'))
+    console.log(JSON.stringify({...context,...report,needsReview,support,cost,elapsedMs:performance.now()-start},null,2))
   } else {
     const packet=await reading(docs,mode)
     if (args.includes('--verify')) {

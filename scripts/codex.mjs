@@ -42,12 +42,12 @@ export function options(model) {
 
 // Only the static schema is written to disk. Source material goes to stdin.
 // CLI authentication belongs to Codex. Never print its logs or environment.
-export async function askCodex(prompt,{model,signal,timeout=120000}={}) {
+export async function askCodex(prompt,{model,signal,timeout=120000,format=schema}={}) {
   const args=options(model)
   const cwd=await mkdtemp(join(tmpdir(),'contribution-read-'))
   const path=join(cwd,'schema.json')
   try {
-    await writeFile(path,JSON.stringify(schema),{flag:'wx'})
+    await writeFile(path,JSON.stringify(format),{flag:'wx'})
     const log=await new Promise((resolve,reject)=>{
       const child=execFile('codex',args,{cwd,signal,timeout,windowsHide:true,maxBuffer:2**20,encoding:'utf8'},
         (error,stdout)=>{
