@@ -3,10 +3,10 @@ import {directories} from './target.mjs'
 
 const commit = /^[0-9a-f]{40}$/
 const folders = ['.github','docs','.github/ISSUE_TEMPLATE','.github/PULL_REQUEST_TEMPLATE','PULL_REQUEST_TEMPLATE','docs/PULL_REQUEST_TEMPLATE']
-async function inventory(client,repo,scope,owner=false) {
+async function inventory(client,repo,scope,owner=false,pin) {
   const {read,check,gaps} = client
   const prefix = 'repos/'+repo+'/'
-  const commits = await read(prefix+'commits?per_page=1',{optional:owner})
+  const commits = pin ? [{sha:pin}] : await read(prefix+'commits?per_page=1',{optional:owner})
   if (!commits && owner) return null
   const rev = commits[0]?.sha
   if (!commit.test(rev)) throw new Error('无法确认默认分支版本')
@@ -54,9 +54,9 @@ export function links(file) {
   return [...paths].filter(path=>path.length<=200)
 }
 
-export async function getProfile(client,repo,scope) {
+export async function getProfile(client,repo,scope,pin) {
   const {check,read,gaps}=client
-  const local = await inventory(client,repo,scope)
+  const local = await inventory(client,repo,scope,false,pin)
   const own = selectSources(local,null,scope)
   let defaults = null
   const account = repo.split('/')[0]+'/.github'
@@ -85,5 +85,5 @@ export async function getProfile(client,repo,scope) {
       files.push({type:'policy',repo:file.repo,rev:file.rev,path,scope:file.scope,inherited:file.inherited,via:file.path})
     }
   }
-  return {rev:local.rev,committedAt:local.committedAt,ownerRev:defaults?.rev,files}
+  return {rev:local.rev,committedAt:local.committedAt,ownerRev:defaults?.rev,files,complete:local.complete}
 }

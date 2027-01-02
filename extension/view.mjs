@@ -37,6 +37,10 @@ function task(s) {
   }
   box.append(link((w.kind==='pull'?'PR':'Issue')+' #'+w.number+' · '+states[w.state]+(w.draft?' · 草稿':'')+(w.locked?' · 已锁定':''),s.target.url),
     el('p',w.title,'task-title'),el('p','更新于 '+date(w.updatedAt),'meta'))
+  if (w.base) {
+    box.append(el('p','目标分支 · '+(w.base.ref||'未知')+(s.profile.complete?'':' · 规则待核')))
+    if (w.base.sha) box.append(link('目标提交 '+w.base.sha.slice(0,12),'https://github.com/'+s.target.repo+'/commit/'+w.base.sha))
+  }
   if (w.summary) {
     const detail=fold('查看正文节选','row')
     detail.append(el('p',w.summary,'excerpt'))
@@ -91,7 +95,7 @@ function sources(s) {
   const {repo}=s.target, p=s.project, f=s.profile
   box.append(el('p',p.description||'未提供项目描述'),el('p','默认分支 '+p.branch+' · 许可 '+(p.license||'未知'),'meta'),
     el('p','仓库最近推送 '+date(p.pushedAt),'muted'))
-  if (f.rev) box.append(link('项目快照 '+f.rev.slice(0,9),'https://github.com/'+repo+'/commit/'+f.rev))
+  if (f.rev) box.append(link((s.work?.base?'PR 目标快照 ':'项目快照 ')+f.rev.slice(0,12),'https://github.com/'+repo+'/commit/'+f.rev))
   box.append(el('p','读取时间 '+date(s.at)+'。版本日期对应仓库提交，单文件修改时间请查原文历史。','meta'))
   for (const file of f.files) {
     const item=row()

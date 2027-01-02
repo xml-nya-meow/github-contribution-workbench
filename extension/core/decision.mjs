@@ -39,6 +39,8 @@ function fields(s) {
   const w=s.work
   return {
     '仓库状态':[s.project.archived,s.project.branch,s.project.license],
+    'PR 目标分支':w?.base?.ref,
+    'PR 目标提交':w?.base?.sha,
     '项目版本':s.profile.rev,
     '账户默认版本':s.profile.ownerRev,
     '文件范围':sorted(s.profile.files.map(f=>f.repo+'/'+f.path)),
@@ -61,7 +63,7 @@ export function changes(before,after) {
   const missingWork=before.target.number && (!before.work || !after.work)
   const workFields=['任务状态','标题或更新时间','分配','标签','认领线索','关联 PR','提交']
   const missing=[...(before.work?.missing||[]),...(after.work?.missing||[])]
-  const uncertain=key=>partial && (['项目版本','账户默认版本','文件范围','认领线索','关联 PR','提交','建议'].includes(key) ||
+  const uncertain=key=>key.startsWith('PR 目标') ? !a[key] || !b[key] : partial && (['项目版本','账户默认版本','文件范围','认领线索','关联 PR','提交','建议'].includes(key) ||
     (missingWork && workFields.includes(key)) || (key==='标签' && missing.includes('labels')) || (key==='分配' && missing.includes('assignees')))
   const fmt=v=>Array.isArray(v) ? v.filter(x=>x!==null).join(' · ') || '无记录' : v ?? '未知'
   for (const key of Object.keys(a)) {
@@ -89,6 +91,7 @@ export function brief(snapshot,goal='') {
     '来源 '+t.url+' · '+at+' · '+(profile.rev?.slice(0,12)||'版本未知'),
     '范围 '+(scope||'仓库根目录')+' · '+(w?.state || '任务状态未知')+' · '+choices[choice],
   ]
+  if (t.kind==='pull') output.push('PR 目标 '+JSON.stringify(w?.base?.ref||'未知')+' @ '+(w?.base?.sha||'未确认')+(profile.complete?'':' · 规则待核'))
   if (gaps.length) output.push('有 '+gaps.length+' 项未核实，先回侧栏检查缺口。')
   if (w?.assignees.length) output.push('存在分配，请核对分工。')
   if (w?.related.length) {

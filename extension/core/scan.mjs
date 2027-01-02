@@ -39,6 +39,10 @@ async function getWork(client, target, branch, now) {
     if (pr) pulls.push(pr)
   }
   const work = analyzeWork({repo,branch,item,timeline,search,pulls,now})
+  if (kind==='pull') {
+    const {ref,sha}=item.base || {}
+    work.base={ref:typeof ref==='string' && ref.length ? ref : null,sha:/^[a-f0-9]{40}$/.test(sha) ? sha : null}
+  }
   work.missing=missing
   if (work.kind!==kind) throw new Error('页面类型不一致')
   for (const pr of work.related) {
@@ -66,11 +70,19 @@ export async function scan(url,{scope='',cache,fetcher,signal}={}) {
     license:meta.license?.spdx_id || null,pushedAt:meta.pushed_at || null
   }
   const work = target.number ? await client.check('当前任务',()=>getWork(client,target,project.branch,new Date().toISOString())) : null
-  const profile = await client.check('仓库文件',()=>getProfile(client,repo,scope),{files:[]})
+  const isPR=target.kind==='pull'
+  const pin=work?.base?.sha
+  let profile={files:[],complete:false}
+  if (isPR && (!pin || !work.base.ref)) {
+    client.gaps.push('PR 目标分支或提交缺失，未使用默认分支的规则')
+  } else {
+    profile=await client.check(isPR?'PR 目标文件':'仓库文件',()=>getProfile(client,repo,scope,pin),profile)
+  }
+  if (isPR && !profile.complete) client.gaps.push('PR 目标版本未能完整核对')
   const rules = policy(profile.files,work?.labels)
   if (target.number && (!work || work.missing.includes('labels'))) rules.label.applies=null
   const files = profile.files.map(({text,...file})=>({...file,read:typeof text==='string'}))
   signal?.throwIfAborted()
-  return {version:1,target,scope,project,work,profile:{...profile,files},rules,
+  return {version:2,target,scope,project,work,profile:{...profile,files},rules,
     gaps:[...new Set(client.gaps)],metrics:{...client.metrics,ms:Date.now()-started},at:new Date().toISOString()}
 }
