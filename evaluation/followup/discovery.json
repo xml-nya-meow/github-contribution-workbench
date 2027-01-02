@@ -1,0 +1,116 @@
+{
+  "repo": "quarkusio/quarkus",
+  "samples": [
+    {
+      "number": 59677,
+      "at": "2027-01-02T16:27:44.136Z",
+      "rev": "388550513673af15d1cce079abbf1f7f881a7ad2",
+      "samePin": true,
+      "taskChecked": true,
+      "verified": false,
+      "missing": [],
+      "changed": [],
+      "extra": [
+        {
+          "repo": "quarkusio/quarkus",
+          "path": "AI_POLICY.md",
+          "rev": "388550513673af15d1cce079abbf1f7f881a7ad2"
+        },
+        {
+          "repo": "quarkusio/quarkus",
+          "path": "README.md",
+          "rev": "388550513673af15d1cce079abbf1f7f881a7ad2"
+        }
+      ],
+      "gaps": 1,
+      "external": [
+        {
+          "host": "quarkus.io",
+          "line": 766,
+          "source": "https://github.com/quarkusio/quarkus/blob/388550513673af15d1cce079abbf1f7f881a7ad2/CONTRIBUTING.md#L766"
+        }
+      ],
+      "requests": {
+        "api": 12,
+        "search": 1,
+        "raw": 5,
+        "reused": 0
+      },
+      "ms": 1718
+    },
+    {
+      "number": 59581,
+      "at": "2027-01-02T16:27:45.024Z",
+      "rev": "388550513673af15d1cce079abbf1f7f881a7ad2",
+      "samePin": true,
+      "taskChecked": true,
+      "verified": false,
+      "missing": [],
+      "changed": [],
+      "extra": [
+        {
+          "repo": "quarkusio/quarkus",
+          "path": "AI_POLICY.md",
+          "rev": "388550513673af15d1cce079abbf1f7f881a7ad2"
+        },
+        {
+          "repo": "quarkusio/quarkus",
+          "path": "README.md",
+          "rev": "388550513673af15d1cce079abbf1f7f881a7ad2"
+        }
+      ],
+      "gaps": 1,
+      "external": [
+        {
+          "host": "quarkus.io",
+          "line": 766,
+          "source": "https://github.com/quarkusio/quarkus/blob/388550513673af15d1cce079abbf1f7f881a7ad2/CONTRIBUTING.md#L766"
+        }
+      ],
+      "requests": {
+        "api": 6,
+        "search": 1,
+        "raw": 0,
+        "reused": 11
+      },
+      "ms": 884
+    },
+    {
+      "number": 59677,
+      "at": "2027-01-02T16:27:45.558Z",
+      "rev": "388550513673af15d1cce079abbf1f7f881a7ad2",
+      "samePin": true,
+      "taskChecked": true,
+      "verified": false,
+      "missing": [],
+      "changed": [],
+      "extra": [
+        {
+          "repo": "quarkusio/quarkus",
+          "path": "AI_POLICY.md",
+          "rev": "388550513673af15d1cce079abbf1f7f881a7ad2"
+        },
+        {
+          "repo": "quarkusio/quarkus",
+          "path": "README.md",
+          "rev": "388550513673af15d1cce079abbf1f7f881a7ad2"
+        }
+      ],
+      "gaps": 1,
+      "external": [
+        {
+          "host": "quarkus.io",
+          "line": 766,
+          "source": "https://github.com/quarkusio/quarkus/blob/388550513673af15d1cce079abbf1f7f881a7ad2/CONTRIBUTING.md#L766"
+        }
+      ],
+      "requests": {
+        "api": 6,
+        "search": 1,
+        "raw": 0,
+        "reused": 11
+      },
+      "ms": 532
+    }
+  ]
+}
