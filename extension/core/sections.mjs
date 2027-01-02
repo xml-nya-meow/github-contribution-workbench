@@ -1,6 +1,7 @@
 import {indexGuides,numberedPacket} from './paragraphs.mjs'
 import {initialIds} from './demand.mjs'
 import {checkJudgment,instructions} from './judgment.mjs'
+import {policyFormat} from './answer-format.mjs'
 
 const limit=3
 const maxChars=16000
@@ -91,6 +92,7 @@ export async function sectionReader(docs,mode='full',{interactive=false}={}) {
       contract=guide
     }
   }
+  if (interactive) contract+='\n'+policyFormat
   const start=await numberedPacket(index,[...seen],contract)
   const steps=[]
   let stopped=false

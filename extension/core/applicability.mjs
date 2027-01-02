@@ -1,10 +1,12 @@
 import {resolveIds} from './paragraphs.mjs'
+import {issueUnits,issueFormat} from './answer-format.mjs'
 
 export const topics=['discussion','coding','tests']
 const fits=['applies','depends','exempt','unknown']
 const record=properties=>({type:'object',additionalProperties:false,properties,required:Object.keys(properties)})
 const answer=record({fit:{type:'string',enum:fits},detail:{type:'string'},ids:{type:'array',items:{type:'integer'}}})
-export const issueSchema=record({number:{type:'integer'},...Object.fromEntries(topics.map(key=>[key,answer]))})
+export const issueSchema={...record({number:{type:'integer'},...Object.fromEntries(topics.map(key=>[key,answer]))}),
+  description:issueFormat}
 
 export function publicFacts({target,project,work,gaps}) {
   if (target.kind!=='issue' || work?.kind!=='issue' || work.number!==target.number) throw Error('Missing current issue')
@@ -84,7 +86,7 @@ const exact=(obj,schema)=>obj && typeof obj==='object' && !Array.isArray(obj) &&
 function issueRejection(a,packet,evidence) {
   if (!exact(a,answer) || !fits.includes(a.fit) || typeof a.detail!=='string' ||
       !Array.isArray(a.ids)) return 'shape'
-  if (a.detail.length>900 || /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(a.detail)) return 'detail'
+  if (a.detail.length>issueUnits || /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(a.detail)) return 'detail'
   if (a.fit==='unknown') return a.detail || a.ids.length?'nonempty_unknown':undefined
   if (!a.detail.trim()) return 'detail'
   if (evidence) return
