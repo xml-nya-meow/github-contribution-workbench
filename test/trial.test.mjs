@@ -5,6 +5,9 @@ import {fixture} from '../evaluation/incremental/fixtures.mjs'
 import {publicFacts} from '../extension/core/applicability.mjs'
 import {rebuild} from '../evaluation/incremental/rebuild.mjs'
 import {sha} from '../evaluation/incremental/source.mjs'
+import {aggregate,leaveOneOut} from '../evaluation/incremental/summary.mjs'
+import {checkObservation} from '../evaluation/incremental/observations.mjs'
+import {distribute} from '../evaluation/incremental/grading.mjs'
 import {mkdtemp,mkdir,rm,writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
@@ -100,4 +103,17 @@ test('local evidence replay can produce blinded cards without disclosing the arm
   assert.equal(sample.demand.policy.rows.filter(r=>r.anchored).length,1)
   assert.equal(sample.full.tasks.flat().filter(r=>r.anchored).length,3)
   assert.equal(sample.reuse.policy,undefined)
+  distribute(packet,{hash:packet.hash,result:{reviews:packet.ordered.map((_,i)=>({id:i+1,grade:'supported',gap:'none'}))}})
+  checkObservation(sample,spec,ref)
+  const report=aggregate([sample])
+  assert.equal(report.full.policy.strict,1)
+  assert.equal(report.demand.issues.all.strict,3)
+  assert.equal(report.reuse.costs.first.strict,2)
+  assert.equal(report.full.costs.total.strict,4)
+  assert.equal(report.demand.receipts,2)
+  assert.deepEqual(leaveOneOut([sample,sample]).reuse.policyStrict,[0,0])
+  assert.throws(()=>checkObservation({...sample,title:'Private text'},spec,ref),/Unlisted column/)
+  assert.throws(()=>checkObservation({...sample,path:'Private directory'},spec,ref),/Non-public value/)
+  sample.full.accounts.total.tokens.input_tokens++
+  assert.throws(()=>checkObservation(sample,spec,ref))
 })
