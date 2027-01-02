@@ -16,7 +16,8 @@ const qualified=[
   /\b(?:ai|llms?) can assist (?:in|with) (?:generating|writing) code\b.{0,110}\b(?:human|responsibility)/,
   /\bwelcome to use (?:ai|llms?)\b.{0,80}\b(?:write code|implement|work on a fix)\b/
 ]
-const safeguard=/\b(?:must (?:understand|explain|review)|without (?:that|full) understanding|(?:able to|can't) explain|responsib\w* for|human oversight|human in the loop)\b/
+const safeguard=/\b(?:must (?:understand|explain|review)|without (?:that|full) understanding|(?:able to|can't) explain|responsib\w* for|human oversight|human(?: must (?:remain|stay|be))? in the loop)\b/
+const requiredCheck=/\b(?:a human (?:must|needs to)|(?:you|contributors?) (?:must|need to) (?:personally )?(?:review|understand|verify)|(?:personally )?reviewed (?:and edited )?by you|human oversight is required|must be (?:fully )?reviewed)\b/
 
 // Require an actual rejection, a deliverable and tool authorship in a
 // single clause. "We reject incomplete tests for AI software" lacks that link.
@@ -36,7 +37,14 @@ function rejectedOutput(sentence) {
 }
 
 export function* coding({text,heading,neighbors=[]}) {
+  const conditionalUse=/^if (?:you |contributors? )?(?:use|using|plan to use|are (?:going to use|using)) (?:an? )?(?:ai|llms?)\b/.test(text)
+  if (conditionalUse && /(?:contribut|work on|working on|develop|coding|implement|code)/.test(text) &&
+      /(?:require the following|please make sure|you must|please:)/.test(text) &&
+      !/not |never |don't|disclos|descriptions?|comments?|artwork/.test(text)) {
+    yield ['coding','conditional',undefined,'使用工具会触发额外要求，不足以推定具体用途获准。','scope']
+  }
   if (text.endsWith(':') && !text.includes('. ')) return
+  const guarded=[...neighbors,text].some(line=>requiredCheck.test(line) && !/maintainers? must|reviewers? must|before merg|not required/.test(line))
   if (/禁止使用\s*ai\s*(?:生成|编写)代码/.test(text)) yield ['coding','forbid']
   if (/\b(?:can|may) use (?:any|whatever) tools\b.{0,140}human in the loop/.test(text)) yield ['coding','conditional']
   if (!automation.test(text+' '+heading)) return
@@ -110,8 +118,8 @@ export function* coding({text,heading,neighbors=[]}) {
     } else if (permissive.test(s) && !/descriptions?|repl(?:y|ies)|comment|writing|text|conversation|communication|discussions?|issues? and|review (?:is|your)|to help (?:with )?review|disclosure (?:is|of)/.test(s)) {
       const explicit=/(?:you (?:can|may)|free to|fine to) use (?:generative )?(?:ai|llms?)\b|\bai use (?:is |was )?(?:allowed|permitted)|welcome the use of ai|ai tool\w*.{0,55}no problem with/.test(s)
       if (automation.test(s) && (code.test(s) || explicit) && !/\b(?:limits?|unrelated)\b/.test(s)) {
-        const conditional=limit.test(s) || neighbors.some(line=>/\byou must (?:review|understand)\b.{0,65}\b(?:code|changes|output)\b/.test(line)) || /may use llms? (?:and|to)|(?:can|may) be used to assist/.test(s)
-        yield ['coding',conditional?'conditional':'allow']
+        const conditional=guarded || limit.test(s) || /may use llms? (?:and|to)|(?:can|may) be used to assist/.test(s)
+        yield ['coding',conditional?'conditional':'allow',undefined,guarded?'相邻条文要求人工把关，请一并核对。':undefined]
       }
     }
   }

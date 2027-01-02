@@ -51,3 +51,18 @@ test('the rejected object matters in active and passive writing',()=>{
     'We do not accept changes to the AI tools.'
   ]) assert.equal(rules(text).coding.status,'unknown',text)
 })
+test('a broad tool invitation does not erase the following human gate',()=>{
+  for (const gap of [' ','\n','\n\n']) {
+    const r=rules('You may use AI tools.'+gap+'A human must remain in the loop.')
+    assert.equal(r.coding.status,'conditional')
+    assert.equal(r.review.status,'require')
+    assert.match(codingAdvice(r,[]),/人工把关/)
+    const reverse=rules('A human must remain in the loop.'+gap+'You may use AI tools.')
+    assert.equal(reverse.review.status,'require')
+    assert.equal(reverse.coding.status,'conditional')
+  }
+  const r=rules('If you use AI while working on code, we require the following:\n\n- AI-generated work must be reviewed and edited by you.')
+  assert.equal(r.coding.status,'conditional')
+  assert.equal(r.review.status,'require')
+  assert.equal(rules('If you use AI for PR descriptions, you must cite it.').coding.status,'unknown')
+})

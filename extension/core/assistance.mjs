@@ -63,7 +63,10 @@ export function* authorship({text:s,prior,heading,neighbors=[]},type) {
     /^(?:for )?(?:maintainers?|reviewers?)(?: only| requirements?)?$/.test(heading)
   const reviewService=/^(?:code )?review:|(?:during|for|perform|with) (?:a |the )?(?:code|pr|pull request) review\b/.test(s)
   const checksOutput=/\b(?:review|inspect|verify)\b.{0,60}\b(?:output|(?:ai|llm)[- ](?:generated|assisted)|generated (?:code|changes))\b/.test(s)
-  const personalReview=/\bmust be reviewed\b.{0,35}\bby (?:the |a )?human/.test(s)
+  const personalReview=/\bmust be reviewed\b.{0,35}\bby (?:you|(?:the |a )?human)|\bpersonally reviewed\b.{0,65}\bbefore (?:you )?(?:submit|open)/.test(s)
+  const accountable=/\ba human (?:must|needs to) (?:stay|remain|be) in the loop\b/.test(s)
+  if ((inAI || neighbors.some(line=>automation.test(line) && /use|allowed|permitted/.test(line))) &&
+      accountable && !gate) yield ['review','require',undefined,'必须由人持续把关，核对原文中的责任范围。']
   const joint=/\b(?:must|need to|have to) (?:review and understand|understand and review)\b.{0,65}\b(?:code|output|changes|work)\b/.test(s)
   const adjacentCode=neighbors.some(line=>automation.test(line) && /\b(?:code|coding|programming|patches)\b/.test(line))
   const contributor=joint || /\byou (?:must|need to|have to) review\b.{0,65}\b(?:code|output|changes|work)\b/.test(s)

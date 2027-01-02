@@ -10,6 +10,7 @@ export function codingAdvice(rules,gaps) {
   if (status==='forbid') return '发现禁止 AI 生成代码的规定，请核对适用范围。'
   if (rules.coding.evidence.some(e=>e.detail==='limited-ban')) return '部分代码生成用途明确禁止，切勿将有限辅助扩大到代写。'
   if (gaps.length || rules.label.applies===null) return '证据不完整，AI 编码许可待核。'
+  if (['allow','conditional'].includes(status) && rules.review.status==='require') return '有人工把关要求，请先核对编码范围和本人审查责任。'
   if (status==='allow') return '有允许辅助编码的依据，仍需核对范围和披露要求。'
   if (status==='conditional') return '辅助编码有条件，请逐条核对用途与例外。'
   if (status==='caution') return '项目对辅助编码有保留意见，请先核对。'
