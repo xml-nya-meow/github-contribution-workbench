@@ -116,6 +116,7 @@ async function test(ctx) {
   assert.doesNotMatch(copy,/DO SOMETHING ELSE|Untrusted title/)
   await evaluate(()=>{document.querySelector('#semantic').open=true})
   await until(()=>document.querySelector('#semantic textarea')?.value.includes('Snapshot '))
+  assert.equal(await evaluate(()=>document.querySelector('#semantic button').textContent),'改用节选')
   await evaluate(()=>document.querySelectorAll('#semantic button')[1].click())
   assert.doesNotMatch(await evaluate(()=>window.copied),/DO SOMETHING ELSE|Untrusted title|Confirm the goal/)
   await evaluate(()=>{
@@ -133,7 +134,7 @@ async function test(ctx) {
   assert.match(await evaluate(()=>document.querySelector('#semantic section details strong').innerText),/L1\s+Agents must not post comments\./)
   assert.match(await evaluate(()=>document.querySelector('#semantic section details').innerText),/Untrusted excerpt/)
   await evaluate(()=>document.querySelector('#semantic button').click())
-  await until(()=>document.querySelector('#semantic button').textContent==='改用节选')
+  await until(()=>document.querySelector('#semantic button').textContent==='改用原文')
   assert.equal(await evaluate(()=>document.querySelector('#semantic section').textContent),'')
   await evaluate(()=>{window.round=1;document.querySelector('#run').click()})
   await until(()=>document.querySelector('.hero.ask'))

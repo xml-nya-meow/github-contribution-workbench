@@ -6,12 +6,13 @@ import {audit} from '../extension/core/support.mjs'
 
 const [url,...args]=process.argv.slice(2)
 if (!url || url==='--help') {
-  console.log('node scripts/semantic.mjs GITHUB_URL [--full] [--codex [--audit] | --verify]\nDefault prints a prompt. --codex sends public passages to the signed-in CLI. --audit adds a separate review with nearby source lines. --verify reads JSON on stdin and checks a fresh snapshot.')
+  console.log('node scripts/semantic.mjs GITHUB_URL [--full | --compact] [--codex [--audit] | --verify]\nDefault prints a full prompt. --compact selects excerpts and can omit rules. --codex sends public passages to the signed-in CLI. --audit adds a separate review with nearby source lines. --verify reads JSON on stdin and checks a fresh snapshot.')
 } else try {
-  if (args.some(a=>!['--full','--codex','--verify','--audit'].includes(a)) ||
+  if (args.some(a=>!['--full','--compact','--codex','--verify','--audit'].includes(a)) ||
+      args.includes('--compact') && args.includes('--full') ||
       args.includes('--audit') && !args.includes('--codex') ||
       args.includes('--codex') && args.includes('--verify')) throw Error('Check arguments with --help')
-  const mode=args.includes('--full')?'full':'compact'
+  const mode=args.includes('--compact')?'compact':'full'
   let docs
   const start=performance.now()
   const snapshot=await scan(url,{onSources:rows=>{docs=rows}})
@@ -20,6 +21,9 @@ if (!url || url==='--help') {
   const context={repo:snapshot.target.repo,rev:snapshot.profile.rev,gaps:snapshot.gaps,fetchMs,mode,
     verification:'accepted means exact citation location only. Review source and limits before acting.'}
   if (args.includes('--codex')) {
+    if (!args.includes('--full') && mode==='full' && docs.reduce((n,d)=>n+d.text.length,0)>90000) {
+      throw Error('Over 90,000 source characters. Preview first, then choose --full or --compact for Codex.')
+    }
     const {packet,result,report,cost}=await analyze(docs,mode,askCodex)
     let support
     if (args.includes('--audit')) {

@@ -165,7 +165,7 @@ function reviewPanel(entry) {
   prompt.rows=6
   prompt.readOnly=true
   prompt.setAttribute('aria-label','规则阅读材料')
-  const toggle=el('button','改用原文','link')
+  const toggle=el('button','改用节选','link')
   const copy=el('button','复制阅读材料')
   const answer=el('textarea')
   answer.rows=4
@@ -175,7 +175,7 @@ function reviewPanel(entry) {
   const check=el('button','核对引文与版本')
   const results=el('section')
   results.setAttribute('aria-live','polite')
-  let packet,mode='compact'
+  let packet,mode='full'
   async function build() {
     packet=null
     toggle.disabled=copy.disabled=check.disabled=true
@@ -186,7 +186,7 @@ function reviewPanel(entry) {
       packet=await reading(entry.sources,mode)
       prompt.value=packet.prompt
       status.textContent='提供 '+packet.included+' / '+packet.total+' 行 · '+prompt.value.length+' 字符'+
-        (packet.included<packet.total?' · 节选可能缺少条件和例外':' · 已读文件全文')
+        (packet.included<packet.total?' · 节选可能缺少条件和例外，请用全文核实':' · 已读文件全文')
       copy.disabled=check.disabled=false
     } catch { status.textContent='无法生成阅读材料，请核对来源或切换全文。' }
     toggle.textContent=mode==='compact'?'改用原文':'改用节选'
