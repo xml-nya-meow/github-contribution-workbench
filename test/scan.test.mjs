@@ -54,6 +54,14 @@ test('fresh work and PR details on every scan, immutable files reused',async()=>
     assert.equal(s.profile.files[0].text,undefined)
   }
 })
+test('optional semantic input only exposes pinned public files',async()=>{
+  let docs
+  const snapshot=await scan(url,{fetcher:server(),onSources:files=>{docs=files}})
+  assert.equal(docs[0].text,'Agents must not post comments.')
+  assert.equal(docs[0].rev,sha)
+  assert.equal(snapshot.profile.files[0].text,undefined)
+  assert.doesNotMatch(JSON.stringify(docs),/A test|Closes #4/)
+})
 test('limited search preserves positive evidence and exposes the missing check',async()=>{
   const s=await scan(url,{fetcher:server({limited:true})})
   assert.equal(s.work.state,'open')

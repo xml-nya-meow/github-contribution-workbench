@@ -56,7 +56,7 @@ async function getWork(client, target, branch, now) {
 
 // No global cache. A caller may reuse an in-memory cache of pinned resources
 // within a panel session. Rechecks always start from the live public repository.
-export async function scan(url,{scope='',cache,fetcher,signal}={}) {
+export async function scan(url,{scope='',cache,fetcher,signal,onSources}={}) {
   const target = parseTarget(url)
   if (!target) throw new Error('请打开 GitHub 仓库首页、Issue 或 PR')
   directories(scope)
@@ -83,6 +83,8 @@ export async function scan(url,{scope='',cache,fetcher,signal}={}) {
   if (target.number && (!work || work.missing.includes('labels'))) rules.label.applies=null
   const files = profile.files.map(({text,...file})=>({...file,read:typeof text==='string'}))
   signal?.throwIfAborted()
+  onSources?.(profile.files.filter(f=>typeof f.text==='string' && f.text.trim())
+    .map(({repo,rev,path,scope,type,text})=>({repo,rev,path,scope,type,text})))
   return {version:2,target,scope,project,work,profile:{...profile,files},rules,
     gaps:[...new Set(client.gaps)],metrics:{...client.metrics,ms:Date.now()-started},at:new Date().toISOString()}
 }
