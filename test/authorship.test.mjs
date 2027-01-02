@@ -15,6 +15,13 @@ test('mentioning human-written text does not mean forbidding all AI drafts',()=>
   const r=parse('In written communication, AI-assisted text must be clearly marked and separated from human-written text.')
   assert.equal(r.prose.status,'conditional')
 })
+test('keep a translation exception separate from a merge gate',()=>{
+  const result=parse('Machine translations are acceptable if written by a human originally.\n## For reviewers\nAI output must be reviewed by a human.\n## AI policy\nPRs must be reviewed by a human before merging.')
+  assert.equal(result.prose.status,'conditional')
+  assert.equal(result.prose.evidence[0].condition,'language')
+  assert.equal(result.review.status,'unknown')
+  assert.equal(parse('Machine translations of human-written content are not allowed.').prose.status,'unknown')
+})
 test('review workload and template options are not review requirements',()=>{
   for (const text of ['AI-generated code causes more work for reviewers.','[ ] AI-generated code was reviewed by a human.','Having an AI tool review your work is useful.','Maintainers must review all AI changes.']) {
     assert.equal(parse(text).review.status,'unknown',text)

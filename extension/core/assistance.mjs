@@ -30,7 +30,9 @@ export function* authorship({text:s,prior,heading}) {
     }
   }
   if (/必须披露.{0,5}ai/.test(s)) yield ['disclosure','require']
-  if (inAI && ownReview.test(s) && !excluded.test(s) && !/^\[[ x]\]|(?:tool|agent) review your|automated review tools/.test(s) &&
+  const gate=/\b(?:before|prior to) merg(?:e|ing)\b/.test(s) ||
+    /^(?:for )?(?:maintainers?|reviewers?)(?: only| requirements?)?$/.test(heading)
+  if (inAI && !gate && ownReview.test(s) && !excluded.test(s) && !/^\[[ x]\]|(?:tool|agent) review your|automated review tools/.test(s) &&
       !/\bmaintainers? (?:should|must|are)|\breviewers? (?:should|must)|\bnot review\b|\bdo not review\b/.test(s) &&
       (reviewAction.test(s) || /^(?:review|read through)\b|fully reviewed and understood|human.{0,60}read the output|review and edit|review all changes/.test(s))) {
     yield ['review','require',undefined,'核对贡献者本人需要检查的内容。']
@@ -46,8 +48,9 @@ export function* authorship({text:s,prior,heading}) {
     yield ['posting',consent?'conditional':'forbid',undefined,consent?'对外操作需要人工同意。':'核对代理可执行的操作范围。']
   } else if (/never perform.{0,120}on behalf|do not (?:submit|post|open).{0,65}on (?:the |your )?user/.test(s)) yield ['posting','forbid']
 
-  if (inAI && languageHelp.test(s) && relief.test(s) && !/not (?:allowed|permitted|acceptable)|do not (?:translate|use)|must not/.test(s)) {
-    yield ['prose','conditional','language','人写原文的翻译、校对等辅助有单独例外，核对边界。']
+  const original=/\b(?:human[- ]written|written by (?:a )?humans?)\b/.test(s)
+  if ((inAI || original && /machine translation/.test(s)) && languageHelp.test(s) && relief.test(s) && !/not (?:allowed|permitted|acceptable)|do not (?:translate|use)|must not/.test(s)) {
+    yield ['prose','conditional','language',original?'限人写原文的翻译或校对，请查原文。':'翻译、校对等语言辅助有单独规定，请查原文。']
   }
   const extension=/\b(?:also applies to|also issues|but also|including)\b/.test(s) &&
     automation.test(prior) && /do not accept|prohibited|not allowed/.test(prior)
