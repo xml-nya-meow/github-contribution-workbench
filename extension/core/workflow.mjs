@@ -23,16 +23,26 @@ export function* workflow({text,heading,prior}) {
     }
 
     if (/\b(?:do not|don't|need not|never|not required to|not necessary to) (?:wait|get assigned|claim|ask to be assigned)\b|\b(?:does|do) not apply\b/.test(s)) continue
-    const assigned=/\b(?:claim(?:ed)?|assign(?:ed|ment)?|reserved)\b/.test(s) &&
+    // Checking for an existing owner does not require waiting for assignment.
+    const checkOnly=/\b(?:check|see|verify|find out) (?:first )?(?:if|whether)\b.{0,80}\b(?:assigned|claimed)\b|\b(?:assigned to|claimed by) (?:anyone|someone else|another)\b/.test(s)
+    const assigned=!checkOnly && /\b(?:claim(?:ed)?|assign(?:ed|ment)?|reserved)\b/.test(s) &&
       !/needs issue assignment|assign.{0,25}(?:reviewer|review team)|\b(?:reviewer|review) assignment/.test(s)
     const free=/unassigned issues (?:are )?(?:free|available)|no assignment (?:is )?required|(?:no need to|don't|do not) ask for permission|without (?:being assigned|assignment|permission)/.test(s)
-    if (free && !/unless|except/.test(s)) {
+    const byPR=/\b(?:assigned|claimed)["']? (?:by|when|once|upon) (?:you )?(?:open|submit|creat|fil)\w* (?:an? |your )?(?:pr|pull request)\b/.test(s)
+    if (/\b(?:not|never) (?:assigned|claimed) by\b/.test(s)) continue
+    if (byPR && !/\b(?:not|only if|unless|except)\b/.test(s)) {
+      yield ['assignment','free']
+      yield ['claim','free',undefined,'提交 PR 本身可表示认领，核对后续通知要求。']
+    } else if (/\b(?:does not|we do not|we don't) assign issues\b/.test(s) && !/unless|except|until|before|automatically| to /.test(s)) {
+      yield ['assignment','free']
+    } else if (free && !/unless|except/.test(s)) {
       yield ['assignment','free']
       if (pr.test(text) && /no need to.{0,90}(?:comment|claim)/.test(text)) yield ['claim','free']
     } else if (assigned || /动工前.{0,6}(?:获|被)分配/.test(s)) {
       if ((beforeWork.test(s) && /(?:wait|must|need|please|get|be) .{0,60}assign|assign.{0,20}first/.test(s)) || /动工前.{0,6}(?:获|被)分配/.test(s)) yield ['assignment','require']
       const alternative=/\bor\b.{0,80}help wanted|first[- ]time|new contributors?/.test(s)
-      if ((pr.test(s) && /before|must|require|need|assigned to you/.test(s) && /claim|issue|assigned to you/.test(s)) || (alternative && /assigned.{0,25}to you/.test(s))) {
+      const explicit=/\b(?:please|must|need to) claim (?:the |this |an )?issue\b/.test(s)
+      if (explicit || (pr.test(s) && /before|must|require|need|assigned to you/.test(s) && /claim|issue|assigned to you/.test(s)) || (alternative && /assigned.{0,25}to you/.test(s))) {
         yield ['claim',alternative?'conditional':'require',undefined,alternative?'认领条件包含适用对象或标签例外。':undefined]
       }
     }

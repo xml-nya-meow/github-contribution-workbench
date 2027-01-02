@@ -40,6 +40,7 @@ export function decide({project,work:w,gaps,rules:r}) {
   }
   if (Object.values(r).some(rule=>rule.status==='conflict')) ask.push('同一操作出现相互矛盾的规则。核对范围并请项目方澄清。')
   if (r.assignment.status==='require') ask.push('指南要求先获得分配，再开始工作。')
+  if (['require','conditional'].includes(r.claim.status)) ask.push('指南有认领要求，请核对适用范围和认领时点。')
   if (r.access.status==='conditional') ask.push('指南对参与资格有条件，请先核对。')
   if (['require','conditional'].includes(r.discussion.status)) ask.push('指南有事先讨论的条件。核实这次改动是否适用。')
   if (gaps.length) research.push('部分信息未能核对，请先补查。')

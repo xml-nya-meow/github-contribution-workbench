@@ -61,6 +61,13 @@ test('a label restriction overrides the invitation to help',()=>{
   assert.equal(decide(s).choice,'hold')
   assert.match(brief(s),/停止生成/)
 })
+test('a required claim is worth confirming even when no formal assignment is required',()=>{
+  const s=snapshot()
+  s.rules=policy([{type:'guide',path:'rules',text:'Please claim the issue before opening a PR.'}])
+  assert.equal(decide(s).choice,'ask')
+  assert.match(decide(s).reasons.join(' '),/认领/)
+  assert.doesNotMatch(decide(s).reasons.join(' '),/获得分配/)
+})
 test('local reproduction is separate from coding assistance and both conflict sources survive',()=>{
   const s=snapshot()
   const file={repo:'a/b',rev:'a'.repeat(40),type:'guide',path:'one.md',text:'AI-generated code is prohibited.'}
