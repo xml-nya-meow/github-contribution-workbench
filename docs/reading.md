@@ -1,0 +1,36 @@
+# Reading and reusing contribution policies
+
+A reading answers questions about a pinned set of public guides. The scanner checks current work independently. Keep the issue, target directory and source list visible when deciding what to do.
+
+## Manual reading
+
+1. Run a check in the side panel and open **用已有 Codex 核对规则**. Read the missing-source warnings. Copy the material to a fresh, read-only Codex chat with no permission to act on the source.
+2. Paste the JSON back. For a request, press **核对段落与版本** and **复制补充原文**. Send that text to the same chat. A heading includes its immediate paragraphs up to the next heading. A nested heading has its own ID. A preamble can be requested by paragraph.
+3. For a final answer, inspect the cited text, nearby clauses and links. A verified location can still support a different action. Examine especially exceptions to a prohibition, who must approve work and when tests must pass.
+4. For a different issue, check it first. Open the rule panel and choose the reuse button if available. The source issue number identifies the origin of the reading. Check the new issue's labels and scope separately. If an old judgment was questionable, request a new reading.
+
+A terminal preview works with the same manual protocol. Keep the initial snapshot ID in every model response. A request has exactly three fields. For example, if heading 17 and paragraph 22 exist and include missing material, a response could be
+
+```json
+{"snapshot":"INITIAL_ID","sections":[17],"paragraphs":[22]}
+```
+
+Use the real ID returned by the preview. For the first check, pass that JSON on standard input with the original URL, `--demand` and `--verify`. For each later check send a JSON array containing the previous requests and the new response. Do not include the workbench's replies. A completed response has `snapshot` and `findings`. A changed snapshot requires starting over. The preview and manual verification contact GitHub, even when no model is called.
+
+## Automated mode
+
+The Node scripts invoke the installed Codex executable over stdio in an empty temporary directory. Authentication stays with the CLI. The app server must confirm an ephemeral, read-only thread and isolated dynamic tools. There is no fallback to a normal coding session. Compatibility was checked with Codex CLI 0.180.0-alpha.5.1. An older or differently configured CLI may reject these experimental parameters. Use the manual path if that happens.
+
+A reader can ask only for IDs within the current source set. No URL, arbitrary path, GitHub write or command is accepted. The lookup responds from memory. An audit or individual issue question has no lookup tools and starts without the reading conversation. Each automated request uses the configured account. Check the workbench's usage fields for each turn. The app server reports input including cached input and output including reasoning output. Count each total once. A repeated request for the same paragraph still costs a model step.
+
+The input selector retains headings, relevant sections and short commands adjoining selected prose. It starts with everything on short texts. It also uses full text if the estimated saving is below 1,000 characters or 10% of the numbered length after allowing for the outline and tool schema. This character rule does not predict a token count. The model may ask for up to three local lookups, each with at most 64 heading IDs and 64 paragraph IDs. Each response has a 16,000-character passage budget plus a short status. Check truncation and the remaining ranges. When the guide has no missing paragraphs the lookup is disabled.
+
+## What can cross an issue boundary
+
+The panel and a terminal batch each retain at most eight readings in memory. The reuse key includes source repository, directory, default branch and pinned commits including the account default, page type, reading mode and a fingerprint of the complete indexed materials and initial selection. A PR also binds its number, base branch and commit. No PR or repository-only reading crosses into an issue.
+
+Only located findings and the requests for delivered evidence are stored in the reading receipt. A match replays those requests, reconstructs the final paragraph set and verifies all references. A partially rejected reading stays on its original page. A missing inventory, an unverified source, an absent issue or a changed digest disables cross-issue reuse. The scanner still refreshes public repository metadata, issue state, assignments, timeline and related work. It reports unavailable fields. Mutable observations and your own goal never become policy.
+
+In a batch, `policy.reused` means the cited material was reconstructed. The earlier row identified by `policy.from` and `policy.snapshot` holds the report. `--advise` separately sends the new public issue title (up to 300 characters), labels, state and compact activity flags to Codex. It includes the original cited paragraphs, relevant headings and immediately adjacent delivered paragraphs within the same section. With no references it uses the delivered material. The question assumes an outside human considering a minimal patch, possibly with AI assistance. For closed issues, conditions are hypothetical if work resumes. A response must match the current issue number and cite only evidence available for that question. Check `decision` and `gaps` before interpreting these conditional answers.
+
+These mechanisms cannot prove that a model has read a missing policy, understood a clause or noticed a change in how a maintainer applies it. The batch can preserve a mistaken interpretation or fail to include a decisive uncited passage. Confirm high-impact decisions directly with the original materials.

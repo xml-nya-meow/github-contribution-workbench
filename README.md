@@ -24,21 +24,29 @@ The panel makes no comments, claims, pushes or model calls. It suggests whether 
 
 ## Read the rules with Codex
 
-**Use full text for the first check.** In the [ten-repository comparison](evaluation/numbered/README.md), all eight shortened inputs led to a full reread. Measured input rose 76.9% and elapsed time rose 41.1%. The other two sets were already complete. Original scores and later locator repairs are reported separately.
+Full text is the default. The [previous ten-project comparison](evaluation/numbered/README.md) tested a different strategy that resent the entire guide after a request. Those projects now serve as regression cases.
 
 Open **用已有 Codex 核对规则** after a check. Preview the public guides, copy them to a fresh read-only Codex conversation and paste the JSON back. Select **核对段落与版本**. Codex supplies paragraph numbers. The panel reconstructs the pinned text and links locally. Check the actor, timing, prerequisites and independently cited exceptions in context. Located findings remain separate from the task recommendation. An unchanged recheck can revalidate a previous reading in memory without a new model call. This preserves previous mistakes too.
 
-Full text is the default for the documents found. **改用按需阅读** keeps an outline and selected passages. If Codex asks for more, copy the full prompt and check the new answer. The [quote-based experiment](evaluation/semantic/README.md) remains available for regression. Older answers need a fresh reading.
+**改用按需阅读** offers an outline and selected passages when the reduction is meaningful. Paste each evidence request back, press **核对段落与版本**, then send **复制补充原文** to the **same conversation**. Up to three requests can return newly needed sections or individual paragraphs. A short or dense guide may arrive in full. If coverage, conditions or examples are unclear, switch to full text in a fresh conversation.
 
-For a terminal workflow use Node 22.12+ and a compatible signed-in [Codex CLI](https://developers.openai.com/codex/noninteractive/). Only `--codex` sends public source passages for inference. This consumes account usage. The optional `--audit` adds another turn for nearby context when at least one finding has a verified location.
+On another issue in the same repository, run a fresh check first. **复用同仓规则** is available when the scope, pins, sources, selection and reading format match. The panel replays the original passage requests and resolves the citations again. Review how the conditions apply to this particular task. Your goal, assignments, labels and related work stay with their own issue. A new branch tip, unread policy source or incomplete inventory prevents reuse.
+
+For a terminal workflow use Node 22.12+ and a compatible signed-in [Codex CLI with app server](https://developers.openai.com/codex/app-server/). Automated readings require `--codex` and consume account usage. The optional `--audit` reviews located claims with nearby context in a separate conversation.
 
 ```sh
 node scripts/semantic.mjs https://github.com/tj/commander.js
 node scripts/semantic.mjs https://github.com/tj/commander.js --codex
 node scripts/semantic.mjs https://github.com/tj/commander.js --codex --audit
+node scripts/semantic.mjs https://github.com/tj/commander.js --demand --codex
+node scripts/issues.mjs --codex --full https://github.com/tj/commander.js/issues/2726 https://github.com/tj/commander.js/issues/2722
 ```
 
-The first command previews the prompt. Use `--verify` with a raw JSON answer on stdin to re-read the sources and check citations. Choose the same mode as the preview. The optional `--demand` mode (alias `--compact`) can request a second, full turn. Adding `--audit` can therefore use up to three calls. Beyond 90,000 source characters, explicitly select `--full` or `--demand` for an automated call. The CLI starts in a temporary directory, ignores user configuration and requests an ephemeral read-only run with tools disabled. Use a trusted CLI installation. Treat all source and model text as untrusted. Check `gaps`, `unknown`, `rejected` and `needsReview`. A valid paragraph number may point to unrelated text. Fenced code may be displayed only as context alongside its preceding paragraph. Inspect that paragraph to distinguish mandatory steps from examples.
+The first command previews the prompt. For manual verification, pipe the JSON answer to the same command with `--verify`. If the model requests evidence, pass a JSON array of its requests in order, appending the final answer when available. Paste each `nextPrompt` into the original chat. The command fetches fresh sources on every verification. Automated `--demand` (alias `--compact`) handles these exchanges within one turn. One turn can involve multiple model requests. For more than 90,000 source characters, choose `--full` or `--demand` explicitly.
+
+The batch command requires public issue URLs from one repository and accepts `--scope=src`. It checks each task on GitHub. Where possible it reuses the first policy reading in memory without another inference. Add `--advise` for one separate Codex question per available issue about prior discussion, assisted coding and tests. This also sends the public title, labels, state, assignment and activity flags. Each question uses original evidence near the earlier citations. An omitted rule may stay missing. Check the issue and its sources directly before acting.
+
+The automated path requests temporary read-only threads with isolated tools. Only local numbered passages are available for lookup. This uses experimental CLI capabilities tested with 0.180.0-alpha.5.1. If isolation cannot be confirmed the reader stops. The manual workflow remains available. Check `gaps`, `unknown`, `rejected` and `needsReview`. Locating a paragraph does not verify the claim. A code block needs its introductory prose. [Reading and reuse details](docs/reading.md) cover limits, costs and troubleshooting.
 
 ## What to verify
 
