@@ -1,0 +1,150 @@
+{
+  "labels": {
+    "ms": 183628.3155,
+    "tokens": {
+      "input_tokens": 51872,
+      "cached_input_tokens": 0,
+      "output_tokens": 7792,
+      "reasoning_output_tokens": 15
+    },
+    "rows": [
+      {
+        "repo": "neovim/neovim",
+        "ms": 28366.5672,
+        "tokens": {
+          "input_tokens": 6725,
+          "cached_input_tokens": 0,
+          "output_tokens": 1246,
+          "reasoning_output_tokens": 15
+        }
+      },
+      {
+        "repo": "screenpipe/screenpipe",
+        "ms": 36182.1204,
+        "tokens": {
+          "input_tokens": 10941,
+          "cached_input_tokens": 0,
+          "output_tokens": 1604,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "repo": "seerr-team/seerr",
+        "ms": 37759.08119999999,
+        "tokens": {
+          "input_tokens": 5910,
+          "cached_input_tokens": 0,
+          "output_tokens": 1693,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "repo": "bytedance/deer-flow",
+        "ms": 30207.1109,
+        "tokens": {
+          "input_tokens": 11320,
+          "cached_input_tokens": 0,
+          "output_tokens": 1296,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "repo": "mlflow/mlflow",
+        "ms": 28755.728600000002,
+        "tokens": {
+          "input_tokens": 11333,
+          "cached_input_tokens": 0,
+          "output_tokens": 1230,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "repo": "OpenRefine/OpenRefine",
+        "ms": 22357.707200000004,
+        "tokens": {
+          "input_tokens": 5643,
+          "cached_input_tokens": 0,
+          "output_tokens": 723,
+          "reasoning_output_tokens": 0
+        }
+      }
+    ]
+  },
+  "grades": {
+    "ms": 100136.56150000003,
+    "tokens": {
+      "input_tokens": 80124,
+      "cached_input_tokens": 0,
+      "output_tokens": 3730,
+      "reasoning_output_tokens": 167
+    },
+    "rows": [
+      {
+        "repo": "neovim/neovim",
+        "claims": 29,
+        "ms": 19689.0979,
+        "tokens": {
+          "input_tokens": 10930,
+          "cached_input_tokens": 0,
+          "output_tokens": 732,
+          "reasoning_output_tokens": 45
+        }
+      },
+      {
+        "repo": "screenpipe/screenpipe",
+        "claims": 30,
+        "ms": 18167.053699999997,
+        "tokens": {
+          "input_tokens": 17025,
+          "cached_input_tokens": 0,
+          "output_tokens": 706,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "repo": "seerr-team/seerr",
+        "claims": 38,
+        "ms": 25723.213600000003,
+        "tokens": {
+          "input_tokens": 12671,
+          "cached_input_tokens": 0,
+          "output_tokens": 1053,
+          "reasoning_output_tokens": 43
+        }
+      },
+      {
+        "repo": "bytedance/deer-flow",
+        "claims": 23,
+        "ms": 12660.185900000004,
+        "tokens": {
+          "input_tokens": 15935,
+          "cached_input_tokens": 0,
+          "output_tokens": 451,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "repo": "mlflow/mlflow",
+        "claims": 21,
+        "ms": 12384.224900000001,
+        "tokens": {
+          "input_tokens": 15572,
+          "cached_input_tokens": 0,
+          "output_tokens": 400,
+          "reasoning_output_tokens": 33
+        }
+      },
+      {
+        "repo": "OpenRefine/OpenRefine",
+        "claims": 18,
+        "ms": 11512.785500000013,
+        "tokens": {
+          "input_tokens": 7991,
+          "cached_input_tokens": 0,
+          "output_tokens": 388,
+          "reasoning_output_tokens": 46
+        }
+      }
+    ]
+  }
+}
