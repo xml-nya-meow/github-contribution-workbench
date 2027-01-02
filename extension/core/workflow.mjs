@@ -3,7 +3,9 @@
 const soft=/\b(?:recommend(?:ed)?|encourag(?:e|ed)|should|helpful|good idea|suggest|ideally|prefer(?:red)?|when in doubt)\b/
 const advice=/\b(?:safest|safer|advisable|wise|preferable|best) (?:is |would be )?to\b/
 const first=/\b(?:first|before|prior to|in advance|up front|ahead of|early on|always need)\b/
-const talk=/\b(?:discuss(?:ion|ed|ing)?|consult|ask before (?:start|work|committ|cod|implement)\w*|check(?:ing)? (?:in )?with|talk (?:to|with|first)|open (?:an|a new) issue|propose (?:the )?changes)\b/
+const talk=/\b(?:discuss(?:ion|ed|ing)?|consult|ask before (?:start|work|committ|cod|implement)\w*|check(?:ing)? (?:in )?with|talk (?:to|with|first)|(?:open|file|create) (?:an|a new) issue|propose (?:the )?changes)\b/
+const noIssue=/\bif (?:there (?:is no|isn't an?)|no) (?:existing )?issue\b/
+const significant=/\b(?:major|substantial|significant|large|breaking|non-trivial) (?:new )?(?:features?|changes?|refactors?|redesigns?)\b/
 const pr=/\b(?:pr|pull request)s?\b/
 const mandate=/\b(?:must|mandatory|required|needs? to|have to|ensure|make sure|please)\b/
 const invitation=/\b(?:welcomes?|appreciate|accept(?:ing)?)\s+(?:(?:all|any|outside|external|your|new|community|code|and|welcome)\W+){0,4}contributions?\b|\b(?:contributions?|pull requests?) (?:are |is )?(?:always )?welcome\b|\bwelcome to contribute\b|\b(?:feel free to (?:open|submit)|submit patches as)(?: github)? pull requests?\b/
@@ -60,13 +62,18 @@ export function* workflow({text,heading,prior}) {
     if (/working on an issue|work on (?:an?|this) issue/.test(s) && soft.test(s) && /let .*know|comment|leave a note/.test(s)) yield ['claim','caution']
 
     const exemption=/\b(?:without|no need|no prior|do not need|don't need|not necessary|not required|optional|need not)\b/.test(s)
-    if (exemption && /without prior discussion/.test(s) && /fix|bug/.test(s)) {
+    if (!exemption && noIssue.test(s) && /\b(?:open|create|file|start) (?:one|an? (?:new )?(?:issue|discussion))\b/.test(s) && !/don't|do not/.test(s)) {
+      yield ['discussion','conditional',undefined,'未有对应 Issue 时，先核对提议流程。']
+    } else if (significant.test(s) && /(?:do not|don't) start (?:coding|implementing|work)/.test(s) && /issue|discussion|mailing list/.test(text)) {
+      yield ['discussion','conditional',undefined,'重大改动开始前有提议流程，请查原文。']
+    } else if (exemption && /without prior discussion/.test(s) && /fix|bug/.test(s)) {
       yield ['discussion','conditional',undefined,'部分修复可免预先讨论，请核实例外。']
     } else if (!exemption && !/\b(?:do not|never|don't) (?:open|discuss|talk)|needs discussion|draft (?:pr|pull request)|if you want to discuss/.test(s) &&
       ((talk.test(s) && (first.test(s) || /strongly recommend|highly recommend|must discuss/.test(s))) || /先讨论再/.test(s))) {
-      const narrow=/\bwhen\b.{0,45}\b(?:significant|substantial|larger?|non-trivial)\b/.test(s)
+      const narrow=(/\b(?:when|if)\b/.test(s) && significant.test(s)) || /\bdiscuss (?:new )?features\b/.test(s)
       const suggested=(soft.test(s) || advice.test(s)) && !/\b(?:must|required|mandatory)\b/.test(s)
-      yield ['discussion',suggested?'caution':narrow && !mandate.test(s)?'conditional':'require',undefined,'先核对哪些改动需要沟通，以及沟通时点。']
+      yield ['discussion',suggested?'caution':narrow?'conditional':'require',undefined,
+        narrow?'功能或重大改动有事先沟通流程，核对适用范围。':'先核对哪些改动需要沟通，以及沟通时点。']
     }
 
     if (exemption || /\b(?:must not|do not|don't|never|no|avoid) (?:add|run|write|include|require|tests?)\b|\bnot (?:required|needed|necessary|mandatory)\b/.test(s)) continue

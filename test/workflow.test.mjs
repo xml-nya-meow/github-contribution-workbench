@@ -24,6 +24,15 @@ test('assignment of reviewers is not a claim and label alternatives survive',()=
   assert.equal(read('An issue must be assigned to you before a PR, or it must have the help wanted label.').claim.status,'conditional')
   assert.equal(read('Unassigned issues are available.').assignment.status,'free')
 })
+test('distinguish proposals for missing issues or specific changes from general instructions',()=>{
+  assert.equal(read("If there isn't an existing issue, open one to propose a fix.").discussion.status,'conditional')
+  assert.equal(read('If there is no issue, open a discussion about it.').discussion.status,'conditional')
+  assert.equal(read('If there is no issue, do not open one.').discussion.status,'unknown')
+  assert.equal(read('Discuss new features with the team first.').discussion.status,'conditional')
+  assert.equal(read('If you have a significant refactor in mind, open an issue first.').discussion.status,'conditional')
+  assert.equal(read('File an issue before starting.').discussion.status,'require')
+  assert.equal(read('Before coding you should file an issue.').discussion.status,'caution')
+})
 test('recognize checks without upgrading suggestions and commands',()=>{
   assert.equal(read('Tests must pass before merging.').tests.status,'require')
   assert.equal(read('You should write tests.').tests.status,'caution')
