@@ -1,0 +1,592 @@
+[
+  {
+    "repo": "nunit/nunit",
+    "rev": "e2811a8333d4e27862f4d767b59418c82b67f3a4",
+    "branch": "main",
+    "files": [
+      "CONTRIBUTING.md",
+      "AGENTS.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      "AGENTS.md": "agents"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "f4cb8bb2553cb681fda7f2c7ff5bc669f38ae1f2ebeff2a7846b7aca9b21cc4c",
+      "AGENTS.md": "7322291e777dacf18dbaf4d463461fb4353cdb9d16c109caafd91847159abe1e"
+    },
+    "issues": [
+      {
+        "number": 5690,
+        "labels": [
+          "is:performance"
+        ],
+        "state": "open",
+        "assigned": true,
+        "updatedAt": "2026-12-30T19:33:33Z",
+        "facts": "5a383c27df912210e92e0fd5d706fe9ac40b366ae5ca7967b9304166252cc104"
+      },
+      {
+        "number": 5691,
+        "labels": [
+          "is:enhancement"
+        ],
+        "state": "closed",
+        "assigned": true,
+        "updatedAt": "2027-01-01T11:28:00Z",
+        "facts": "aac585032075e98a97ef42ed3a2dec21f5a85718547e25e24e71e0810f9ef80f"
+      },
+      {
+        "number": 5650,
+        "labels": [
+          "is:enhancement",
+          "pri:normal"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2027-01-02T14:15:21Z",
+        "facts": "ff08ed41bca4bcdf15f7dde028840724db385e67a239d9840ec4b24e9881c791"
+      }
+    ]
+  },
+  {
+    "repo": "Leaflet/Leaflet",
+    "rev": "efe983e5f6d40a0215e811da6cf3829199c519e9",
+    "branch": "main",
+    "files": [
+      "CONTRIBUTING.md",
+      "AGENTS.md",
+      ".github/PULL_REQUEST_TEMPLATE.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      "AGENTS.md": "agents",
+      ".github/PULL_REQUEST_TEMPLATE.md": "pullTemplate"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "188b3783698dfb3f3ae2e476d8853a0fbbbaf208f551369fc88d1015422f88ad",
+      "AGENTS.md": "3c6bd73eb60d53b00d3b1f71979a06fc0803bf2ffbac612fa8d67b042eff2b08",
+      ".github/PULL_REQUEST_TEMPLATE.md": "d9ed898591215cb51a6d81d8243e51141d0b1e49670b8e77bb89822e302cd954"
+    },
+    "issues": [
+      {
+        "number": 10535,
+        "labels": [
+          "workflow"
+        ],
+        "state": "closed",
+        "assigned": true,
+        "updatedAt": "2026-11-06T14:56:36Z",
+        "facts": "5a101b6ae73753642d865e58c97758e6ebbee3f54639b7c0cb7c4a7f669a14db"
+      },
+      {
+        "number": 10526,
+        "labels": [
+          "docs",
+          "needs triage"
+        ],
+        "state": "closed",
+        "assigned": null,
+        "updatedAt": "2026-11-05T11:25:00Z",
+        "facts": "9f81d3a0735bc8c55845b75447b1807cc17993589e3c14e52a5cb784a33d41ba"
+      },
+      {
+        "number": 10655,
+        "labels": [
+          "feature",
+          "accessibility"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-12-05T17:56:52Z",
+        "facts": "2d307331017c0c84e071c8af29784f674b385d0ed688ad0337cc7e23d79daf60"
+      }
+    ]
+  },
+  {
+    "repo": "NixOS/nix",
+    "rev": "909c2552488b0fd519c7b05dbd9ac226e671099e",
+    "branch": "master",
+    "files": [
+      "CONTRIBUTING.md",
+      ".github/PULL_REQUEST_TEMPLATE.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      ".github/PULL_REQUEST_TEMPLATE.md": "pullTemplate"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "51386d2b69dd3f3b85e53fdfa8d689d47ea5f7936293f11d3e6b21a7d3d703f1",
+      ".github/PULL_REQUEST_TEMPLATE.md": "32a0f318cfa01cb82c925036b76102c1254fb534ae0393439ec63b5d30248210"
+    },
+    "issues": [
+      {
+        "number": 17078,
+        "labels": [
+          "feature"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-12-23T14:01:29Z",
+        "facts": "6bdbb9f017ebbce99a502b9b311f170adea7d2e06ca0f03f0f5760efbf59922b"
+      },
+      {
+        "number": 17134,
+        "labels": [
+          "bug"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2027-01-02T13:12:39Z",
+        "facts": "501488bf3374ad2c25a096447eb717784d3269005c70cc8d957f365fbf0e8873"
+      },
+      {
+        "number": 17024,
+        "labels": [
+          "bug"
+        ],
+        "state": "closed",
+        "assigned": null,
+        "updatedAt": "2026-12-15T15:15:37Z",
+        "facts": "19478f1ee2d1fa10dc9b1550890fb6292e1313e2e3cb76c277f86e827180193f"
+      }
+    ]
+  },
+  {
+    "repo": "online-ml/river",
+    "rev": "e77f71c0bf19f9a7d58d4de0dcd51ad25ee931b6",
+    "branch": "main",
+    "files": [
+      "CONTRIBUTING.md",
+      "AGENTS.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      "AGENTS.md": "agents"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "6f534b01d098b5dfb752ee28b19f4e6ab77cb08a4d3533d46c0bc9884020438d",
+      "AGENTS.md": "db78f0b89386e4f3a1dc4451e2b3163dc13ce6428772cb22b644ebbc76682b99"
+    },
+    "issues": [
+      {
+        "number": 2108,
+        "labels": [
+          "Bug"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-11-17T09:55:53Z",
+        "facts": "1d635ceb62583affd073107dcd3d1e3a340756688a4b509d81126060f1c1240a"
+      },
+      {
+        "number": 2001,
+        "labels": [
+          "Bug",
+          "Good first issue"
+        ],
+        "state": "closed",
+        "assigned": null,
+        "updatedAt": "2026-09-18T18:40:15Z",
+        "facts": "5ea757bd5a55fddd80adb2068f987b421aa4219fe120c45cd45ee3ac9e9b547c"
+      },
+      {
+        "number": 2046,
+        "labels": null,
+        "state": "closed",
+        "assigned": null,
+        "updatedAt": "2026-10-30T15:52:21Z",
+        "facts": "5a17ad655c2495b9c72ef7a0cf88d29cd933e14bc8dac2bd0c36ef9a89b0a1d0"
+      }
+    ]
+  },
+  {
+    "repo": "tracel-ai/burn",
+    "rev": "1bd6e1cd3925b800242df176621f3a9fdd9ff825",
+    "branch": "main",
+    "files": [
+      "CONTRIBUTING.md",
+      "AGENTS.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      "AGENTS.md": "agents"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "89eaa1c7e6358522c8abae2bbd084eba69b6ffd8a7e5ac8b4dd43da460c4177f",
+      "AGENTS.md": "6e56f54e2299fa060f9cc402cffc998074ad43b4100d67794e10867ceba7da59"
+    },
+    "issues": [
+      {
+        "number": 6795,
+        "labels": [
+          "enhancement"
+        ],
+        "state": "closed",
+        "assigned": true,
+        "updatedAt": "2026-12-09T16:31:54Z",
+        "facts": "9a8e1f5cbc784468e89aab4e954947ab7f70bceb05910603898e76bf6b3f4870"
+      },
+      {
+        "number": 6793,
+        "labels": null,
+        "state": "closed",
+        "assigned": null,
+        "updatedAt": "2026-12-18T12:13:35Z",
+        "facts": "87cdc90f42bebcdd8eb04c8aef429675af1559083df8e22e32aac8eacc8deede"
+      },
+      {
+        "number": 7029,
+        "labels": null,
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-12-25T00:50:33Z",
+        "facts": "6400c701c19d53a7bac09002269b0f568ecd98767661fc0b45a130efe73f7689"
+      }
+    ]
+  },
+  {
+    "repo": "plotly/plotly.js",
+    "rev": "f1f8de2b797bd83971f9c88482fffb1274c5c74c",
+    "branch": "main",
+    "files": [
+      "CONTRIBUTING.md",
+      "AGENTS.md",
+      ".github/PULL_REQUEST_TEMPLATE.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      "AGENTS.md": "agents",
+      ".github/PULL_REQUEST_TEMPLATE.md": "pullTemplate"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "20ffdeccecde3b951b96452585d47509b0ca0b0d4aa00d01bd3b929aff88b1e0",
+      "AGENTS.md": "43323db34beb8a62febb9a3a8912fc2ea3f908e75259186b0aeaa720d8d8620c",
+      ".github/PULL_REQUEST_TEMPLATE.md": "95055020e164e8f6c397cf883d7913fa3f8fd9c9e0c3b26192e0ee289cdbb3b6"
+    },
+    "issues": [
+      {
+        "number": 8289,
+        "labels": [
+          "feature"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-12-31T09:49:09Z",
+        "facts": "b4b5d703beb93e85d1d14bd25cfb26c4b23be2fd39d06b8fc84f02f3e5434c48"
+      },
+      {
+        "number": 8242,
+        "labels": [
+          "bug"
+        ],
+        "state": "open",
+        "assigned": true,
+        "updatedAt": "2026-12-23T11:07:32Z",
+        "facts": "3a98546730d77383cfb55b02a1898c966556ab07afe000e9eeff6396106014d5"
+      },
+      {
+        "number": 8278,
+        "labels": [
+          "feature",
+          "ready-for-pr"
+        ],
+        "state": "closed",
+        "assigned": true,
+        "updatedAt": "2026-12-28T18:57:32Z",
+        "facts": "27202c1ac24343c10445054b2bbb6d2dc67c9078735b7b0677c192027cd3a65a"
+      }
+    ]
+  },
+  {
+    "repo": "grpc/grpc",
+    "rev": "169022b13e918eb274bbefec92d3df73bc81c7e1",
+    "branch": "master",
+    "files": [
+      "CONTRIBUTING.md",
+      "AGENTS.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      "AGENTS.md": "agents"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "171d18ce4cb16f4b1a52fb616d33f106d610a683c8a9aee02cf796a25bca3e40",
+      "AGENTS.md": "84a598ef4bd32ce4d63a9ad58def1ff853ca4b8781925d1243a5e4909c990f50"
+    },
+    "issues": [
+      {
+        "number": 44400,
+        "labels": [
+          "kind/bug",
+          "lang/c++",
+          "priority/P2",
+          "untriaged"
+        ],
+        "state": "open",
+        "assigned": true,
+        "updatedAt": "2027-01-01T00:12:08Z",
+        "facts": "8c3b6a1aaf8f3cdb756c0c71ce1c3eb09b8620d7c7b4141713c174d19784fd73"
+      },
+      {
+        "number": 43777,
+        "labels": [
+          "kind/bug",
+          "lang/core",
+          "priority/P2",
+          "untriaged"
+        ],
+        "state": "closed",
+        "assigned": true,
+        "updatedAt": "2026-11-06T07:20:07Z",
+        "facts": "9cb328dfbdbbb9a940d1b917124987adec44a0881e6cbca09c7950808ee54bc8"
+      },
+      {
+        "number": 44363,
+        "labels": [
+          "unassigned"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-12-27T08:05:29Z",
+        "facts": "f43133ca3596d3329f5e00d3bf436b90b2fd4c957871f7c19ce7d779fde03e10"
+      }
+    ]
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "rev": "77fde8a7b75657f4f406f9576d02bc00b9391637",
+    "branch": "main",
+    "files": [
+      "CONTRIBUTING.md",
+      "AGENTS.md",
+      ".github/PULL_REQUEST_TEMPLATE.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      "AGENTS.md": "agents",
+      ".github/PULL_REQUEST_TEMPLATE.md": "pullTemplate"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "c6c962c6951c1f3a88455f1776ac4bc4c7a2a190333c579248819343b8721e1b",
+      "AGENTS.md": "fd0ed89659592b55d21e5c1984a94f98e4b4f31d7d8562fae477eba6fffb612b",
+      ".github/PULL_REQUEST_TEMPLATE.md": "ef60e786e84dc3cd1b0521d6c71a356e17ade89b377b723e83846974d1cd534a"
+    },
+    "issues": [
+      {
+        "number": 32200,
+        "labels": [
+          "question"
+        ],
+        "state": "closed",
+        "assigned": null,
+        "updatedAt": "2026-12-23T14:24:51Z",
+        "facts": "84f4c3f2fd9e8886330d5b2e0b93f1d86c954680797f915c8f15974ec4ae0aad"
+      },
+      {
+        "number": 32087,
+        "labels": [
+          "documentation"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-12-20T09:08:27Z",
+        "facts": "e69d75d5b0efa8c0c79aa9657b6c2b4ee2030a77a51679d0b79cd006916d62ae"
+      },
+      {
+        "number": 32197,
+        "labels": [
+          "question"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-12-29T06:19:44Z",
+        "facts": "eab23030b4c288c1c7888a8e181524da024adf6931c02947a9123cc34d600d9f"
+      }
+    ]
+  },
+  {
+    "repo": "dart-lang/sdk",
+    "rev": "632ece45cbeb07acd003b83fb036a7d67f1b1cf0",
+    "branch": "main",
+    "files": [
+      "CONTRIBUTING.md",
+      ".github/PULL_REQUEST_TEMPLATE.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      ".github/PULL_REQUEST_TEMPLATE.md": "pullTemplate"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "2fc989e23f4191024852a04e44e8781a571ad453add6377bf75f658ede5d5165",
+      ".github/PULL_REQUEST_TEMPLATE.md": "46e1349237708c3da8532c8c725f11dc29d23016b0b3bf6afbe951611cc69903"
+    },
+    "issues": [
+      {
+        "number": 65352,
+        "labels": [
+          "area-vm",
+          "type-documentation",
+          "docs-api"
+        ],
+        "state": "closed",
+        "assigned": true,
+        "updatedAt": "2026-12-31T21:20:52Z",
+        "facts": "5d7acbed137ed496a72f34f1f3473e53a6ee94c5f4861690805de64456d2a35c"
+      },
+      {
+        "number": 65367,
+        "labels": [
+          "area-vm",
+          "type-bug"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-12-31T17:41:44Z",
+        "facts": "bf7336c839e26055dbbccc1a7dbda9754abbd218fb56b8351bf7cffbb9ea0743"
+      },
+      {
+        "number": 65353,
+        "labels": [
+          "area-vm"
+        ],
+        "state": "closed",
+        "assigned": true,
+        "updatedAt": "2026-12-30T20:21:25Z",
+        "facts": "e3265bc64b87e80b0957554033f3d402b7d982010f1349097c4b2a6996b685b9"
+      }
+    ]
+  },
+  {
+    "repo": "dune3d/dune3d",
+    "rev": "016dc0d06938a0e576da5585dd4399238b2329af",
+    "branch": "main",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "57b537dd3e89d9154b6bdb088a3760b940e5ae9bd8f5b4bec787add041308164"
+    },
+    "issues": [
+      {
+        "number": 310,
+        "labels": null,
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-09-11T20:34:52Z",
+        "facts": "72003ddf80e48414f206652ba2998649686f531268908a75550eaea43a5bb6e0"
+      },
+      {
+        "number": 323,
+        "labels": null,
+        "state": "closed",
+        "assigned": null,
+        "updatedAt": "2026-12-12T16:19:04Z",
+        "facts": "8eff49cd7c8c3a15d1620af65e573d9705e954b7ddf6215831307494fbd9cc83"
+      },
+      {
+        "number": 317,
+        "labels": null,
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-10-23T11:15:23Z",
+        "facts": "158f1adc29d5f7a60f6f6002eaeba001497c37bc9564f6210ac925d4d231edbe"
+      }
+    ]
+  },
+  {
+    "repo": "vitejs/vite",
+    "rev": "744c1c3c6a98234674b51a081467c4c17e16337f",
+    "branch": "main",
+    "files": [
+      "CONTRIBUTING.md",
+      ".github/PULL_REQUEST_TEMPLATE.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      ".github/PULL_REQUEST_TEMPLATE.md": "pullTemplate"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "f78352d3ea047a9be17118ff9329108b16c849c4ab9872095ff1cfa803ca7b6f",
+      ".github/PULL_REQUEST_TEMPLATE.md": "79b0c583c474130b551524e7076fc309fa157167029c5c38add972a4484595ff"
+    },
+    "issues": [
+      {
+        "number": 24480,
+        "labels": [
+          "windows only",
+          "p2-edge-case",
+          "feat: deps optimizer"
+        ],
+        "state": "closed",
+        "assigned": true,
+        "updatedAt": "2027-01-01T00:20:30Z",
+        "facts": "b4cc98c6a71d1e1e666fab58b57c8e55be9e43b84090f5a899b2125c93d3c658"
+      },
+      {
+        "number": 24671,
+        "labels": [
+          "pending triage"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-12-30T18:36:15Z",
+        "facts": "8acfa167a8a7daaa28b38a12cf79816c15f03aebfc7cefb2ee986171a5a5ad28"
+      },
+      {
+        "number": 24698,
+        "labels": null,
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2027-01-02T13:16:35Z",
+        "facts": "210f39d54cfc6093659cad115752f3567e2670f8ba2e571fcf023ac4b93aa6bf"
+      }
+    ]
+  },
+  {
+    "repo": "denoland/deno",
+    "rev": "c47fc1c0d453d6b077002749dcbf7e1d988b6139",
+    "branch": "main",
+    "files": [
+      ".github/CONTRIBUTING.md",
+      ".github/PULL_REQUEST_TEMPLATE.md"
+    ],
+    "types": {
+      ".github/CONTRIBUTING.md": "guide",
+      ".github/PULL_REQUEST_TEMPLATE.md": "pullTemplate"
+    },
+    "digests": {
+      ".github/CONTRIBUTING.md": "d1d1570c2dbe526203fb93a37da249d935adc049c74f2bd6e9fbba9cadf33fbb",
+      ".github/PULL_REQUEST_TEMPLATE.md": "68603968364a8fbcee46d1d9a20fd12e0dd05967452019dd7a0c5f2405b1fb71"
+    },
+    "issues": [
+      {
+        "number": 37510,
+        "labels": null,
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2027-01-02T12:01:07Z",
+        "facts": "987e682f0ae50bf2fdaf1c27b1f5a6bf4d4475ee48fb93e8bd7c22015e909deb"
+      },
+      {
+        "number": 37489,
+        "labels": null,
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-12-31T06:49:31Z",
+        "facts": "99322c32624587c748bd8da5dbec44204206a59922f45f0893bfe41e1f66d5c7"
+      },
+      {
+        "number": 37065,
+        "labels": null,
+        "state": "closed",
+        "assigned": null,
+        "updatedAt": "2026-11-24T14:13:28Z",
+        "facts": "e28bce626d83de0b428df14c62f78e2a1dd8bd9ec78b7742daadaba2928f54c6"
+      }
+    ]
+  }
+]
