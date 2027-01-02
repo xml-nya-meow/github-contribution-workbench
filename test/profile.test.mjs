@@ -38,6 +38,7 @@ test('restrict policy expansion to specific relative file names',()=>{
   const file={repo:'a/b',path:'AGENTS.md',text:'[ok](docs/contributing.rst#ai) [no](https://unknown.invalid/AI.md) [skip](../AI-policy.md) [no](other.txt)'}
   assert.deepEqual(links(file),['docs/contributing.rst'])
   assert.deepEqual(links({...file,text:'[Source](doc/development/contribute.md)'}),['doc/development/contribute.md'])
+  assert.deepEqual(links({...file,text:'[Policy](docs/AI_USAGE_POLICY.md) [Guide](llm-use-guidelines.rst) [Skip](ai-usage-examples.md)'}),['docs/AI_USAGE_POLICY.md','llm-use-guidelines.rst'])
   assert.deepEqual(links({...file,repo:'example/library',text:'https://example.org/docs/Contributing.html'}),['example/docs/Contributing.md'])
 })
 test('resolve visible local routes and report public external entry points without following them',()=>{

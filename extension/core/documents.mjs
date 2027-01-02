@@ -21,7 +21,7 @@ export function visibleLines(text) {
   })
 }
 
-export const policyName=/^(?:ai|llm|generative[-_]?ai|(?:ai|llm)(?:[-_]?tool)?[-_]?(?:policy|usage|guidelines|contributions?|rules)|(?:developer|contribution)[-_]?(?:policy|rules)|(?:using[-_])?(?:ai|llm)[-_]tools?)\.(?:md|rst|txt)$/i
+export const policyName=/^(?:(?:generative[-_]?)?(?:ai|llm)(?:[-_]?(?:tool|usage|use|assistance))?(?:[-_]?(?:policy|usage|guidelines|contributions?|rules))?|(?:developer|contribution)[-_]?(?:policy|rules)|(?:using[-_])?(?:ai|llm)[-_]tools?)\.(?:md|rst|txt)$/i
 const guideName=/^(?:contribut(?:e|ing|or[-_]?guide|ion[-_]?(?:rules|guidelines))|submitting[-_]?(?:patches|pull[-_]?requests)|code[-_]changes|pr[-_]guide(?:[-_]authors)?|pull[-_]requests|work[-_]on[-_]issue)\.(?:md|rst|txt)$/i
 const isGuide=path=>policyName.test(path.split('/').at(-1)) || guideName.test(path.split('/').at(-1))
 const relevant=/\b(?:ai|llm|developer|contribut\w*)\b[\s_-]*(?:tool|policy|policies|guide|rules|docs|documentation)|contribut(?:ing|e)(?:\b|[_.])/i
