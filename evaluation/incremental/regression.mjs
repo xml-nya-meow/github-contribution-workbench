@@ -7,7 +7,7 @@ import {receipt,restore} from '../../extension/core/transcript.mjs'
 import sample from '../numbered/sample.json' with {type:'json'}
 const [root]=process.argv.slice(2)
 if (!root) throw Error('Provide the prior numbered corpus directory')
-const stats={repositories:0,checks:0,pointers:0,initial:0,supplemented:0}
+const stats={repositories:0,checks:0,pointers:0,initial:0,supplemented:0,deltaProbes:0}
 for (const row of sample) {
   const docs=await sources(root,row)
   const full=await sectionReader(docs,'full')
@@ -16,8 +16,15 @@ for (const row of sample) {
   const locate=location=>[...full.start.byId.values()].find(p=>covers(p,location,full.start))
   const missing=pointers.filter(p=>!contains(r.start,p)).map(locate)
   const paragraphs=[...new Set(missing.map(p=>p.id))]
+  // Exercise a real gap even when every historical pointer was present.
+  if (!paragraphs.length && r.tool) {
+    const first=[...full.start.byId.values()].find(p=>!r.start.byId.has(p.id))
+    paragraphs.push(first.id)
+    stats.deltaProbes++
+  }
   if (paragraphs.length) r.read({sections:[],paragraphs})
   const packet=await r.packet()
+  for (const n of paragraphs) assert.deepEqual(packet.byId.get(n),full.start.byId.get(n))
   for (const p of pointers) assert.ok(contains(packet,p))
   const primary=row.checks[0]
   const anchor=locate(primary)

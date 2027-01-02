@@ -71,8 +71,24 @@ export async function sectionReader(docs,mode='full',{interactive=false}={}) {
   if (!['full','demand'].includes(mode)) throw Error('Unknown reading mode')
   const index=await indexGuides(docs)
   const seen=mode==='full'?new Set(index.rows.map(p=>p.id)):selectInitial(index)
-  const first=missingRanges(index,seen)
-  const contract=first.length ? [guide,interactive?manual:selective,gapsText(first)].join('\n') : guide
+  let first=missingRanges(index,seen)
+  let contract=first.length ? [guide,interactive?manual:selective,gapsText(first)].join('\n') : guide
+  if (first.length) {
+    // Don't make the reader pay for a directory and tool when the original
+    // is almost as small. This is a character budget, not token accounting.
+    let original=guide.length,omitted=0
+    for (const p of index.rows) {
+      const size=JSON.stringify([p.id,p.text]).length+1
+      original+=size
+      if (!seen.has(p.id)) omitted+=size
+    }
+    const saving=omitted-(contract.length-guide.length)-(interactive?0:JSON.stringify(evidenceSpec).length)
+    if (saving<Math.max(1000,original*0.10)) {
+      for (const p of index.rows) seen.add(p.id)
+      first=[]
+      contract=guide
+    }
+  }
   const start=await numberedPacket(index,[...seen],contract)
   const steps=[]
   let stopped=false

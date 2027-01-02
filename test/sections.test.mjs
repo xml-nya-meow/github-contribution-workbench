@@ -38,6 +38,15 @@ test('no access by path, URL, cross-snapshot guess, invalid heading or unread ci
   const {report}=await s.finish({snapshot:s.start.snapshot,findings:[finding([2])]})
   assert.equal(report.rejected[0].reason,'unmatched')
 })
+
+test('dense guides use identical full material when a missing index would save little',async()=>{
+  const docs=[{...demo,text:'# Tests\n\n'+'Contributors should test.\n\n'.repeat(300)+'# More\n\nA small gap.'}]
+  const full=await sectionReader(docs)
+  const demand=await sectionReader(docs,'demand')
+  assert.equal(demand.tool,null)
+  assert.equal(demand.start.snapshot,full.start.snapshot)
+  assert.equal(demand.start.prompt,full.start.prompt)
+})
 test('full and short material have no lookup, requests are bounded for long documents',async()=>{
   for (const s of [await sectionReader([demo]),await sectionReader([{...demo,text:'Brief.'}],'demand')]) {
     assert.equal(s.tool,null)
