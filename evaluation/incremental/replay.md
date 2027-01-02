@@ -32,6 +32,8 @@ node evaluation/incremental/run.mjs ../sample ../predictions --codex
 node evaluation/incremental/grade.mjs ../sample ../predictions ../grades --codex
 ```
 
+If a review times out without returning a file, retain the log. Once the run ends, append `--resume-missing` to the grading command to validate all existing reviews before requesting just the missing indices. A mismatched or malformed existing review stops this operation. Report the technical retry and unknown usage separately.
+
 The reviewer receives the original source, public issue facts, frozen reference and de-duplicated claims in digest order. The method and timings are hidden. A hash binds the verdicts to this exact input. The export checks each review ID, replays the delivered source IDs and rejects changed inputs. The final command here reads the new export. Never replace the committed observation file with a rerun.
 
 ```sh

@@ -7,13 +7,22 @@ import {withCodex} from '../../scripts/session.mjs'
 import {model} from './trial.mjs'
 import {gradingSchema,distribute} from './grading.mjs'
 import {rebuild} from './rebuild.mjs'
+import {pendingReviews} from './pending.mjs'
 import roster from './roster.json' with {type:'json'}
-const [root,runs,out,flag]=process.argv.slice(2)
-if (!root || !runs || !out || flag!=='--codex') throw Error('Supply corpus, raw results, new review folder and --codex')
-const path=relative(await realpath(fileURLToPath(new URL('../../',import.meta.url))),await realpath(resolve(out,'..')))
+const [root,runs,out,flag,resume,...other]=process.argv.slice(2)
+if (!root || !runs || !out || flag!=='--codex' || resume && resume!=='--resume-missing' || other.length) {
+  throw Error('Supply corpus, raw results, review folder, --codex and optionally --resume-missing')
+}
+const path=relative(await realpath(fileURLToPath(new URL('../../',import.meta.url))),await realpath(resume?out:resolve(out,'..')))
 if (!isAbsolute(path) && path!=='..' && !path.startsWith('../') && !path.startsWith('..\\')) throw Error('Choose external output')
-await mkdir(out)
-for (const i of roster.keys()) {
+let pending=[...roster.keys()]
+if (resume) {
+  const items=[]
+  for (const i of pending) items.push({i,packet:(await rebuild(root,runs,i)).packet})
+  pending=await pendingReviews(out,items)
+  console.log('Missing review indices',pending)
+} else await mkdir(out)
+for (const i of pending) {
   const {packet,sample}=await rebuild(root,runs,i)
   const started=performance.now()
   try {
@@ -24,7 +33,7 @@ for (const i of roster.keys()) {
     distribute(packet,grade)
     console.log(i,sample.repo,'graded',result.reviews.length)
   } catch (error) {
-    console.log(i,sample.repo,'grading failed',error.message)
+    console.log(i,sample.repo,'grading failed after',Math.round(performance.now()-started),'ms',error.message)
     process.exitCode=1
   }
 }
