@@ -72,6 +72,7 @@ export async function scan(url,{scope='',cache,fetcher,signal,onSources}={}) {
   const work = target.number ? await client.check('当前任务',()=>getWork(client,target,project.branch,new Date().toISOString())) : null
   const isPR=target.kind==='pull'
   const pin=work?.base?.sha
+  const beforeProfile=client.gaps.length
   let profile={files:[],complete:false}
   if (isPR && (!pin || !work.base.ref)) {
     client.gaps.push('PR 目标分支或提交缺失，未使用默认分支的规则')
@@ -85,6 +86,9 @@ export async function scan(url,{scope='',cache,fetcher,signal,onSources}={}) {
   signal?.throwIfAborted()
   onSources?.(profile.files.filter(f=>typeof f.text==='string' && f.text.trim())
     .map(({repo,rev,path,scope,type,text})=>({repo,rev,path,scope,type,text})))
-  return {version:2,target,scope,project,work,profile:{...profile,files},rules,
+  // A missing task timeline must not obscure successfully verified sources.
+  // A missing default guide, truncated tree or unread policy must block reuse.
+  const verified=profile.complete===true && beforeProfile===client.gaps.length
+  return {version:2,target,scope,project,work,profile:{...profile,files,verified},rules,
     gaps:[...new Set(client.gaps)],metrics:{...client.metrics,ms:Date.now()-started},at:new Date().toISOString()}
 }

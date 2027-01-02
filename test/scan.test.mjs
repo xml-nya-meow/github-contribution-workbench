@@ -64,9 +64,19 @@ test('optional semantic input only exposes pinned public files',async()=>{
 })
 test('limited search preserves positive evidence and exposes the missing check',async()=>{
   const s=await scan(url,{fetcher:server({limited:true})})
+  assert.equal(s.profile.verified,true)
   assert.equal(s.work.state,'open')
   assert.equal(s.rules.posting.status,'forbid')
   assert.match(s.gaps[0],/PR 正文检索.*429/)
+})
+test('complete local trees cannot certify a failed guide or default policy read',async()=>{
+  const base=server()
+  for (const part of ['AGENTS.md','/.github/commits']) {
+    const s=await scan(url,{fetcher:(path,opts)=>path.includes(part)?new Response('',{status:429}):base(path,opts)})
+    assert.equal(s.profile.complete,true)
+    assert.equal(s.profile.verified,false)
+    assert.match(s.gaps[0],/429/)
+  }
 })
 test('reject unsupported or non-public targets before further access',async()=>{
   await assert.rejects(()=>scan('https://other.invalid/a/b'),/GitHub/)

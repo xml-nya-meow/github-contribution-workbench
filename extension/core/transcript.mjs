@@ -24,7 +24,7 @@ export async function acceptReply(reader,raw) {
 export function receipt(reader,report) {
   const saved=savedJudgment(report)
   if (!saved) return
-  return {initial:reader.start.snapshot,mode:reader.mode,saved,
+  return {initial:reader.start.snapshot,mode:reader.mode,saved,rejected:report.rejected.length,
     requests:reader.steps.map(({sections,paragraphs})=>({sections,paragraphs}))}
 }
 
