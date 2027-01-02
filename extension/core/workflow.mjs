@@ -2,7 +2,7 @@
 // A suggestion to coordinate is weaker than a prerequisite for submitting.
 const soft=/\b(?:recommend(?:ed)?|encourag(?:e|ed)|should|helpful|good idea|suggest|ideally|prefer(?:red)?|when in doubt)\b/
 const first=/\b(?:first|before|prior to|in advance|up front|ahead of|early on|always need)\b/
-const talk=/\b(?:discuss(?:ion|ed|ing)?|consult|ask before|check(?:ing)? (?:in )?with|talk (?:to|with|first)|open (?:an|a new) issue|propose (?:the )?changes)\b/
+const talk=/\b(?:discuss(?:ion|ed|ing)?|consult|ask before (?:start|work|committ|cod|implement)|check(?:ing)? (?:in )?with|talk (?:to|with|first)|open (?:an|a new) issue|propose (?:the )?changes)\b/
 const pr=/\b(?:pr|pull request)s?\b/
 const mandate=/\b(?:must|mandatory|required|needs? to|have to|ensure|make sure|please)\b/
 const invitation=/\b(?:welcomes?|appreciate|accept(?:ing)?)\s+(?:(?:all|any|outside|external|your|new|community|code|and|welcome)\W+){0,4}contributions?\b|\b(?:contributions?|pull requests?) (?:are |is )?(?:always )?welcome\b|\bwelcome to contribute\b|\b(?:feel free to (?:open|submit)|submit patches as)(?: github)? pull requests?\b/
@@ -21,16 +21,16 @@ export function* workflow({text,heading,prior}) {
       yield ['access','allow',undefined,'有参与邀请，具体改动仍需核实范围。']
     }
 
-    if (/\b(?:do not|don't|need not|never|not required to|not necessary to) (?:wait|get assigned|claim|ask to be assigned)\b/.test(s)) continue
+    if (/\b(?:do not|don't|need not|never|not required to|not necessary to) (?:wait|get assigned|claim|ask to be assigned)\b|\b(?:does|do) not apply\b/.test(s)) continue
     const assigned=/\b(?:claim(?:ed)?|assign(?:ed|ment)?|reserved)\b/.test(s) &&
-      !/assign.{0,25}(?:reviewer|review team)|\b(?:reviewer|review) assignment/.test(s)
+      !/needs issue assignment|assign.{0,25}(?:reviewer|review team)|\b(?:reviewer|review) assignment/.test(s)
     const free=/unassigned issues (?:are )?(?:free|available)|no assignment (?:is )?required|(?:no need to|don't|do not) ask for permission|without (?:being assigned|assignment|permission)/.test(s)
     if (free && !/unless|except/.test(s)) {
       yield ['assignment','free']
       if (pr.test(text) && /no need to.{0,90}(?:comment|claim)/.test(text)) yield ['claim','free']
     } else if (assigned || /动工前.{0,6}(?:获|被)分配/.test(s)) {
       if ((beforeWork.test(s) && /(?:wait|must|need|please|get|be) .{0,60}assign|assign.{0,20}first/.test(s)) || /动工前.{0,6}(?:获|被)分配/.test(s)) yield ['assignment','require']
-      const alternative=/\bor\b.{0,80}(?:help wanted|label)|first[- ]time|new contributors?/.test(s)
+      const alternative=/\bor\b.{0,80}help wanted|first[- ]time|new contributors?/.test(s)
       if ((pr.test(s) && /before|must|require|need|assigned to you/.test(s) && /claim|issue|assigned to you/.test(s)) || (alternative && /assigned.{0,25}to you/.test(s))) {
         yield ['claim',alternative?'conditional':'require',undefined,alternative?'认领条件包含适用对象或标签例外。':undefined]
       }
