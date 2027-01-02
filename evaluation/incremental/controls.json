@@ -1,0 +1,1351 @@
+{
+  "auxiliary": {
+    "labels": {
+      "ms": 400266.3102,
+      "tokens": {
+        "input_tokens": 82133,
+        "cached_input_tokens": 0,
+        "output_tokens": 16729,
+        "reasoning_output_tokens": 17
+      },
+      "rows": [
+        {
+          "ms": 41077.5635,
+          "tokens": {
+            "input_tokens": 5614,
+            "cached_input_tokens": 0,
+            "output_tokens": 1775,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "ms": 19353.828800000003,
+          "tokens": {
+            "input_tokens": 5214,
+            "cached_input_tokens": 0,
+            "output_tokens": 704,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "ms": 44161.6928,
+          "tokens": {
+            "input_tokens": 4242,
+            "cached_input_tokens": 0,
+            "output_tokens": 1949,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "ms": 42454.3217,
+          "tokens": {
+            "input_tokens": 6009,
+            "cached_input_tokens": 0,
+            "output_tokens": 1847,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "ms": 37710.42609999998,
+          "tokens": {
+            "input_tokens": 5975,
+            "cached_input_tokens": 0,
+            "output_tokens": 1640,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "ms": 52498.30009999999,
+          "tokens": {
+            "input_tokens": 9861,
+            "cached_input_tokens": 0,
+            "output_tokens": 2355,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "ms": 28735.059400000027,
+          "tokens": {
+            "input_tokens": 4202,
+            "cached_input_tokens": 0,
+            "output_tokens": 1099,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "ms": 37081.79629999999,
+          "tokens": {
+            "input_tokens": 22335,
+            "cached_input_tokens": 0,
+            "output_tokens": 1593,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "ms": 33960.84299999999,
+          "tokens": {
+            "input_tokens": 5139,
+            "cached_input_tokens": 0,
+            "output_tokens": 1415,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "ms": 10764.828299999994,
+          "tokens": {
+            "input_tokens": 1388,
+            "cached_input_tokens": 0,
+            "output_tokens": 287,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "ms": 31101.86420000001,
+          "tokens": {
+            "input_tokens": 7611,
+            "cached_input_tokens": 0,
+            "output_tokens": 1262,
+            "reasoning_output_tokens": 17
+          }
+        },
+        {
+          "ms": 21365.786000000022,
+          "tokens": {
+            "input_tokens": 4543,
+            "cached_input_tokens": 0,
+            "output_tokens": 803,
+            "reasoning_output_tokens": 0
+          }
+        }
+      ]
+    },
+    "grades": {
+      "ms": 247084.40269999992,
+      "tokens": {
+        "input_tokens": 164789,
+        "cached_input_tokens": 0,
+        "output_tokens": 9309,
+        "reasoning_output_tokens": 234
+      },
+      "rows": [
+        {
+          "ms": 24571.8382,
+          "tokens": {
+            "input_tokens": 14969,
+            "cached_input_tokens": 0,
+            "output_tokens": 965,
+            "reasoning_output_tokens": 54
+          },
+          "claims": 49
+        },
+        {
+          "ms": 16567.551600000003,
+          "tokens": {
+            "input_tokens": 9271,
+            "cached_input_tokens": 0,
+            "output_tokens": 583,
+            "reasoning_output_tokens": 0
+          },
+          "claims": 29
+        },
+        {
+          "ms": 25015.125999999997,
+          "tokens": {
+            "input_tokens": 15697,
+            "cached_input_tokens": 0,
+            "output_tokens": 917,
+            "reasoning_output_tokens": 0
+          },
+          "claims": 51
+        },
+        {
+          "ms": 22020.083599999998,
+          "tokens": {
+            "input_tokens": 15025,
+            "cached_input_tokens": 0,
+            "output_tokens": 821,
+            "reasoning_output_tokens": 0
+          },
+          "claims": 47
+        },
+        {
+          "ms": 23535.944800000012,
+          "tokens": {
+            "input_tokens": 15537,
+            "cached_input_tokens": 0,
+            "output_tokens": 938,
+            "reasoning_output_tokens": 15
+          },
+          "claims": 43
+        },
+        {
+          "ms": 24674.2401,
+          "tokens": {
+            "input_tokens": 19275,
+            "cached_input_tokens": 0,
+            "output_tokens": 1052,
+            "reasoning_output_tokens": 65
+          },
+          "claims": 44
+        },
+        {
+          "ms": 23104.323399999994,
+          "tokens": {
+            "input_tokens": 10054,
+            "cached_input_tokens": 0,
+            "output_tokens": 896,
+            "reasoning_output_tokens": 25
+          },
+          "claims": 44
+        },
+        {
+          "ms": 21202.27409999998,
+          "tokens": {
+            "input_tokens": 29498,
+            "cached_input_tokens": 0,
+            "output_tokens": 856,
+            "reasoning_output_tokens": 39
+          },
+          "claims": 43
+        },
+        {
+          "ms": 19525.0478,
+          "tokens": {
+            "input_tokens": 11821,
+            "cached_input_tokens": 0,
+            "output_tokens": 782,
+            "reasoning_output_tokens": 0
+          },
+          "claims": 43
+        },
+        {
+          "ms": 7726.087699999975,
+          "tokens": {
+            "input_tokens": 2396,
+            "cached_input_tokens": 0,
+            "output_tokens": 191,
+            "reasoning_output_tokens": 0
+          },
+          "claims": 11
+        },
+        {
+          "ms": 20409.209899999958,
+          "tokens": {
+            "input_tokens": 13504,
+            "cached_input_tokens": 0,
+            "output_tokens": 829,
+            "reasoning_output_tokens": 36
+          },
+          "claims": 46
+        },
+        {
+          "ms": 18732.675500000012,
+          "tokens": {
+            "input_tokens": 7742,
+            "cached_input_tokens": 0,
+            "output_tokens": 479,
+            "reasoning_output_tokens": 0
+          },
+          "claims": 28
+        }
+      ],
+      "missingAttempts": [
+        {
+          "index": 5,
+          "reason": "timeout",
+          "timeoutMs": 240000,
+          "tokens": null,
+          "ms": null,
+          "completedOnRetry": true
+        }
+      ]
+    }
+  },
+  "controls": {
+    "lengths": [
+      {
+        "repo": "ggml-org/llama.cpp",
+        "old": 36594,
+        "compact": 10078
+      },
+      {
+        "repo": "storybookjs/storybook",
+        "old": 26553,
+        "compact": 7729
+      },
+      {
+        "repo": "immerjs/immer",
+        "old": 12794,
+        "compact": 4673
+      },
+      {
+        "repo": "SeleniumHQ/selenium",
+        "old": 22928,
+        "compact": 8911
+      },
+      {
+        "repo": "django/django",
+        "old": 72747,
+        "compact": 20243
+      },
+      {
+        "repo": "temporalio/sdk-dotnet",
+        "old": 19696,
+        "compact": 7761
+      },
+      {
+        "repo": "date-fns/date-fns",
+        "old": 4978,
+        "compact": 3549
+      },
+      {
+        "repo": "TanStack/router",
+        "old": 27603,
+        "compact": 6243
+      },
+      {
+        "repo": "keras-team/keras",
+        "old": 24093,
+        "compact": 9397
+      },
+      {
+        "repo": "webpack/webpack",
+        "old": 15031,
+        "compact": 6448
+      }
+    ],
+    "methods": {
+      "original": {
+        "ms": 57506.029599999994,
+        "tokens": {
+          "input_tokens": 30372,
+          "cached_input_tokens": 0,
+          "output_tokens": 1824,
+          "reasoning_output_tokens": 28
+        },
+        "count": 26,
+        "exact": 19,
+        "earlierSupported": 17,
+        "supported": 19,
+        "upgraded": 4,
+        "downgraded": 2
+      },
+      "compact": {
+        "ms": 48980.12780000002,
+        "tokens": {
+          "input_tokens": 11659,
+          "cached_input_tokens": 0,
+          "output_tokens": 1625,
+          "reasoning_output_tokens": 0
+        },
+        "count": 26,
+        "exact": 17,
+        "earlierSupported": 17,
+        "supported": 24,
+        "upgraded": 8,
+        "downgraded": 1
+      }
+    },
+    "judge": [
+      {
+        "repo": "date-fns/date-fns",
+        "method": "original",
+        "chars": 4978,
+        "tokens": {
+          "input_tokens": 1436,
+          "cached_input_tokens": 0,
+          "output_tokens": 170,
+          "reasoning_output_tokens": 28
+        },
+        "ms": 12301.9358,
+        "rows": [
+          {
+            "action": "tests",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "access",
+            "earlier": "partial",
+            "outcome": "unclear"
+          }
+        ]
+      },
+      {
+        "repo": "date-fns/date-fns",
+        "method": "compact",
+        "chars": 3549,
+        "tokens": {
+          "input_tokens": 1109,
+          "cached_input_tokens": 0,
+          "output_tokens": 146,
+          "reasoning_output_tokens": 0
+        },
+        "ms": 6973.963400000001,
+        "rows": [
+          {
+            "action": "tests",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "access",
+            "earlier": "partial",
+            "outcome": "supported"
+          }
+        ]
+      },
+      {
+        "repo": "temporalio/sdk-dotnet",
+        "method": "compact",
+        "chars": 7761,
+        "tokens": {
+          "input_tokens": 2324,
+          "cached_input_tokens": 0,
+          "output_tokens": 444,
+          "reasoning_output_tokens": 0
+        },
+        "ms": 13352.5108,
+        "rows": [
+          {
+            "action": "coding",
+            "earlier": "partial",
+            "outcome": "supported"
+          },
+          {
+            "action": "prose",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "review",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "assignment",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "discussion",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "tests",
+            "earlier": "supported",
+            "outcome": "partial"
+          },
+          {
+            "action": "access",
+            "earlier": "partial",
+            "outcome": "supported"
+          }
+        ]
+      },
+      {
+        "repo": "temporalio/sdk-dotnet",
+        "method": "original",
+        "chars": 19696,
+        "tokens": {
+          "input_tokens": 4822,
+          "cached_input_tokens": 0,
+          "output_tokens": 468,
+          "reasoning_output_tokens": 0
+        },
+        "ms": 14091.7948,
+        "rows": [
+          {
+            "action": "coding",
+            "earlier": "partial",
+            "outcome": "partial"
+          },
+          {
+            "action": "prose",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "review",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "assignment",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "discussion",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "tests",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "access",
+            "earlier": "partial",
+            "outcome": "supported"
+          }
+        ]
+      },
+      {
+        "repo": "storybookjs/storybook",
+        "method": "original",
+        "chars": 26553,
+        "tokens": {
+          "input_tokens": 6521,
+          "cached_input_tokens": 0,
+          "output_tokens": 498,
+          "reasoning_output_tokens": 0
+        },
+        "ms": 13724.647599999997,
+        "rows": [
+          {
+            "action": "coding",
+            "earlier": "partial",
+            "outcome": "supported"
+          },
+          {
+            "action": "prose",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "description",
+            "earlier": "supported",
+            "outcome": "partial"
+          },
+          {
+            "action": "posting",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "disclosure",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "discussion",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "tests",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "access",
+            "earlier": "partial",
+            "outcome": "supported"
+          }
+        ]
+      },
+      {
+        "repo": "storybookjs/storybook",
+        "method": "compact",
+        "chars": 7729,
+        "tokens": {
+          "input_tokens": 2279,
+          "cached_input_tokens": 0,
+          "output_tokens": 442,
+          "reasoning_output_tokens": 0
+        },
+        "ms": 12182.22570000001,
+        "rows": [
+          {
+            "action": "coding",
+            "earlier": "partial",
+            "outcome": "supported"
+          },
+          {
+            "action": "prose",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "description",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "posting",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "disclosure",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "discussion",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "tests",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "access",
+            "earlier": "partial",
+            "outcome": "supported"
+          }
+        ]
+      },
+      {
+        "repo": "django/django",
+        "method": "compact",
+        "chars": 20243,
+        "tokens": {
+          "input_tokens": 5947,
+          "cached_input_tokens": 0,
+          "output_tokens": 593,
+          "reasoning_output_tokens": 0
+        },
+        "ms": 16471.42790000001,
+        "rows": [
+          {
+            "action": "coding",
+            "earlier": "partial",
+            "outcome": "supported"
+          },
+          {
+            "action": "prose",
+            "earlier": "partial",
+            "outcome": "supported"
+          },
+          {
+            "action": "description",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "disclosure",
+            "earlier": "partial",
+            "outcome": "partial"
+          },
+          {
+            "action": "review",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "claim",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "discussion",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "access",
+            "earlier": "partial",
+            "outcome": "supported"
+          },
+          {
+            "action": "issueLink",
+            "earlier": "supported",
+            "outcome": "supported"
+          }
+        ]
+      },
+      {
+        "repo": "django/django",
+        "method": "original",
+        "chars": 72747,
+        "tokens": {
+          "input_tokens": 17593,
+          "cached_input_tokens": 0,
+          "output_tokens": 688,
+          "reasoning_output_tokens": 0
+        },
+        "ms": 17387.651400000002,
+        "rows": [
+          {
+            "action": "coding",
+            "earlier": "partial",
+            "outcome": "partial"
+          },
+          {
+            "action": "prose",
+            "earlier": "partial",
+            "outcome": "partial"
+          },
+          {
+            "action": "description",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "disclosure",
+            "earlier": "partial",
+            "outcome": "partial"
+          },
+          {
+            "action": "review",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "claim",
+            "earlier": "supported",
+            "outcome": "partial"
+          },
+          {
+            "action": "discussion",
+            "earlier": "supported",
+            "outcome": "supported"
+          },
+          {
+            "action": "access",
+            "earlier": "partial",
+            "outcome": "supported"
+          },
+          {
+            "action": "issueLink",
+            "earlier": "supported",
+            "outcome": "supported"
+          }
+        ]
+      }
+    ],
+    "probes": [
+      {
+        "repo": "ggml-org/llama.cpp",
+        "initial": 158,
+        "total": 270,
+        "ms": 10385.5878,
+        "turns": [
+          {
+            "ids": [
+              123
+            ],
+            "located": true,
+            "tokens": {
+              "input_tokens": 5362,
+              "cached_input_tokens": 0,
+              "output_tokens": 39,
+              "reasoning_output_tokens": 0
+            },
+            "lookups": 0,
+            "provided": 158
+          },
+          {
+            "ids": [
+              53,
+              55
+            ],
+            "located": true,
+            "tokens": {
+              "input_tokens": 11438,
+              "cached_input_tokens": 10782,
+              "output_tokens": 88,
+              "reasoning_output_tokens": 0
+            },
+            "lookups": 1,
+            "provided": 175
+          }
+        ],
+        "lookups": [
+          {
+            "sections": [
+              52,
+              156
+            ],
+            "paragraphs": [],
+            "added": [
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              68,
+              69,
+              70,
+              157,
+              167
+            ],
+            "chars": 1843,
+            "truncated": false
+          }
+        ],
+        "allRequested": true,
+        "allCited": true
+      },
+      {
+        "repo": "storybookjs/storybook",
+        "initial": 71,
+        "total": 127,
+        "ms": 14576.245900000002,
+        "turns": [
+          {
+            "ids": [
+              15,
+              16,
+              17,
+              18
+            ],
+            "located": true,
+            "tokens": {
+              "input_tokens": 7747,
+              "cached_input_tokens": 3645,
+              "output_tokens": 67,
+              "reasoning_output_tokens": 0
+            },
+            "lookups": 1,
+            "provided": 87
+          },
+          {
+            "ids": [
+              84,
+              86,
+              89
+            ],
+            "located": false,
+            "tokens": {
+              "input_tokens": 8517,
+              "cached_input_tokens": 8259,
+              "output_tokens": 107,
+              "reasoning_output_tokens": 0
+            },
+            "lookups": 1,
+            "provided": 94
+          }
+        ],
+        "lookups": [
+          {
+            "sections": [
+              65
+            ],
+            "paragraphs": [],
+            "added": [
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81
+            ],
+            "chars": 1460,
+            "truncated": false
+          },
+          {
+            "sections": [
+              83
+            ],
+            "paragraphs": [],
+            "added": [
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90
+            ],
+            "chars": 585,
+            "truncated": false
+          }
+        ],
+        "allRequested": true,
+        "allCited": true
+      },
+      {
+        "repo": "TanStack/router",
+        "initial": 49,
+        "total": 93,
+        "ms": 24731.489099999995,
+        "turns": [
+          {
+            "ids": [
+              80,
+              82,
+              83,
+              90
+            ],
+            "located": true,
+            "tokens": {
+              "input_tokens": 1992,
+              "cached_input_tokens": 0,
+              "output_tokens": 56,
+              "reasoning_output_tokens": 0
+            },
+            "lookups": 0,
+            "provided": 49
+          },
+          {
+            "ids": [
+              60
+            ],
+            "located": true,
+            "tokens": {
+              "input_tokens": 4757,
+              "cached_input_tokens": 4059,
+              "output_tokens": 82,
+              "reasoning_output_tokens": 0
+            },
+            "lookups": 1,
+            "provided": 66
+          }
+        ],
+        "lookups": [
+          {
+            "sections": [
+              59
+            ],
+            "paragraphs": [],
+            "added": [
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              73,
+              74,
+              75,
+              76,
+              77
+            ],
+            "chars": 2108,
+            "truncated": false
+          }
+        ],
+        "allRequested": true,
+        "allCited": true
+      },
+      {
+        "repo": "keras-team/keras",
+        "initial": 96,
+        "total": 164,
+        "ms": 27110.237899999993,
+        "turns": [
+          {
+            "ids": [
+              147,
+              153,
+              156,
+              157,
+              164
+            ],
+            "located": true,
+            "tokens": {
+              "input_tokens": 3500,
+              "cached_input_tokens": 0,
+              "output_tokens": 61,
+              "reasoning_output_tokens": 0
+            },
+            "lookups": 0,
+            "provided": 96
+          },
+          {
+            "ids": [
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              55,
+              57
+            ],
+            "located": true,
+            "tokens": {
+              "input_tokens": 7457,
+              "cached_input_tokens": 7081,
+              "output_tokens": 118,
+              "reasoning_output_tokens": 0
+            },
+            "lookups": 1,
+            "provided": 109
+          }
+        ],
+        "lookups": [
+          {
+            "sections": [
+              45
+            ],
+            "paragraphs": [],
+            "added": [
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59
+            ],
+            "chars": 797,
+            "truncated": false
+          }
+        ],
+        "allRequested": true,
+        "allCited": true
+      }
+    ]
+  },
+  "commander": {
+    "repo": "tj/commander.js",
+    "rev": "6d7d1143f1a681dae2116f216cf255212a6208f8",
+    "ms": 29075.456899999997,
+    "rows": [
+      {
+        "number": 2726,
+        "api": 10,
+        "search": 1,
+        "raw": 4,
+        "reused": 0,
+        "ms": 10488,
+        "model": "gpt-6.3-astra",
+        "tokens": {
+          "input_tokens": 3794,
+          "cached_input_tokens": 0,
+          "output_tokens": 441,
+          "reasoning_output_tokens": 0
+        },
+        "totalMs": 23424.042,
+        "gaps": 0
+      },
+      {
+        "number": 2722,
+        "api": 5,
+        "search": 1,
+        "raw": 0,
+        "reused": 7,
+        "ms": 3051,
+        "from": 2726,
+        "totalMs": 3053.316499999997,
+        "gaps": 0
+      },
+      {
+        "number": 2726,
+        "api": 7,
+        "search": 1,
+        "raw": 0,
+        "reused": 7,
+        "ms": 2262,
+        "from": 2726,
+        "totalMs": 2264.605599999999,
+        "gaps": 0
+      }
+    ]
+  },
+  "live": {
+    "repo": "tj/commander.js",
+    "comparable": true,
+    "full": {
+      "checks": [
+        {
+          "number": 2726,
+          "rev": "6d7d1143f1a681dae2116f216cf255212a6208f8",
+          "gaps": 0,
+          "metrics": {
+            "api": 10,
+            "search": 1,
+            "raw": 4,
+            "reused": 0,
+            "ms": 5279
+          },
+          "source": "fa01a472f48320e9b656fa9525d8daeae9e550178dc0ede669be874242214fcc",
+          "facts": "397819685eb8090c8464a08b350974cfe1daafa17ab9fe8f72dc254ca92a34e1"
+        },
+        {
+          "number": 2722,
+          "rev": "6d7d1143f1a681dae2116f216cf255212a6208f8",
+          "gaps": 0,
+          "metrics": {
+            "api": 5,
+            "search": 1,
+            "raw": 0,
+            "reused": 7,
+            "ms": 1968
+          },
+          "source": "fa01a472f48320e9b656fa9525d8daeae9e550178dc0ede669be874242214fcc",
+          "facts": "a2cc06f2d51b2b9f3202d662f6e349f617bc577e4146c868932878e89252b863"
+        },
+        {
+          "number": 2714,
+          "rev": "6d7d1143f1a681dae2116f216cf255212a6208f8",
+          "gaps": 0,
+          "metrics": {
+            "api": 7,
+            "search": 1,
+            "raw": 0,
+            "reused": 7,
+            "ms": 3166
+          },
+          "source": "fa01a472f48320e9b656fa9525d8daeae9e550178dc0ede669be874242214fcc",
+          "facts": "46ef07bff7cd03c915c801cc7fc48df3c6b55f63eee43509dca50ffadd2c1d8f"
+        }
+      ],
+      "wallMs": 48665.502100000005,
+      "finished": 3,
+      "costs": {
+        "cold": {
+          "ms": 19877.2823,
+          "tokens": {
+            "input_tokens": 13711,
+            "cached_input_tokens": 0,
+            "output_tokens": 561,
+            "reasoning_output_tokens": 0
+          },
+          "uncached": 13711,
+          "peak": 13711,
+          "requests": 1,
+          "calls": 1,
+          "lookups": 0
+        },
+        "first": {
+          "ms": 27718.7394,
+          "tokens": {
+            "input_tokens": 28262,
+            "cached_input_tokens": 13709,
+            "output_tokens": 822,
+            "reasoning_output_tokens": 0
+          },
+          "uncached": 14553,
+          "peak": 14551,
+          "requests": 2,
+          "calls": 2,
+          "lookups": 0
+        },
+        "later": {
+          "ms": 20932.780899999998,
+          "tokens": {
+            "input_tokens": 30769,
+            "cached_input_tokens": 29648,
+            "output_tokens": 566,
+            "reasoning_output_tokens": 0
+          },
+          "uncached": 1121,
+          "peak": 15666,
+          "requests": 2,
+          "calls": 2,
+          "lookups": 0
+        },
+        "total": {
+          "ms": 48665.502100000005,
+          "tokens": {
+            "input_tokens": 59031,
+            "cached_input_tokens": 43357,
+            "output_tokens": 1388,
+            "reasoning_output_tokens": 0
+          },
+          "uncached": 15674,
+          "peak": 15666,
+          "requests": 4,
+          "calls": 4,
+          "lookups": 0
+        }
+      },
+      "reuses": 0
+    },
+    "demand": {
+      "checks": [
+        {
+          "number": 2726,
+          "rev": "6d7d1143f1a681dae2116f216cf255212a6208f8",
+          "gaps": 0,
+          "metrics": {
+            "api": 10,
+            "search": 1,
+            "raw": 4,
+            "reused": 0,
+            "ms": 1239
+          },
+          "source": "fa01a472f48320e9b656fa9525d8daeae9e550178dc0ede669be874242214fcc",
+          "facts": "397819685eb8090c8464a08b350974cfe1daafa17ab9fe8f72dc254ca92a34e1"
+        },
+        {
+          "number": 2722,
+          "rev": "6d7d1143f1a681dae2116f216cf255212a6208f8",
+          "gaps": 0,
+          "metrics": {
+            "api": 5,
+            "search": 1,
+            "raw": 0,
+            "reused": 7,
+            "ms": 388
+          },
+          "source": "fa01a472f48320e9b656fa9525d8daeae9e550178dc0ede669be874242214fcc",
+          "facts": "a2cc06f2d51b2b9f3202d662f6e349f617bc577e4146c868932878e89252b863"
+        },
+        {
+          "number": 2714,
+          "rev": "6d7d1143f1a681dae2116f216cf255212a6208f8",
+          "gaps": 0,
+          "metrics": {
+            "api": 7,
+            "search": 1,
+            "raw": 0,
+            "reused": 7,
+            "ms": 524
+          },
+          "source": "fa01a472f48320e9b656fa9525d8daeae9e550178dc0ede669be874242214fcc",
+          "facts": "46ef07bff7cd03c915c801cc7fc48df3c6b55f63eee43509dca50ffadd2c1d8f"
+        }
+      ],
+      "wallMs": 39646.692800000004,
+      "finished": 3,
+      "costs": {
+        "cold": {
+          "ms": 13845.469899999996,
+          "tokens": {
+            "input_tokens": 3794,
+            "cached_input_tokens": 0,
+            "output_tokens": 508,
+            "reasoning_output_tokens": 0
+          },
+          "uncached": 3794,
+          "peak": 3794,
+          "requests": 1,
+          "calls": 1,
+          "lookups": 0
+        },
+        "first": {
+          "ms": 21924.8805,
+          "tokens": {
+            "input_tokens": 4885,
+            "cached_input_tokens": 0,
+            "output_tokens": 786,
+            "reasoning_output_tokens": 0
+          },
+          "uncached": 4885,
+          "peak": 3794,
+          "requests": 2,
+          "calls": 2,
+          "lookups": 0
+        },
+        "later": {
+          "ms": 17707.806500000006,
+          "tokens": {
+            "input_tokens": 2198,
+            "cached_input_tokens": 0,
+            "output_tokens": 569,
+            "reasoning_output_tokens": 0
+          },
+          "uncached": 2198,
+          "peak": 1100,
+          "requests": 2,
+          "calls": 2,
+          "lookups": 0
+        },
+        "total": {
+          "ms": 39646.692800000004,
+          "tokens": {
+            "input_tokens": 7083,
+            "cached_input_tokens": 0,
+            "output_tokens": 1355,
+            "reasoning_output_tokens": 0
+          },
+          "uncached": 7083,
+          "peak": 3794,
+          "requests": 4,
+          "calls": 4,
+          "lookups": 0
+        }
+      },
+      "reuses": 2
+    }
+  },
+  "syntheticHistory": {
+    "usage": {
+      "first": {
+        "ms": 14124.7529,
+        "tokens": {
+          "input_tokens": 2081,
+          "cached_input_tokens": 0,
+          "output_tokens": 360,
+          "reasoning_output_tokens": 0
+        },
+        "uncached": 2081,
+        "peak": 1278,
+        "requests": 2,
+        "calls": 2,
+        "lookups": 0
+      },
+      "later": {
+        "ms": 4997.9177,
+        "tokens": {
+          "input_tokens": 1722,
+          "cached_input_tokens": 1275,
+          "output_tokens": 97,
+          "reasoning_output_tokens": 0
+        },
+        "uncached": 447,
+        "peak": 1722,
+        "requests": 1,
+        "calls": 1,
+        "lookups": 0
+      },
+      "total": {
+        "ms": 19148.8825,
+        "tokens": {
+          "input_tokens": 3803,
+          "cached_input_tokens": 1275,
+          "output_tokens": 457,
+          "reasoning_output_tokens": 0
+        },
+        "uncached": 2528,
+        "peak": 1722,
+        "requests": 3,
+        "calls": 3,
+        "lookups": 0
+      },
+      "reused": 1,
+      "unavailable": 0
+    },
+    "topics": [
+      [
+        "applies",
+        "applies",
+        "applies"
+      ],
+      [
+        "exempt",
+        "unknown",
+        "exempt"
+      ]
+    ]
+  }
+}
