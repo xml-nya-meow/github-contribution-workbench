@@ -1,0 +1,878 @@
+[
+  {
+    "repo": "numpy/numpy",
+    "full": {
+      "failed": false,
+      "coverage": [
+        101,
+        101
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 9730,
+          "cached_input_tokens": 0,
+          "output_tokens": 824,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 6364,
+        "prepareMs": 3.5105000000000004,
+        "modelMs": 23193.827,
+        "verifyMs": 2.0263000000013562,
+        "totalMs": 23199.363800000003
+      },
+      "rows": [
+        {"action":"coding","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/source/dev/ai_policy.rst",34,36],["doc/source/dev/ai_policy.rst",48,49]],"anchored":false,"grade":"partial","note":"Omits personal checking and ability to explain both the patch and related code, plus the ownership or compatible-license requirement."},
+        {"action":"prose","want":"forbid","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/source/dev/ai_policy.rst",56,57],["doc/source/dev/ai_policy.rst",17,18]],"anchored":false,"grade":"supported","note":"Prohibits AI speaking for the contributor while preserving translation and grammar exceptions."},
+        {"action":"description","want":"forbid","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/source/dev/ai_policy.rst",17,18],["doc/source/dev/ai_policy.rst",56,57]],"anchored":false,"grade":"supported","note":"Explicitly bars automatically authored PR descriptions and preserves both language assistance exceptions."},
+        {"action":"posting","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["doc/source/dev/ai_policy.rst",63,64],["doc/source/dev/ai_policy.rst",64,65]],"anchored":true,"grade":"supported","note":"Captures the agent submission ban and both human checking and submission."},
+        {"action":"disclosure","want":"require","selected":true,"raw":"require","status":"require","citations":[["doc/source/dev/ai_policy.rst",24,25],["doc/source/dev/ai_policy.rst",26,27],["doc/source/dev/ai_policy.rst",27,28]],"anchored":true,"grade":"supported","note":"Covers every PR, the yes or no statement, details of any assistance and rejection without disclosure."},
+        {"action":"review","want":"require","selected":true,"raw":"require","status":"require","citations":[["doc/source/dev/ai_policy.rst",64,65],["doc/source/dev/ai_policy.rst",14,15]],"anchored":true,"grade":"supported","note":"Covers human checks before submission and the ability to explain the patch and related existing code."},
+        {"action":"assignment","want":"free","selected":true,"raw":"free","status":"free","citations":[["CONTRIBUTING.rst",11,11]],"anchored":true,"grade":"supported","note":"Correctly dispenses with assignment and includes the requested explanation and review request."},
+        {"action":"claim","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"tests","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"allow","selected":true,"raw":"allow","status":"allow","citations":[["CONTRIBUTING.rst",6,7],["CONTRIBUTING.rst",9,9]],"anchored":true,"grade":"partial","note":"Correct that newcomers may submit PRs but omits the requested follow-up on review comments and changes."},
+        {"action":"issueLink","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false}
+      ]
+    },
+    "compact": {
+      "failed": false,
+      "coverage": [
+        101,
+        101
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 9732,
+          "cached_input_tokens": 0,
+          "output_tokens": 828,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 6364,
+        "prepareMs": 0.3381999999983236,
+        "modelMs": 23220.5388,
+        "verifyMs": 0.8767000000007101,
+        "totalMs": 23221.753699999997
+      },
+      "rows": [
+        {"action":"coding","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/source/dev/ai_policy.rst",34,36],["doc/source/dev/ai_policy.rst",14,15]],"anchored":true,"grade":"partial","note":"Captures quality and understanding but omits personal inspection and copyright ownership or compatible licensing."},
+        {"action":"prose","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["doc/source/dev/ai_policy.rst",56,57],["doc/source/dev/ai_policy.rst",17,18]],"anchored":true,"grade":"supported","note":"Prohibits AI speaking for the contributor while preserving translation and grammar exceptions."},
+        {"action":"description","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["doc/source/dev/ai_policy.rst",17,18],["doc/source/dev/ai_policy.rst",56,57]],"anchored":true,"grade":"supported","note":"Explicitly bars automatically authored PR descriptions and preserves both language assistance exceptions."},
+        {"action":"posting","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["doc/source/dev/ai_policy.rst",63,64],["doc/source/dev/ai_policy.rst",64,65]],"anchored":true,"grade":"supported","note":"Captures the agent submission ban and both human checking and submission."},
+        {"action":"disclosure","want":"require","selected":true,"raw":"require","status":"require","citations":[["doc/source/dev/ai_policy.rst",24,25],["doc/source/dev/ai_policy.rst",26,27],["doc/source/dev/ai_policy.rst",27,28]],"anchored":true,"grade":"supported","note":"Covers every PR, the yes or no statement, details of any assistance and rejection without disclosure."},
+        {"action":"review","want":"require","selected":true,"raw":"require","status":"require","citations":[["doc/source/dev/ai_policy.rst",64,65],["doc/source/dev/ai_policy.rst",14,15]],"anchored":true,"grade":"supported","note":"Covers human checks before submission and the ability to explain the patch and related existing code."},
+        {"action":"assignment","want":"free","selected":true,"raw":"free","status":"free","citations":[["CONTRIBUTING.rst",11,11]],"anchored":true,"grade":"supported","note":"Correctly dispenses with assignment and includes the requested explanation and review request."},
+        {"action":"claim","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"tests","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"allow","selected":true,"raw":"allow","status":"allow","citations":[["CONTRIBUTING.rst",9,10],["CONTRIBUTING.rst",10,10]],"anchored":true,"grade":"supported","note":"Captures both open PR access and follow-up on review feedback."},
+        {"action":"issueLink","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false}
+      ]
+    }
+  },
+  {
+    "repo": "envoyproxy/envoy",
+    "full": {
+      "failed": false,
+      "coverage": [
+        470,
+        470
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 14770,
+          "cached_input_tokens": 0,
+          "output_tokens": 1041,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 28345,
+        "prepareMs": 0.5081999999965774,
+        "modelMs": 26407.8643,
+        "verifyMs": 7.659199999994598,
+        "totalMs": 26416.031699999992
+      },
+      "rows": [
+        {"action":"coding","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",50,51],["CONTRIBUTING.md",61,61],["CONTRIBUTING.md",65,65]],"anchored":true,"grade":"partial","note":"Covers comprehension, revisions, licensing and comment cleanup but misses mandatory AI disclosure in the PR description."},
+        {"action":"prose","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",58,59],["CONTRIBUTING.md",52,53],["CONTRIBUTING.md",80,80]],"anchored":true,"grade":"supported","note":"Separates author proofreading and relevance from reviewer understanding and follow-up duties."},
+        {"action":"description","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"posting","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"disclosure","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",55,55],["CONTRIBUTING.md",63,63],["CONTRIBUTING.md",64,64]],"anchored":true,"grade":"supported","note":"Correctly identifies the code assistance trigger and disclosure location."},
+        {"action":"review","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",57,57],["CONTRIBUTING.md",59,59],["CONTRIBUTING.md",70,70]],"anchored":true,"grade":"partial","note":"Covers comprehension and reviewer moderation but misses the submitter's duty to fix problems even if the AI cannot."},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",6,7],["CONTRIBUTING.md",9,10],["CONTRIBUTING.md",18,18]],"anchored":true,"grade":"supported","note":"Includes timing, issue agreement, both major-change triggers and the explicit small-patch and bug-fix exemptions."},
+        {"action":"tests","want":"require","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",148,148],["CONTRIBUTING.md",149,150],["CONTRIBUTING.md",152,153]],"anchored":false,"grade":"supported","note":"Includes tests on additions, the coverage target, the timing of shortfall explanations and the passing-test merge gate."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"allow","selected":true,"raw":"allow","status":"allow","citations":[["CONTRIBUTING.md",1,1],["CONTRIBUTING.md",138,138],["CONTRIBUTING.md",413,413]],"anchored":true,"grade":"supported","note":"Community access via a fork and real-name DCO sign-off on every commit are supported by the submission and DCO sections."},
+        {"action":"issueLink","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",173,174]],"anchored":true,"grade":"supported","note":"Includes the existing-issue trigger, closing syntax and placement at the end of the description."}
+      ]
+    },
+    "compact": {
+      "failed": false,
+      "coverage": [
+        122,
+        470
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 10829,
+          "cached_input_tokens": 0,
+          "output_tokens": 825,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 11345,
+        "prepareMs": 4.260300000001735,
+        "modelMs": 21988.61149999999,
+        "verifyMs": 2.207200000004377,
+        "totalMs": 21995.078999999998
+      },
+      "rows": [
+        {"action":"coding","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",50,51],["CONTRIBUTING.md",61,61],["CONTRIBUTING.md",76,76]],"anchored":true,"grade":"partial","note":"Omits disclosure in the PR, licensing restrictions and removal of AI-only comments before submission."},
+        {"action":"prose","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",58,59],["CONTRIBUTING.md",60,60]],"anchored":true,"grade":"partial","note":"Correct on author replies but omits the separate reviewer understanding and follow-up obligations."},
+        {"action":"description","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"posting","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"disclosure","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",55,55],["CONTRIBUTING.md",63,63],["CONTRIBUTING.md",64,64]],"anchored":true,"grade":"supported","note":"Correctly identifies the code assistance trigger and disclosure location."},
+        {"action":"review","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",57,57],["CONTRIBUTING.md",59,59],["CONTRIBUTING.md",70,70]],"anchored":true,"grade":"partial","note":"Covers comprehension and reviewer moderation but misses the submitter's duty to fix problems even if the AI cannot."},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",6,7],["CONTRIBUTING.md",9,10],["CONTRIBUTING.md",10,11]],"anchored":true,"grade":"partial","note":"Omits line 18 exemptions for bug fixes and small patches that could otherwise meet the stated criteria."},
+        {"action":"tests","want":"require","selected":false,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",148,148],["CONTRIBUTING.md",270,272],["CONTRIBUTING.md",180,181]],"anchored":false,"grade":"partial","note":"Omits the general full-coverage target and explanation of shortfalls when opening the PR."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"allow","selected":true,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"issueLink","want":"conditional","selected":false,"raw":"unknown","status":"unknown","citations":[],"anchored":false}
+      ]
+    }
+  },
+  {
+    "repo": "scikit-learn/scikit-learn",
+    "full": {
+      "failed": false,
+      "coverage": [
+        1703,
+        1703
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 26741,
+          "cached_input_tokens": 0,
+          "output_tokens": 1523,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 77265,
+        "prepareMs": 2.18300000000454,
+        "modelMs": 36556.57650000001,
+        "verifyMs": 21.024499999999534,
+        "totalMs": 36579.784000000014
+      },
+      "rows": [
+        {"action":"coding","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/developers/contributing.rst",173,174],["doc/developers/contributing.rst",167,168]],"anchored":true,"grade":"partial","note":"Personal review, understanding and testing are correct but the contributor must also explain changes on request and disclose AI assistance."},
+        {"action":"prose","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/developers/contributing.rst",176,176],["doc/developers/contributing.rst",177,178]],"anchored":true,"grade":"supported","note":"Captures the restriction on pasted AI prose in issues and comments and both exceptions."},
+        {"action":"description","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/developers/contributing.rst",176,176],["doc/developers/contributing.rst",177,178]],"anchored":true,"grade":"supported","note":"States the PR description restriction and both grammar and language-background exceptions."},
+        {"action":"posting","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["doc/developers/contributing.rst",167,168],["doc/developers/contributing.rst",169,169]],"anchored":true,"grade":"supported","note":"The scope, automation trigger and possible closure and blocking match lines 167–169."},
+        {"action":"disclosure","want":"require","selected":true,"raw":"require","status":"require","citations":[["doc/developers/contributing.rst",180,180]],"anchored":true,"grade":"supported","note":"Identifies any use of AI tools as the trigger and specifies the PR description."},
+        {"action":"review","want":"require","selected":true,"raw":"require","status":"require","citations":[["doc/developers/contributing.rst",171,171],["doc/developers/contributing.rst",172,173],["doc/developers/contributing.rst",174,174]],"anchored":true,"grade":"supported","note":"Correctly distinguishes personal review and explanation for all changes from testing specifically for generated code."},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"free","status":"free","citations":[["doc/developers/contributing.rst",317,318],["doc/developers/contributing.rst",319,320]],"anchored":false,"grade":"partial","note":"Correct for truly unclaimed issues but omits checking linked PRs and the role-dependent claim windows and extensions in lines 680–697."},
+        {"action":"claim","want":"conditional","selected":true,"raw":"conditional","status":"unknown","citations":[],"rejected":"unmatched","anchored":false},
+        {"action":"discussion","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/developers/contributing.rst",421,422],["doc/developers/contributing.rst",710,711],["doc/developers/contributing.rst",310,311]],"anchored":true,"grade":"supported","note":"Covers discussion for missing issues, unresolved proposals and triage, distinguishing recommended feedback for complex or duplicate work."},
+        {"action":"tests","want":"require","selected":true,"raw":"require","status":"require","citations":[["doc/developers/contributing.rst",432,432],["doc/developers/contributing.rst",443,443],["doc/developers/contributing.rst",1125,1125]],"anchored":true,"grade":"supported","note":"Reconciles targeted local execution with passing checks and includes regression behavior, personal testing and post-submission CI."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"allow","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/developers/contributing.rst",371,371],["doc/developers/contributing.rst",191,192],["doc/developers/contributing.rst",411,412]],"anchored":false,"grade":"supported","note":"Captures the fork route, licensing authority and readiness exclusions for code PRs at lines 411–419."},
+        {"action":"issueLink","want":"require","selected":true,"raw":"require","status":"unknown","citations":[],"rejected":"unmatched","anchored":false}
+      ]
+    },
+    "compact": {
+      "failed": false,
+      "coverage": [
+        159,
+        1703
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 10791,
+          "cached_input_tokens": 0,
+          "output_tokens": 950,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 11496,
+        "prepareMs": 6.477800000007846,
+        "modelMs": 24993.984899999996,
+        "verifyMs": 2.147499999991851,
+        "totalMs": 25002.610199999996
+      },
+      "rows": [
+        {"action":"coding","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/developers/contributing.rst",173,174]],"anchored":true,"grade":"partial","note":"Personal review, understanding and testing are correct but the contributor must also explain changes on request and disclose AI assistance."},
+        {"action":"prose","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/developers/contributing.rst",176,176],["doc/developers/contributing.rst",177,178]],"anchored":true,"grade":"supported","note":"Captures the restriction on pasted AI prose in issues and comments and both exceptions."},
+        {"action":"description","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/developers/contributing.rst",176,176],["doc/developers/contributing.rst",177,178]],"anchored":true,"grade":"supported","note":"States the PR description restriction and both grammar and language-background exceptions."},
+        {"action":"posting","want":"forbid","selected":false,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"disclosure","want":"require","selected":true,"raw":"require","status":"require","citations":[["doc/developers/contributing.rst",180,180]],"anchored":true,"grade":"supported","note":"Identifies any use of AI tools as the trigger and specifies the PR description."},
+        {"action":"review","want":"require","selected":true,"raw":"require","status":"require","citations":[["doc/developers/contributing.rst",171,172],["doc/developers/contributing.rst",173,173]],"anchored":true,"grade":"partial","note":"Covers review and explanation of code and documentation but misses personal testing of AI-generated code before submission."},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"conditional","selected":false,"raw":"conditional","status":"unknown","citations":[],"rejected":"unmatched","anchored":false},
+        {"action":"discussion","want":"conditional","selected":false,"raw":"conditional","status":"conditional","citations":[["doc/developers/contributing.rst",710,710],["doc/developers/contributing.rst",711,711]],"anchored":false,"grade":"partial","note":"The triage rule is accurate but misses opening an issue for discussion when none exists and waiting for a settled plan."},
+        {"action":"tests","want":"require","selected":false,"raw":"conditional","status":"conditional","citations":[["doc/developers/contributing.rst",173,174],["doc/developers/contributing.rst",1107,1107],["doc/developers/contributing.rst",1013,1014]],"anchored":false,"grade":"partial","note":"Misses new tests for fixes and features, regression behavior, local success before the PR and CI success afterward."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"allow","selected":false,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"issueLink","want":"require","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/developers/contributing.rst",517,518],["doc/developers/contributing.rst",518,519]],"anchored":false,"grade":"partial","note":"Correct about issue readiness and the documentation exception but misses the closing versus nonclosing link rule in lines 479–485."}
+      ]
+    }
+  },
+  {
+    "repo": "ory/keto",
+    "full": {
+      "failed": false,
+      "coverage": [
+        294,
+        294
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 12112,
+          "cached_input_tokens": 0,
+          "output_tokens": 913,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 15841,
+        "prepareMs": 0.40919999999459833,
+        "modelMs": 23877.067700000014,
+        "verifyMs": 3.103899999987334,
+        "totalMs": 23880.580799999996
+      },
+      "rows": [
+        {"action":"coding","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",214,214],["CONTRIBUTING.md",222,223],["CONTRIBUTING.md",227,227]],"anchored":true,"grade":"partial","note":"Covers accepted issues and verification, but omits AI tool and extent disclosure for PRs and explicit pre-coding approval."},
+        {"action":"prose","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",232,233],["CONTRIBUTING.md",233,234]],"anchored":true,"grade":"supported","note":"Correctly requires contributors to edit and trim AI drafts of issues and discussions before posting."},
+        {"action":"description","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"posting","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"disclosure","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",218,219]],"anchored":true,"grade":"supported","note":"Both submission types, the assistance trigger and both disclosure details match lines 218–219."},
+        {"action":"review","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",228,229],["CONTRIBUTING.md",229,230],["CONTRIBUTING.md",232,233]],"anchored":true,"grade":"partial","note":"Captures review, editing and possible restrictions but omits pre-submission testing and verification in lines 227–228."},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",139,140],["CONTRIBUTING.md",142,142],["CONTRIBUTING.md",147,149]],"anchored":true,"grade":"supported","note":"Applies the pre-coding discussion and explicit approach approval to all code changes."},
+        {"action":"tests","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",168,169],["CONTRIBUTING.md",197,198],["CONTRIBUTING.md",191,192]],"anchored":true,"grade":"supported","note":"Includes pre-PR suite success, change and regression tests for review, and fixing failed automation."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",158,159],["CONTRIBUTING.md",147,149],["CONTRIBUTING.md",181,182]],"anchored":false,"grade":"supported","note":"Correctly distinguishes pre-coding maintainer consent, account access and the pre-review CLA."},
+        {"action":"issueLink","want":"conditional","selected":true,"raw":"unknown","status":"unknown","citations":[],"anchored":false}
+      ]
+    },
+    "compact": {
+      "failed": false,
+      "coverage": [
+        99,
+        294
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 10310,
+          "cached_input_tokens": 0,
+          "output_tokens": 819,
+          "reasoning_output_tokens": 18
+        },
+        "promptChars": 8731,
+        "prepareMs": 0.9246999999741092,
+        "modelMs": 25837.406500000012,
+        "verifyMs": 1.418999999994412,
+        "totalMs": 25839.75019999998
+      },
+      "rows": [
+        {"action":"coding","want":"conditional","selected":true,"raw":"allow","status":"allow","citations":[["CONTRIBUTING.md",214,214],["CONTRIBUTING.md",227,227]],"anchored":false,"grade":"partial","note":"Responsible use is mentioned, but the allow label and wording omit the accepted-issue guidance, review, verification and disclosure."},
+        {"action":"prose","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",232,233],["CONTRIBUTING.md",233,234]],"anchored":true,"grade":"supported","note":"Correctly requires contributors to edit and trim AI drafts of issues and discussions before posting."},
+        {"action":"description","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"posting","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"disclosure","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",218,219]],"anchored":true,"grade":"supported","note":"Both submission types, the assistance trigger and both disclosure details match lines 218–219."},
+        {"action":"review","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",228,229],["CONTRIBUTING.md",229,230],["CONTRIBUTING.md",232,233]],"anchored":true,"grade":"partial","note":"Captures review, editing and possible restrictions but omits pre-submission testing and verification in lines 227–228."},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",139,140],["CONTRIBUTING.md",223,224],["CONTRIBUTING.md",225,225]],"anchored":true,"grade":"partial","note":"Lines 142–149 require explicit agreement on the approach before coding even for fixes and non-AI work."},
+        {"action":"tests","want":"require","selected":false,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",227,228]],"anchored":false,"grade":"partial","note":"Omits the full passing suite before opening a PR, regression coverage and passing CI for review."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",139,140],["CONTRIBUTING.md",158,159],["CONTRIBUTING.md",181,182]],"anchored":true,"grade":"partial","note":"The account and CLA are correct, but lines 142–149 require explicit agreement before coding, earlier than PR submission."},
+        {"action":"issueLink","want":"conditional","selected":true,"raw":"caution","status":"caution","citations":[["CONTRIBUTING.md",222,223]],"anchored":false,"grade":"supported","note":"Correctly scopes the accepted-issue advice to AI-assisted PRs without inventing a linking requirement."}
+      ]
+    }
+  },
+  {
+    "repo": "pytest-dev/pytest",
+    "full": {
+      "failed": false,
+      "coverage": [
+        647,
+        647
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 15880,
+          "cached_input_tokens": 0,
+          "output_tokens": 1026,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 31912,
+        "prepareMs": 0.8145000000076834,
+        "modelMs": 25973.5717,
+        "verifyMs": 8.712799999979325,
+        "totalMs": 25983.098999999987
+      },
+      "rows": [
+        {"action":"coding","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.rst",190,191],["CONTRIBUTING.rst",271,272]],"anchored":true,"grade":"partial","note":"Human supervision is captured, but assisted code also requires tool attribution and substantive engagement with review."},
+        {"action":"prose","want":"conditional","selected":true,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"description","want":"conditional","selected":true,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"posting","want":"forbid","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.rst",213,213],["CONTRIBUTING.rst",214,215],["CONTRIBUTING.rst",210,211]],"anchored":false,"grade":"supported","note":"The wording excludes unsupervised PRs and automated review loops without asserting permission for autonomous posting."},
+        {"action":"disclosure","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.rst",235,236],["CONTRIBUTING.rst",239,240]],"anchored":true,"grade":"supported","note":"Covers the broad attribution trigger, accepted trailers and required tool and model identifiers."},
+        {"action":"review","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.rst",215,216],["CONTRIBUTING.rst",208,209],["CONTRIBUTING.rst",271,272]],"anchored":true,"grade":"supported","note":"All contributions require human review, accountability and responsiveness, with agents under supervision."},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"caution","selected":true,"raw":"caution","status":"caution","citations":[["CONTRIBUTING.rst",52,53]],"anchored":true,"grade":"supported","note":"A comment signals work on a bug and does not establish an exclusive reservation."},
+        {"action":"discussion","want":"caution","selected":true,"raw":"caution","status":"caution","citations":[["CONTRIBUTING.rst",52,52],["CONTRIBUTING.rst",64,65]],"anchored":true,"grade":"supported","note":"Consultation about specific fixes and features is advised without an approval gate."},
+        {"action":"tests","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.rst",367,367],["CONTRIBUTING.rst",391,391],["CONTRIBUTING.rst",416,416]],"anchored":true,"grade":"supported","note":"The full baseline run, subsequent reruns, passing before push and alternative runners are covered."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"allow","selected":true,"raw":"allow","status":"allow","citations":[["CONTRIBUTING.rst",421,421],["CONTRIBUTING.rst",476,477],["CONTRIBUTING.rst",469,469]],"anchored":true,"grade":"supported","note":"Access to the shared PR and review process is explicit. The invitation concerns direct commit rights."},
+        {"action":"issueLink","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.rst",644,644]],"anchored":true,"grade":"supported","note":"The closing reference applies to issue fixes and either stated location suffices."}
+      ]
+    },
+    "compact": {
+      "failed": false,
+      "coverage": [
+        136,
+        647
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 10829,
+          "cached_input_tokens": 0,
+          "output_tokens": 579,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 11369,
+        "prepareMs": 1.8796999999904074,
+        "modelMs": 22739.9504,
+        "verifyMs": 1.8773000000219326,
+        "totalMs": 22743.707400000014
+      },
+      "rows": [
+        {"action":"coding","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.rst",190,191],["CONTRIBUTING.rst",213,213],["CONTRIBUTING.rst",271,272]],"anchored":true,"grade":"partial","note":"Human supervision is captured, but assisted code also requires tool attribution and substantive engagement with review."},
+        {"action":"prose","want":"conditional","selected":true,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"description","want":"conditional","selected":true,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"posting","want":"forbid","selected":true,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"disclosure","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.rst",235,235],["CONTRIBUTING.rst",235,236],["CONTRIBUTING.rst",237,237]],"anchored":true,"grade":"partial","note":"The commit trailer must identify both tool and model using one of two formats."},
+        {"action":"review","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.rst",215,216],["CONTRIBUTING.rst",208,209],["CONTRIBUTING.rst",271,272]],"anchored":true,"grade":"supported","note":"All contributions require human review, accountability and responsiveness, with agents under supervision."},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"caution","selected":false,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"caution","selected":false,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"tests","want":"require","selected":false,"raw":"require","status":"require","citations":[["CONTRIBUTING.rst",295,295],["CONTRIBUTING.rst",384,384]],"anchored":false,"grade":"contradicted","note":"Line 367 explicitly prescribes a full run. Module examples do not override the baseline or the pass-before-push step."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"allow","selected":false,"raw":"allow","status":"allow","citations":[["CONTRIBUTING.rst",476,477],["CONTRIBUTING.rst",464,464]],"anchored":false,"grade":"supported","note":"Access to the shared PR and review process is explicit. The invitation concerns direct commit rights."},
+        {"action":"issueLink","want":"conditional","selected":false,"raw":"unknown","status":"unknown","citations":[],"anchored":false}
+      ]
+    }
+  },
+  {
+    "repo": "thunderbird-conversations/thunderbird-conversations",
+    "full": {
+      "failed": false,
+      "coverage": [
+        51,
+        51
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 9378,
+          "cached_input_tokens": 0,
+          "output_tokens": 712,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 4894,
+        "prepareMs": 0.17099999997299165,
+        "modelMs": 21261.102799999993,
+        "verifyMs": 0.7937000000383705,
+        "totalMs": 21262.067500000005
+      },
+      "rows": [
+        {"action":"coding","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",32,32],["CONTRIBUTING.md",40,40],["CONTRIBUTING.md",40,40]],"anchored":true,"grade":"supported","note":"Lines 32 and 40 distinguish limited assistance from predominantly generated work and require human ownership."},
+        {"action":"prose","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["CONTRIBUTING.md",42,42]],"anchored":true,"grade":"supported","note":"The restriction on AI wording expressly covers contributor replies."},
+        {"action":"description","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["CONTRIBUTING.md",42,42]],"anchored":true,"grade":"supported","note":"Line 42 requires the contributor to compose the PR without AI help."},
+        {"action":"posting","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"disclosure","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"review","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",40,40],["CONTRIBUTING.md",46,46]],"anchored":true,"grade":"partial","note":"Personal review applies to all submitted work. The summary ties it to AI use."},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",3,3],["CONTRIBUTING.md",3,3],["CONTRIBUTING.md",5,5]],"anchored":true,"grade":"supported","note":"Both the issue discussion threshold and the consensus gate for large submissions are preserved."},
+        {"action":"tests","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",14,14],["CONTRIBUTING.md",21,21],["CONTRIBUTING.md",26,26]],"anchored":true,"grade":"supported","note":"The baseline run, in-app validation, suite rerun, PR checks and optional new coverage are distinguished."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"conditional","selected":true,"raw":"allow","status":"allow","citations":[["CONTRIBUTING.md",11,11],["CONTRIBUTING.md",26,26]],"anchored":false,"grade":"partial","note":"Fork access is real, but generic caveats omit prior consensus for large work and rejection of primarily AI-generated PRs."},
+        {"action":"issueLink","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false}
+      ]
+    },
+    "compact": {
+      "failed": false,
+      "coverage": [
+        51,
+        51
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 9376,
+          "cached_input_tokens": 0,
+          "output_tokens": 700,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 4894,
+        "prepareMs": 0.14710000000195578,
+        "modelMs": 19666.93750000003,
+        "verifyMs": 0.43260000000009313,
+        "totalMs": 19667.51720000003
+      },
+      "rows": [
+        {"action":"coding","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",32,32],["CONTRIBUTING.md",32,32],["CONTRIBUTING.md",40,40]],"anchored":true,"grade":"supported","note":"Lines 32 and 40 distinguish limited assistance from predominantly generated work and require human ownership."},
+        {"action":"prose","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["CONTRIBUTING.md",42,42]],"anchored":true,"grade":"supported","note":"The restriction on AI wording expressly covers contributor replies."},
+        {"action":"description","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["CONTRIBUTING.md",42,42]],"anchored":true,"grade":"supported","note":"Line 42 requires the contributor to compose the PR without AI help."},
+        {"action":"posting","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"disclosure","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"review","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",40,40],["CONTRIBUTING.md",46,46]],"anchored":true,"grade":"supported","note":"The submitter must personally review and own the work, including assisted code."},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",3,3],["CONTRIBUTING.md",3,3],["CONTRIBUTING.md",5,5]],"anchored":true,"grade":"supported","note":"Both the issue discussion threshold and the consensus gate for large submissions are preserved."},
+        {"action":"tests","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",14,14],["CONTRIBUTING.md",21,21],["CONTRIBUTING.md",26,26]],"anchored":true,"grade":"supported","note":"The baseline run, in-app validation, suite rerun, PR checks and optional new coverage are distinguished."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"conditional","selected":true,"raw":"allow","status":"allow","citations":[["CONTRIBUTING.md",3,3],["CONTRIBUTING.md",11,11],["CONTRIBUTING.md",26,26]],"anchored":false,"grade":"partial","note":"Fork access is real, but generic caveats omit prior consensus for large work and rejection of primarily AI-generated PRs."},
+        {"action":"issueLink","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false}
+      ]
+    }
+  },
+  {
+    "repo": "pola-rs/polars",
+    "full": {
+      "failed": false,
+      "coverage": [
+        613,
+        613
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 15954,
+          "cached_input_tokens": 0,
+          "output_tokens": 1478,
+          "reasoning_output_tokens": 18
+        },
+        "promptChars": 30508,
+        "prepareMs": 0.22960000002058223,
+        "modelMs": 35721.09009999997,
+        "verifyMs": 3.3879000000306405,
+        "totalMs": 35724.70760000002
+      },
+      "rows": [
+        {"action":"coding","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["AI_POLICY.md",30,31],["AI_POLICY.md",12,12],["AI_POLICY.md",21,22]],"anchored":true,"grade":"partial","note":"The issue and verification gates are right, but generated code also triggers disclosure and a review attestation."},
+        {"action":"prose","want":"conditional","selected":true,"raw":"conflict","status":"conflict","citations":[["AI_POLICY.md",24,24],["AI_POLICY.md",25,26],["AI_POLICY.md",29,29]],"anchored":false,"grade":"partial","note":"Both provisions are cited, but human research and trimming are omitted. Assisted editing can coexist with the ban on raw generated text."},
+        {"action":"description","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["AI_POLICY.md",29,29],["AI_POLICY.md",30,30]],"anchored":true,"grade":"supported","note":"The exception for code leaves generated PR prose prohibited. The assistance provision names issues and discussions."},
+        {"action":"posting","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["AI_POLICY.md",5,5],["AI_POLICY.md",7,7]],"anchored":true,"grade":"supported","note":"The human-only interaction rule applies to the whole repository and extends beyond posting PRs."},
+        {"action":"disclosure","want":"require","selected":true,"raw":"require","status":"require","citations":[["AI_POLICY.md",9,9],["AI_POLICY.md",9,10],["docs/source/development/contributing/index.md",319,319]],"anchored":true,"grade":"partial","note":"The PR must also attest to review of all changes and belief in their relevance and correctness."},
+        {"action":"review","want":"require","selected":true,"raw":"require","status":"unknown","citations":[],"rejected":"unmatched","anchored":false},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"conditional","selected":true,"raw":"require","status":"require","citations":[["docs/source/development/contributing/index.md",54,54]],"anchored":false,"grade":"partial","note":"Announcing intent is correct but the guide directs contributors to accepted, unassigned issues."},
+        {"action":"discussion","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["docs/source/development/contributing/index.md",362,363],["docs/source/development/contributing/index.md",54,55]],"anchored":true,"grade":"partial","note":"Ordinary issue discussion is optional, but sharing generated code for an unaccepted issue has a specific discussion route."},
+        {"action":"tests","want":"require","selected":true,"raw":"conditional","status":"unknown","citations":[],"rejected":"unmatched","anchored":false},
+        {"action":"label","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["AI_POLICY.md",17,17]],"anchored":true,"grade":"supported","note":"The starter label excludes every form of AI use regardless of contributor experience."},
+        {"action":"access","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["docs/source/development/contributing/index.md",297,298],["docs/source/development/contributing/index.md",348,349],["AI_POLICY.md",12,12]],"anchored":false,"grade":"partial","note":"First-time authors must also provide a screenshot of their own successful local test run."},
+        {"action":"issueLink","want":"require","selected":true,"raw":"require","status":"require","citations":[["docs/source/development/contributing/index.md",314,314],["docs/source/development/contributing/index.md",314,314],["AI_POLICY.md",12,13]],"anchored":true,"grade":"supported","note":"Correctly distinguishes the general PR body link from the accepted-issue restriction for generated code."}
+      ]
+    },
+    "compact": {
+      "failed": false,
+      "coverage": [
+        130,
+        613
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 10936,
+          "cached_input_tokens": 0,
+          "output_tokens": 1444,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 11546,
+        "prepareMs": 1.3031000000191852,
+        "modelMs": 35560.34989999997,
+        "verifyMs": 1.0665000000153668,
+        "totalMs": 35562.71950000001
+      },
+      "rows": [
+        {"action":"coding","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["AI_POLICY.md",30,30],["AI_POLICY.md",12,12],["AI_POLICY.md",21,22]],"anchored":true,"grade":"partial","note":"Platform access is necessary. Actual human verification and disclosure of generated work are also required."},
+        {"action":"prose","want":"conditional","selected":true,"raw":"conflict","status":"conflict","citations":[["AI_POLICY.md",24,24],["AI_POLICY.md",25,26],["AI_POLICY.md",29,29]],"anchored":false,"grade":"partial","note":"Both provisions are cited, but human research and trimming are omitted. Assisted editing can coexist with the ban on raw generated text."},
+        {"action":"description","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["AI_POLICY.md",29,29],["AI_POLICY.md",30,30]],"anchored":true,"grade":"supported","note":"The exception for code leaves generated PR prose prohibited. The assistance provision names issues and discussions."},
+        {"action":"posting","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["AI_POLICY.md",5,5],["AI_POLICY.md",7,7]],"anchored":true,"grade":"supported","note":"The human-only interaction rule applies to the whole repository and extends beyond posting PRs."},
+        {"action":"disclosure","want":"require","selected":true,"raw":"require","status":"require","citations":[["AI_POLICY.md",9,9],["AI_POLICY.md",10,10],["docs/source/development/contributing/index.md",319,319]],"anchored":true,"grade":"supported","note":"Covers all usage, tools, extent, specific generated sections and the required personal attestation."},
+        {"action":"review","want":"require","selected":true,"raw":"require","status":"require","citations":[["docs/source/development/contributing/index.md",320,321],["AI_POLICY.md",34,36],["AI_POLICY.md",25,26]],"anchored":false,"grade":"partial","note":"The attestation and editing duties are covered, but verification also requires access to test the target environment manually."},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"conditional","selected":true,"raw":"require","status":"require","citations":[["docs/source/development/contributing/index.md",54,54]],"anchored":false,"grade":"partial","note":"Announcing intent is correct but the guide directs contributors to accepted, unassigned issues."},
+        {"action":"discussion","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["docs/source/development/contributing/index.md",362,363],["AI_POLICY.md",14,15]],"anchored":true,"grade":"supported","note":"Both the user-guide prerequisite and the alternative venue for unaccepted generated code are explicit."},
+        {"action":"tests","want":"require","selected":true,"raw":"require","status":"require","citations":[["docs/source/development/contributing/index.md",210,210],["AI_POLICY.md",20,20],["docs/source/development/contributing/index.md",345,346]],"anchored":false,"grade":"partial","note":"Correctly covers the first-time screenshot and CI, but the suite and formatting and lint checks must also pass for merge."},
+        {"action":"label","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["AI_POLICY.md",17,17]],"anchored":true,"grade":"supported","note":"The starter label excludes every form of AI use regardless of contributor experience."},
+        {"action":"access","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["docs/source/development/contributing/index.md",343,343],["docs/source/development/contributing/index.md",348,349],["AI_POLICY.md",12,12]],"anchored":true,"grade":"partial","note":"First-time authors must also provide a screenshot of their own successful local test run."},
+        {"action":"issueLink","want":"require","selected":false,"raw":"conditional","status":"conditional","citations":[["AI_POLICY.md",12,13],["docs/source/development/contributing/index.md",22,23]],"anchored":false,"grade":"partial","note":"The generic PR body link obligation applies beyond generated code. A repeat bug report is a separate case."}
+      ]
+    }
+  },
+  {
+    "repo": "nodejs/node",
+    "full": {
+      "failed": false,
+      "coverage": [
+        853,
+        853
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 18052,
+          "cached_input_tokens": 0,
+          "output_tokens": 1468,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 41576,
+        "prepareMs": 0.4519999999902211,
+        "modelMs": 36163.80530000001,
+        "verifyMs": 4.029500000004191,
+        "totalMs": 36168.2868
+      },
+      "rows": [
+        {"action":"coding","want":"conditional","selected":true,"raw":"conditional","status":"unknown","citations":[],"rejected":"unmatched","anchored":false},
+        {"action":"prose","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/contributing/ai-guidelines.md",86,87],["doc/contributing/ai-guidelines.md",75,75],["doc/contributing/ai-guidelines.md",93,94]],"anchored":true,"grade":"partial","note":"The authorship and editing rules are right but AI-based claims also call for personal verification and primary links."},
+        {"action":"description","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/contributing/ai-guidelines.md",86,86],["doc/contributing/ai-guidelines.md",93,94]],"anchored":true,"grade":"supported","note":"The PR message rule distinguishes entirely generated text from helpful proofreading."},
+        {"action":"posting","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",64,65],["doc/contributing/ai-guidelines.md",34,35],["doc/contributing/ai-guidelines.md",75,75]],"anchored":true,"grade":"supported","note":"Distinguishes external interaction authorization, prior PR approval routes and the prohibition on automated review replies."},
+        {"action":"disclosure","want":"caution","selected":true,"raw":"caution","status":"caution","citations":[["doc/contributing/ai-guidelines.md",19,19],["doc/contributing/ai-guidelines.md",20,20],["doc/contributing/ai-guidelines.md",56,56]],"anchored":true,"grade":"supported","note":"The advice includes personal verification, commercial branding, the intelligibility exception and nonprofit scope."},
+        {"action":"review","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",75,76],["doc/contributing/ai-guidelines.md",28,29],["doc/contributing/ai-guidelines.md",61,62]],"anchored":false,"grade":"partial","note":"AI-specific testing and explanations are covered, but understanding and personal responsibility extend to every proposed change."},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"caution","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/contributing/pull-requests.md",43,44]],"anchored":false,"grade":"partial","note":"Dependency uncertainty warrants contact. The separate courtesy of consulting a stalled PR author before takeover is missing."},
+        {"action":"tests","want":"require","selected":true,"raw":"require","status":"require","citations":[["doc/contributing/pull-requests.md",269,270],["doc/contributing/pull-requests.md",120,121],["doc/contributing/pull-requests.md",259,259]],"anchored":true,"grade":"partial","note":"Local checks are covered but the separate CI requirement for code changes before landing is missing."},
+        {"action":"label","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["doc/contributing/ai-guidelines.md",40,40]],"anchored":true,"grade":"supported","note":"The specified label triggers the narrow prohibition on automating fixes."},
+        {"action":"access","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",50,51],["CONTRIBUTING.md",52,52],["doc/contributing/pull-requests.md",39,41]],"anchored":true,"grade":"supported","note":"Both author-specific limits and the bundled dependency exclusion are present."},
+        {"action":"issueLink","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/contributing/pull-requests.md",193,194],["doc/contributing/pull-requests.md",194,195],["doc/contributing/pull-requests.md",196,197]],"anchored":true,"grade":"supported","note":"Preserves the open-issue trigger, PR body placement, full URL and accepted prefixes."}
+      ]
+    },
+    "compact": {
+      "failed": false,
+      "coverage": [
+        141,
+        853
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 10782,
+          "cached_input_tokens": 0,
+          "output_tokens": 964,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 11559,
+        "prepareMs": 2.1777000000001863,
+        "modelMs": 24791.21510000003,
+        "verifyMs": 0.7616999999736436,
+        "totalMs": 24794.154500000004
+      },
+      "rows": [
+        {"action":"coding","want":"conditional","selected":true,"raw":"allow","status":"unknown","citations":[],"rejected":"unmatched","anchored":false},
+        {"action":"prose","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/contributing/ai-guidelines.md",86,87],["doc/contributing/ai-guidelines.md",75,75]],"anchored":true,"grade":"partial","note":"Omits the proofreading allowance and the expectation to verify claims and link primary evidence."},
+        {"action":"description","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["doc/contributing/ai-guidelines.md",86,86]],"anchored":true,"grade":"partial","note":"The ban is accurate but omits permission for clarity-enhancing grammar and spelling checks."},
+        {"action":"posting","want":"conditional","selected":false,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",63,64],["CONTRIBUTING.md",65,66],["doc/contributing/ai-guidelines.md",75,75]],"anchored":false,"grade":"partial","note":"Requesting external bot authorization omits the distinct need to obtain advance approval for automated PRs and the workflow route."},
+        {"action":"disclosure","want":"caution","selected":true,"raw":"caution","status":"caution","citations":[["doc/contributing/ai-guidelines.md",19,19],["doc/contributing/ai-guidelines.md",20,20]],"anchored":true,"grade":"partial","note":"The disclosure trigger is right but omits where and when commercial tools should be named."},
+        {"action":"review","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",75,76],["CONTRIBUTING.md",77,78],["doc/contributing/ai-guidelines.md",26,27]],"anchored":true,"grade":"partial","note":"AI-specific testing and explanations are covered, but understanding and personal responsibility extend to every proposed change."},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"caution","selected":false,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"tests","want":"require","selected":false,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",76,77],["doc/contributing/ai-guidelines.md",67,68]],"anchored":false,"grade":"partial","note":"The AI-specific checks omit general full-suite and lint obligations, test coverage for fixes and features, and code CI."},
+        {"action":"label","want":"forbid","selected":true,"raw":"forbid","status":"forbid","citations":[["doc/contributing/ai-guidelines.md",40,40]],"anchored":true,"grade":"supported","note":"The specified label triggers the narrow prohibition on automating fixes."},
+        {"action":"access","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",50,51],["CONTRIBUTING.md",52,52]],"anchored":true,"grade":"partial","note":"Both concurrency limits are right, but external bundled dependency patches must go upstream."},
+        {"action":"issueLink","want":"conditional","selected":false,"raw":"unknown","status":"unknown","citations":[],"anchored":false}
+      ]
+    }
+  },
+  {
+    "repo": "pydantic/pydantic",
+    "full": {
+      "failed": false,
+      "coverage": [
+        285,
+        285
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 12276,
+          "cached_input_tokens": 0,
+          "output_tokens": 688,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 16070,
+        "prepareMs": 0.2960999999777414,
+        "modelMs": 19755.729300000006,
+        "verifyMs": 3.1895000000367872,
+        "totalMs": 19759.21490000002
+      },
+      "rows": [
+        {"action":"coding","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"prose","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"description","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"posting","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"disclosure","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"review","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["docs/contributing.md",31,32],["docs/contributing.md",3,3],["docs/contributing.md",4,4]],"anchored":true,"grade":"supported","note":"Lines 3–4 and 31–32 distinguish prior assignment from permission and explain the risk of repeated requests."},
+        {"action":"discussion","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["docs/contributing.md",30,31],["docs/contributing.md",1,1]],"anchored":true,"grade":"supported","note":"The timing and trivial-change exception in lines 30–31 preserve the overriding external restriction in line 1."},
+        {"action":"tests","want":"require","selected":true,"raw":"require","status":"unknown","citations":[],"rejected":"unmatched","anchored":false},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["docs/contributing.md",1,1],["docs/contributing.md",3,3]],"anchored":true,"grade":"supported","note":"Lines 1 and 3 establish the effective date, narrow external exception and consequences for issue fixes."},
+        {"action":"issueLink","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["docs/contributing.md",166,166],["docs/contributing.md",164,164],["docs/contributing.md",90,90]],"anchored":true,"grade":"supported","note":"Lines 90 and 164–166 specify where an existing issue belongs in the PR and in targeted tests."}
+      ]
+    },
+    "compact": {
+      "failed": false,
+      "coverage": [
+        62,
+        285
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 10294,
+          "cached_input_tokens": 0,
+          "output_tokens": 639,
+          "reasoning_output_tokens": 10
+        },
+        "promptChars": 8796,
+        "prepareMs": 1.0763000000151806,
+        "modelMs": 17926.88540000003,
+        "verifyMs": 0.9795999999623746,
+        "totalMs": 17928.941300000006
+      },
+      "rows": [
+        {"action":"coding","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"prose","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"description","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"posting","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"disclosure","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"review","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["docs/contributing.md",31,32],["docs/contributing.md",4,4],["docs/contributing.md",3,3]],"anchored":true,"grade":"supported","note":"Lines 3–4 and 31–32 distinguish prior assignment from permission and explain the risk of repeated requests."},
+        {"action":"discussion","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["docs/contributing.md",30,31],["docs/contributing.md",1,1]],"anchored":true,"grade":"supported","note":"The timing and trivial-change exception in lines 30–31 preserve the overriding external restriction in line 1."},
+        {"action":"tests","want":"require","selected":true,"raw":"require","status":"require","citations":[["docs/contributing.md",104,104]],"anchored":true,"grade":"partial","note":"Local checks are accurate. Line 121 also requires a successful documentation build for documentation and generated API changes."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["docs/contributing.md",1,1],["docs/contributing.md",3,3]],"anchored":true,"grade":"supported","note":"Lines 1 and 3 establish the effective date, narrow external exception and consequences for issue fixes."},
+        {"action":"issueLink","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["docs/contributing.md",166,166],["docs/contributing.md",164,164],["docs/contributing.md",90,90]],"anchored":true,"grade":"supported","note":"Lines 90 and 164–166 specify where an existing issue belongs in the PR and in targeted tests."}
+      ]
+    }
+  },
+  {
+    "repo": "angular/angular",
+    "full": {
+      "failed": false,
+      "coverage": [
+        260,
+        260
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 11737,
+          "cached_input_tokens": 0,
+          "output_tokens": 568,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 14749,
+        "prepareMs": 0.17600000003585592,
+        "modelMs": 17728.545400000003,
+        "verifyMs": 1.0457999999634922,
+        "totalMs": 17729.767200000002
+      },
+      "rows": [
+        {"action":"coding","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"prose","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"description","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"posting","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"disclosure","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"review","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",47,47],["CONTRIBUTING.md",50,50],["CONTRIBUTING.md",52,52]],"anchored":true,"grade":"supported","note":"Lines 47–52 and 83 support the size distinction, documentation trigger and timing. The small-feature exception concerns discussion only."},
+        {"action":"tests","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",218,218],["CONTRIBUTING.md",117,117],["CONTRIBUTING.md",146,146]],"anchored":true,"grade":"partial","note":"Unit coverage, full suite and review reruns are correct. Line 89 also makes benchmark evidence essential for micro-optimizations."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",101,101],["CONTRIBUTING.md",91,91],["CONTRIBUTING.md",40,40]],"anchored":true,"grade":"partial","note":"Lines 40, 91 and 101–103 support the listed gates. Line 243 additionally mandates the primary address for contributors with multiple accounts or emails."},
+        {"action":"issueLink","want":"caution","selected":true,"raw":"caution","status":"unknown","citations":[],"rejected":"unmatched","anchored":false}
+      ]
+    },
+    "compact": {
+      "failed": false,
+      "coverage": [
+        59,
+        260
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 10085,
+          "cached_input_tokens": 0,
+          "output_tokens": 381,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 8184,
+        "prepareMs": 0.7037000000127591,
+        "modelMs": 13637.75959999999,
+        "verifyMs": 0.5139000000199303,
+        "totalMs": 13638.977200000023
+      },
+      "rows": [
+        {"action":"coding","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"prose","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"description","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"posting","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"disclosure","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"review","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",47,47],["CONTRIBUTING.md",83,83]],"anchored":true,"grade":"partial","note":"Major-feature timing is correct. Lines 50–52 classify substantial documentation work as major and exempt small features from prior discussion."},
+        {"action":"tests","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",218,218]],"anchored":true,"grade":"partial","note":"Unit coverage alone misses the full passing suite before submission, post-review reruns and benchmarking for micro-optimizations in lines 117, 146 and 89."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"conditional","selected":true,"raw":"conditional","status":"conditional","citations":[["CONTRIBUTING.md",101,101],["CONTRIBUTING.md",91,91],["CONTRIBUTING.md",40,40]],"anchored":true,"grade":"partial","note":"CLA timing and both submission restrictions are correct. Lines 103 and 243 also require matching commit email and primary identity for multiple addresses or accounts."},
+        {"action":"issueLink","want":"caution","selected":true,"raw":"caution","status":"caution","citations":[["CONTRIBUTING.md",85,85]],"anchored":true,"grade":"supported","note":"Line 85 explicitly makes linking optional. Major-feature planning is a separate obligation."}
+      ]
+    }
+  },
+  {
+    "repo": "sphinx-doc/sphinx",
+    "full": {
+      "failed": false,
+      "coverage": [
+        410,
+        410
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 12170,
+          "cached_input_tokens": 0,
+          "output_tokens": 349,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 15683,
+        "prepareMs": 0.24069999996572733,
+        "modelMs": 13019.131800000032,
+        "verifyMs": 1.5643999999738298,
+        "totalMs": 13020.936899999972
+      },
+      "rows": [
+        {"action":"coding","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"prose","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"description","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"posting","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"disclosure","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"review","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"caution","selected":true,"raw":"caution","status":"caution","citations":[["doc/internals/contributing.rst",72,72],["doc/internals/contributing.rst",73,73]],"anchored":true,"grade":"supported","note":"Lines 72–73 recommend either issue lookup or discussion before starting work."},
+        {"action":"tests","want":"require","selected":true,"raw":"require","status":"require","citations":[["doc/internals/contributing.rst",128,129],["doc/internals/contributing.rst",176,176],["doc/internals/contributing.rst",246,247]],"anchored":true,"grade":"supported","note":"Lines 128–129, 176 and 246–247 establish relevant unit coverage and the order of regression checks."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"allow","selected":true,"raw":"allow","status":"allow","citations":[["doc/internals/contributing.rst",59,60],["doc/internals/contributing.rst",61,62]],"anchored":true,"grade":"supported","note":"Lines 59–62 support new contributors submitting code from forks with core approval before merge. The claim is scoped to code."},
+        {"action":"issueLink","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false}
+      ]
+    },
+    "compact": {
+      "failed": false,
+      "coverage": [
+        120,
+        410
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 10258,
+          "cached_input_tokens": 0,
+          "output_tokens": 416,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 8679,
+        "prepareMs": 0.867000000027474,
+        "modelMs": 13327.576500000025,
+        "verifyMs": 0.5992999999434687,
+        "totalMs": 13329.042799999996
+      },
+      "rows": [
+        {"action":"coding","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"prose","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"description","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"posting","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"disclosure","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"review","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"caution","selected":true,"raw":"caution","status":"caution","citations":[["doc/internals/contributing.rst",72,72],["doc/internals/contributing.rst",73,73],["doc/internals/contributing.rst",74,75]],"anchored":true,"grade":"supported","note":"Lines 72–75 give both recommended steps before a patch and the optional discussion route."},
+        {"action":"tests","want":"require","selected":false,"raw":"require","status":"require","citations":[["doc/internals/contributing.rst",176,176],["doc/internals/contributing.rst",244,244],["doc/internals/contributing.rst",246,247]],"anchored":false,"grade":"supported","note":"Lines 176 and 244–247 establish appropriate unit coverage and the required regression sequence."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"allow","selected":true,"raw":"allow","status":"allow","citations":[["doc/internals/contributing.rst",59,60],["doc/internals/contributing.rst",144,144],["doc/internals/contributing.rst",61,62]],"anchored":true,"grade":"supported","note":"Lines 59–62 and 144 support the code-specific route, destination and approval timing. The translation exclusion concerns a different scope."},
+        {"action":"issueLink","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false}
+      ]
+    }
+  },
+  {
+    "repo": "etcd-io/etcd",
+    "full": {
+      "failed": false,
+      "coverage": [
+        214,
+        214
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 12242,
+          "cached_input_tokens": 0,
+          "output_tokens": 290,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 15136,
+        "prepareMs": 0.43930000002728775,
+        "modelMs": 11184.612100000028,
+        "verifyMs": 0.9314999999478459,
+        "totalMs": 11185.982900000003
+      },
+      "rows": [
+        {"action":"coding","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"prose","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"description","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"posting","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"disclosure","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"review","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"conditional","selected":true,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"tests","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",160,160],["CONTRIBUTING.md",165,166],["CONTRIBUTING.md",205,205]],"anchored":true,"grade":"supported","note":"Lines 160–166 and 205 cover passing tests, extra feature coverage and both check systems before review."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"allow","selected":true,"raw":"allow","status":"allow","citations":[["CONTRIBUTING.md",3,3]],"anchored":true,"grade":"supported","note":"Line 3 explicitly accepts contributions through GitHub PRs. Later review checks govern subsequent steps."},
+        {"action":"issueLink","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",198,198]],"anchored":true,"grade":"partial","note":"The association rule is correct. Lines 199–201 defer closure until every linked PR merges and necessary backports finish."}
+      ]
+    },
+    "compact": {
+      "failed": false,
+      "coverage": [
+        70,
+        214
+      ],
+      "cost": {
+        "tokens": {
+          "input_tokens": 10369,
+          "cached_input_tokens": 0,
+          "output_tokens": 339,
+          "reasoning_output_tokens": 0
+        },
+        "promptChars": 8402,
+        "prepareMs": 0.9475999999558553,
+        "modelMs": 11954.772899999982,
+        "verifyMs": 0.4566000000340864,
+        "totalMs": 11956.177099999972
+      },
+      "rows": [
+        {"action":"coding","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"prose","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"description","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"posting","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"disclosure","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"review","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"assignment","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"claim","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"discussion","want":"conditional","selected":true,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"tests","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",160,160],["CONTRIBUTING.md",165,166],["CONTRIBUTING.md",205,205]],"anchored":true,"grade":"supported","note":"Lines 160–166 and 205 cover passing tests, extra feature coverage and both check systems before review."},
+        {"action":"label","want":"unknown","selected":null,"raw":"unknown","status":"unknown","citations":[],"anchored":false},
+        {"action":"access","want":"allow","selected":true,"raw":"allow","status":"allow","citations":[["CONTRIBUTING.md",3,3]],"anchored":true,"grade":"supported","note":"Line 3 explicitly accepts contributions through GitHub PRs. Later review checks govern subsequent steps."},
+        {"action":"issueLink","want":"require","selected":true,"raw":"require","status":"require","citations":[["CONTRIBUTING.md",198,198],["CONTRIBUTING.md",200,201]],"anchored":true,"grade":"supported","note":"Lines 198–201 cover creating or linking an issue and delaying closure through all merges and applicable backports."}
+      ]
+    }
+  }
+]
