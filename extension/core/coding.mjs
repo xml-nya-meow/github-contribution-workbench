@@ -10,7 +10,15 @@ const restricted=/\b(?:large|substantial|significant|non-trivial|entire|whole|he
 const background=/\b(?:research|explor\w*|answer questions|code review|proofreading|translation|copy edit\w*)\b/
 const scope=/\b(?:first[- ]time|new (?:contributors?|authors?)|accepted issues?|approved issues?|trivial changes|unless|except|without (?:human|review)|that you do not understand)\b/
 
-export function* coding({text,heading}) {
+const welcome=/\b(?:ai|llm) (?:coding tools|programming assistants) are welcome\b|\busing (?:ai|llms?) to (?:write|generate) code is (?:fine|ok|acceptable)\b/
+const qualified=[
+  /\b(?:ai|llm)[- ]generated contributions are welcome\b.{0,65}\bmust (?:follow|adhere)/,
+  /\b(?:ai|llms?) can assist (?:in|with) (?:generating|writing) code\b.{0,110}\b(?:human|responsibility)/,
+  /\bwelcome to use (?:ai|llms?)\b.{0,80}\b(?:write code|implement|work on a fix)\b/
+]
+const safeguard=/\b(?:must (?:understand|explain|review)|without (?:that|full) understanding|(?:able to|can't) explain|responsib\w* for|human oversight|human in the loop)\b/
+
+export function* coding({text,heading,prior=''}) {
   if (text.endsWith(':') && !text.includes('. ')) return
   if (/禁止使用\s*ai\s*(?:生成|编写)代码/.test(text)) yield ['coding','forbid']
   if (/\b(?:can|may) use (?:any|whatever) tools\b.{0,140}human in the loop/.test(text)) yield ['coding','conditional']
@@ -59,6 +67,17 @@ export function* coding({text,heading}) {
     }
     if (ban && !/can be used.{0,80}but/.test(s)) continue
     if (/^do not use ai for:/.test(text)) continue
+    if (automation.test(s) && !/\b(?:not|never|avoid|don't|instead of|no longer)\b/.test(s)) {
+      if (qualified.some(pattern=>pattern.test(s)) || welcome.test(s) &&
+          (limit.test(s) || safeguard.test(prior+' '+text) || /\b(?:but|unless|except)\b/.test(s))) {
+        yield ['coding','conditional',undefined,'核对适用任务、本人理解或其他使用条件。','scope']
+        continue
+      }
+      if (welcome.test(s) && !/\b(?:only|examples?|maintainers?|such as|for|to (?:review|document))\b/.test(s)) {
+        yield ['coding','allow']
+        continue
+      }
+    }
     if (code.test(s) && automation.test(s) && generated.test(s) && /strongly discouraged|should (?:not|avoid)|not recommended/.test(s)) {
       yield ['coding','caution',undefined,'项目不建议某些生成方式，核对改动规模。','discouraged']
     } else if (code.test(s) && automation.test(s) && generated.test(s) &&
