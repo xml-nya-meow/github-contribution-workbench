@@ -7,6 +7,7 @@ import {rebuild} from '../evaluation/incremental/rebuild.mjs'
 import {sha} from '../evaluation/incremental/source.mjs'
 import {aggregate,leaveOneOut} from '../evaluation/incremental/summary.mjs'
 import {checkObservation} from '../evaluation/incremental/observations.mjs'
+import {experiment} from '../evaluation/incremental/study.mjs'
 import {distribute} from '../evaluation/incremental/grading.mjs'
 import {mkdtemp,mkdir,readFile,rm,writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
@@ -45,6 +46,13 @@ function mock(log,after=false,rejectFirst=false) {
     }})
   }
 }
+test('a later study is opt-in and cannot silently replace earlier samples',()=>{
+  assert.deepEqual([[],['--continued'],['--followup']].map(a=>experiment(a).roster.length),[12,6,3])
+  assert.equal(experiment(['--continued']).followup,false)
+  assert.equal(experiment(['--followup']).followup,true)
+  assert.throws(()=>experiment(['--continued','--followup']))
+  assert.throws(()=>experiment(['--followup','--codex']))
+})
 test('continued arm keeps one thread and charges late evidence to its own question',async()=>{
   const log=[]
   const run=await trial(row,'demand',load,{continued:true,host:mock(log,true)})
@@ -185,4 +193,28 @@ test('local evidence replay can produce blinded cards without disclosing the arm
   arm.issueCosts[2].from=2
   arm.issueCosts[1].reread.tokens.input_tokens--
   assert.throws(()=>checkObservation(exported,spec,gold,true),/usage total/)
+  // With the updated reader, a bad task starts a clean thread at the
+  // next issue and sends the policy as input without extracting it again.
+  const settings={continued:true,followup:true}
+  for (const method of ['full','demand']) {
+    const log=[]
+    const result=await trial(row,method,load,{...settings,host:mock(log,true,method==='demand')})
+    assert.ok(!result.failed,result.error)
+    if (method==='demand') {
+      assert.deepEqual(log.map(e=>e.thread),[1,1,2,2])
+      assert.match(log[2].prompt,/Contact us/)
+      assert.doesNotMatch(log[2].prompt,/Task 1|Historical fact/)
+      assert.equal(result.issues[1].restarted,true)
+    }
+    await writeFile(join(continued,'0-'+method+'.json'),JSON.stringify(result))
+  }
+  await assert.rejects(rebuild(folder,continued,0,spec,gold,true))
+  const fresh=await rebuild(folder,continued,0,spec,gold,true,true)
+  distribute(fresh.packet,{hash:fresh.packet.hash,result:{reviews:fresh.packet.ordered.map((_,i)=>(
+    {id:i+1,grade:'supported',gap:'none'}))}})
+  checkObservation(fresh.sample,spec,gold,true,true)
+  const totals=aggregate([fresh.sample],true).demand
+  assert.deepEqual([totals.restarts,totals.rereads,totals.receipts,totals.costs.total.calls],[1,0,2,4])
+  delete fresh.sample.demand.issueCosts[1].restarted
+  assert.throws(()=>checkObservation(fresh.sample,spec,gold,true,true))
 })

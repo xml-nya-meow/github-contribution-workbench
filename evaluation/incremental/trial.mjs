@@ -27,12 +27,14 @@ export async function reconstruct(docs,mode,stored) {
   return {...restored,mode,receipt:receipt(reader,restored.report)}
 }
 
-export async function trial(row,arm,load,{host=withCodex,reference,continued=false}={}) {
+export async function trial(row,arm,load,{host=withCodex,reference,continued=false,followup=false}={}) {
   const out={repo:row.repo,rev:row.rev,arm,model,issues:[],started:new Date().toISOString()}
   const start=now()
   try {
     if (!sequence(0,continued).includes(arm)) throw Error('Unknown arm')
     if (continued) out.continued=true
+    if (followup && !continued) throw Error('Restart comparison needs a continued reading')
+    if (followup) out.followup=true
     await host(async server=>{
       out.setupMs=now()-start
       let acquire=policyBatch(server,'demand',{shareHistory:continued})
@@ -58,6 +60,7 @@ export async function trial(row,arm,load,{host=withCodex,reference,continued=fal
           read=await acquire(snapshot,docs)
           if (i && !read.reused) current.reread=summarize(read)
           if (i && read.reused) current.from=read.from
+          if (read.restart) current.restarted=true
         }
         if (!i) {
           out.policy=arm==='reuse'?reference.policy:summarize(read)
@@ -76,7 +79,8 @@ export async function trial(row,arm,load,{host=withCodex,reference,continued=fal
         current.available=result.available
         out.issues.push(current)
         if (continued && arm==='demand' && result.report.rows.some(r=>r.rejected)) {
-          acquire=policyBatch(server,'demand',{shareHistory:true})
+          if (followup) acquire.discardQuestions()
+          else acquire=policyBatch(server,'demand',{shareHistory:true})
         }
         if (!i) out.firstMs=arm==='reuse'?out.coldMs+current.durationMs:now()-start
       }
@@ -94,4 +98,5 @@ export async function trial(row,arm,load,{host=withCodex,reference,continued=fal
     out.coldMs+out.issues.reduce((sum,r)=>sum+r.durationMs,0)+out.exitMs:out.wallMs
   return out
 }
-export const measure=(root,row,arm,reference,continued=false)=>trial(row,arm,i=>inputs(root,row,i),{reference,continued})
+export const measure=(root,row,arm,reference,continued=false,followup=false)=>
+  trial(row,arm,i=>inputs(root,row,i),{reference,continued,followup})

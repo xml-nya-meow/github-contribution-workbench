@@ -9,7 +9,7 @@ const columns=new Set(('repo fullFirst full demand reuse accounts cold first lat
   'want fit ids rejected required id selected cited citations anchored issueCosts sourceMs preparedMs durationMs '+
   'adviceMs from available reread cost model promptChars prepareMs modelMs verifyMs totalMs wallMs setupMs exitMs '+
   'policy rows action raw status path line end kind exceptionIds turns initialChars addedChars coverage additions '+
-  'sections paragraphs added chars truncated grade gap explicit initial atPolicy reason followup delivery steps remaining').split(' '))
+  'sections paragraphs added chars truncated grade gap explicit initial atPolicy reason followup delivery steps remaining restarted').split(' '))
 const fixedStrings=new Set([...dimensions,...topics,model,...('unknown allow forbid require conditional caution free conflict '+
   'applies depends exempt rule condition exception supported partial contradicted unclear none actor scope timing force '+
   'steps evidence other shape duplicate unmatched detail nonempty_unknown no_citation unavailable_id duplicate_id unintroduced_code now earlier').split(' ')])
@@ -55,7 +55,7 @@ export function checkEvidence(row,expected,files,positions,shared=false) {
 
 // Publishing is by allowlist. Free text, titles, prompts, model reasoning,
 // original passages, author names and local directories cannot enter a row.
-export function checkObservation(sample,spec,ref,continued=false) {
+export function checkObservation(sample,spec,ref,continued=false,followup=false) {
   const validate=value=>{
     if (typeof value==='string') {
       if (value!==spec.repo && !spec.files.includes(value) && !fixedStrings.has(value)) throw Error('Non-public value')
@@ -91,9 +91,11 @@ export function checkObservation(sample,spec,ref,continued=false) {
         grade(row,row.status!=='unknown')
       }
     } else assert.equal(policy,undefined)
-    let added=new Set(),calls=0,origin
+    let added=new Set(),calls=0,origin,policyCalls
     for (const [j,task] of tasks.entries()) {
       const spent=issueCosts[j]
+      const detached=followup && arm==='demand' && j>0 && tasks[j-1].some(r=>r.rejected) && !spent.reread
+      assert.equal(!!spent.restarted,detached)
       if (arm==='demand') {
         if (j===0) assert.ok(!spent.reread)
         if (!j || spent.reread) {
@@ -102,9 +104,10 @@ export function checkObservation(sample,spec,ref,continued=false) {
         } else assert.equal(spent.from,origin)
       } else assert.ok(!spent.reread && spent.from===undefined)
       if (continued && arm==='demand') {
-        if (!j || spent.reread) {
+        if (!j || spent.reread || detached) {
           added=new Set()
-          calls=(spent.reread??policy.cost).lookups
+          if (!detached) policyCalls=(spent.reread??policy.cost).lookups
+          calls=policyCalls
         }
         const {steps,remaining}=spent.delivery
         assert.equal(steps.length,spent.cost.lookups)

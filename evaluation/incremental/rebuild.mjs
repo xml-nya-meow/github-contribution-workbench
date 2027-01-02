@@ -17,7 +17,7 @@ export const arms=['full','demand','reuse']
 
 // No judgments are inferred during replay. Every saved answer is rebound to
 // the section transcript and to the original issue-specific evidence set.
-export async function rebuild(root,folder,i,spec=roster[i],ref=reference[i],continued=false) {
+export async function rebuild(root,folder,i,spec=roster[i],ref=reference[i],continued=false,followup=false) {
   assert.equal(spec.repo,ref.repo)
   const cases=await Promise.all(spec.issues.map((_,j)=>inputs(root,spec,j)))
   const docs=cases[0].docs,index=await indexGuides(docs)
@@ -26,6 +26,7 @@ export async function rebuild(root,folder,i,spec=roster[i],ref=reference[i],cont
   for (const arm of methods) {
     const run=runs[arm]=await readJson(resolve(folder,i+'-'+arm+'.json'))
     assert.equal(!!run.continued,continued)
+    assert.equal(!!run.followup,followup)
     assert.equal(run.arm,arm)
     assert.equal(run.repo,spec.repo)
     assert.equal(run.rev,spec.rev)
@@ -51,13 +52,16 @@ export async function rebuild(root,folder,i,spec=roster[i],ref=reference[i],cont
       if (issue.reread) current=await reconstruct(docs,mode,issue.reread)
       if (issue.from!=null) assert.ok(spec.issues.slice(0,j).some(q=>q.number===issue.from))
       const shared=continued && arm==='demand'
-      if (shared && (!j || issue.reread)) {
+      const detached=followup && shared && j>0 && run.issues[j-1].rows.some(r=>r.rejected) && !issue.reread
+      assert.equal(!!issue.restarted,detached)
+      if (shared && (!j || issue.reread || detached)) {
         transcript=await sectionReader(docs,mode)
         assert.ok(transcript.tool)
         for (const {sections,paragraphs} of current.steps) transcript.read({sections,paragraphs})
         assert.equal((await transcript.packet()).snapshot,current.packet.snapshot)
       }
-      const q=issueQuestion(cases[j].snapshot,current,arm==='full'||shared,transcript?.lookupsLeft())
+      const reading=detached?{...current,restart:{outline:transcript.outline()}}:current
+      const q=issueQuestion(cases[j].snapshot,reading,arm==='full'||shared,transcript?.lookupsLeft())
       let delivery
       if (continued) assert.equal(q.prompt.length,issue.cost.promptChars)
       if (shared) {
@@ -88,7 +92,8 @@ export async function rebuild(root,folder,i,spec=roster[i],ref=reference[i],cont
       scored.tasks.push(rows)
       scored.issueCosts.push({number:issue.number,sourceMs:issue.sourceMs,preparedMs:issue.preparedMs,
         durationMs:issue.durationMs,adviceMs:issue.adviceMs,from:issue.from,available:issue.available.length,
-        reread:issue.reread?.cost,cost:issue.cost,...(delivery?{delivery}:{})})
+        reread:issue.reread?.cost,cost:issue.cost,...(delivery?{delivery}:{}),
+        ...(detached?{restarted:true}:{})})
       for (const {topic,fit,detail,ids} of issue.rows) {
         if (fit==='unknown') continue
         const target=rows.find(r=>r.topic===topic)

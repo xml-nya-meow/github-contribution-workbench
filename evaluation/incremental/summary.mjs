@@ -70,6 +70,7 @@ function article(samples,arm,previous) {
       samples.reduce((n,s)=>n+rowCosts(s,arm)[key],0))),
     paired:by(windows,key=>pairedCosts(samples.map(s=>[s.full.accounts[key],s[arm].accounts[key]]))),
     receipts:samples.flatMap(s=>s[arm].issueCosts).filter(c=>c.from!=null).length,
+    restarts:samples.flatMap(s=>s[arm].issueCosts).filter(c=>c.restarted).length,
     rereads:samples.flatMap(s=>s[arm].issueCosts).filter(c=>c.reread).length
   }
 }

@@ -48,11 +48,11 @@ export function inspect(spec,ref,sample,key,topic) {
   return out.join('\n')
 }
 if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
-  const {args:[repo,key,topic],roster,reference,path,continued}=await reviewStudy()
+  const {args:[repo,key,topic],roster,reference,path,continued,followup}=await reviewStudy()
   const i=roster.findIndex(s=>s.repo===repo)
   if (i<0 || !key) throw Error('Pass owner/project and either ACTION or ISSUE_NUMBER TOPIC')
   const lines=await readFile(new URL('observations.jsonl',path),'utf8')
   const sample=JSON.parse(lines.trim().split(/\r?\n/)[i])
-  checkObservation(sample,roster[i],reference[i],continued)
+  checkObservation(sample,roster[i],reference[i],continued,followup)
   console.log(inspect(roster[i],reference[i],sample,key,topic))
 }
