@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {prepare,verify} from '../extension/core/semantic.mjs'
-import {audit,reviewResults} from '../extension/core/support.mjs'
+import {audit,reviewResults,reviewRequest} from '../extension/core/support.mjs'
+import {sectionReader} from '../extension/core/sections.mjs'
 import {makeReading} from '../extension/core/demand.mjs'
 
 const docs=[{repo:'org/demo',rev:'d'.repeat(40),path:'guide.md',
@@ -10,6 +11,31 @@ const packet=await prepare(docs,[[1]])
 const result={snapshot:packet.snapshot,findings:[{action:'access',status:'allow',condition:'任何人都可提交',
   evidence:[{file:1,quote:'Questions and comments are welcome.'}]}]}
 const report=verify(packet,result)
+test('overlapping audit windows send each numbered source line once and keep claim-specific exceptions',async()=>{
+  const long='A'.repeat(890)
+  const files=[{...docs[0],text:['# Gate','Ask first.','','Except typos.','<!-- untrusted\r\nhidden -->','',long].join('\r\n')},
+    {...docs[0],path:'other.md',text:'Obtain human review.'}]
+  const reader=await sectionReader(files)
+  const findings=['discussion','claim','access'].map(action=>({
+    action,status:'conditional',rule:'先沟通',when:'修改前',ids:[2,4],exceptions:[{text:'错字',ids:[3]}]
+  }))
+  findings.push({action:'review',status:'require',rule:'须人工审查',when:'',ids:[5],exceptions:[]})
+  const {report}=await reader.finish({snapshot:reader.start.snapshot,findings})
+  const prompt=reviewRequest(files,report)
+  const data=JSON.parse(prompt.split('\n').at(-1))
+  assert.equal(prompt.split('Ask first.').length,2)
+  assert.equal(prompt.split('Except typos.').length,2)
+  assert.doesNotMatch(JSON.stringify(data.sources),/hidden|untrusted/)
+  assert.equal(data.passages.length,4)
+  assert.equal(data.sources.length,2)
+  assert.deepEqual(data.sources[0].rows.at(-1),[8,long])
+  assert.deepEqual(data.sources[1].rows,[[1,'Obtain human review.']])
+  assert.deepEqual(data.findings[0].exceptions,[{text:'错字',ids:[3]}])
+  assert.deepEqual(data.findings[3].ids,[5])
+  assert.throws(()=>reviewRequest([{...files[0],text:files[0].text.replace('Ask','Wait')},files[1]],report),/Changed/)
+  report.accepted[3].evidence[0].id=2
+  assert.throws(()=>reviewRequest(files,report),/Ambiguous/)
+})
 test('audit uses rematerialized paragraphs, gates and exceptions',async()=>{
   const source=[{...docs[0],text:'Ask before submitting.\n\nExcept typos.'}]
   const current=await makeReading(source)
