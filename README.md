@@ -24,7 +24,7 @@ The panel makes no comments, claims, pushes or model calls. It suggests whether 
 
 ## Read the rules with Codex
 
-Full text is the default. The [previous ten-project comparison](evaluation/numbered/README.md) tested a different strategy that resent the entire guide after a request. Those projects now serve as regression cases.
+**Full text is the default.** In a [paired study of 12 new projects and 36 real issues](evaluation/incremental/README.md), reading on demand and using separate issue excerpts cut cumulative input by 52.6% over three issues. Uncached input rose 37.4% and total time rose 2.5%. More issue judgments had complete support overall, but the four projects that actually shortened the first reading lost key conditions. Check permissions, timing and exceptions against the source.
 
 Open **用已有 Codex 核对规则** after a check. Preview the public guides, copy them to a fresh read-only Codex conversation and paste the JSON back. Select **核对段落与版本**. Codex supplies paragraph numbers. The panel reconstructs the pinned text and links locally. Check the actor, timing, prerequisites and independently cited exceptions in context. Located findings remain separate from the task recommendation. An unchanged recheck can revalidate a previous reading in memory without a new model call. This preserves previous mistakes too.
 
@@ -40,6 +40,7 @@ node scripts/semantic.mjs https://github.com/tj/commander.js --codex
 node scripts/semantic.mjs https://github.com/tj/commander.js --codex --audit
 node scripts/semantic.mjs https://github.com/tj/commander.js --demand --codex
 node scripts/issues.mjs --codex --full https://github.com/tj/commander.js/issues/2726 https://github.com/tj/commander.js/issues/2722
+node scripts/issues.mjs --codex --full --advise --share-history https://github.com/tj/commander.js/issues/2726 https://github.com/tj/commander.js/issues/2722
 ```
 
 The first command previews the prompt. For manual verification, pipe the JSON answer to the same command with `--verify`. If the model requests evidence, pass a JSON array of its requests in order, appending the final answer when available. Paste each `nextPrompt` into the original chat. The command fetches fresh sources on every verification. Automated `--demand` (alias `--compact`) handles these exchanges within one turn. One turn can involve multiple model requests. For more than 90,000 source characters, choose `--full` or `--demand` explicitly.
