@@ -1,0 +1,9 @@
+# Selection and interpretation
+
+This is a purposive English-language sample of public systems, networking, web and developer projects from six distinct GitHub owners. I screened contribution guides via GitHub file search and direct lookups, selected four with visible AI guidance and two workflow controls, and included a short guide and five sets over 12,000 characters. The sample favors visible, detailed rules. It cannot estimate policy prevalence or performance across GitHub.
+
+I resolved the default branch of each guide through GitHub and retrieved the listed files from raw.githubusercontent.com at that branch's pinned commit. Five sets use the root guide alone. The sixth includes linked in-repository AI and PR guides. The unit is the listed document set. Results exclude unlisted pages, hidden comments, issue state and enforcement history. Public source bytes remain separate from the labels.
+
+I considered all thirteen actions per project before viewing any predictions. An omitted action is unknown within the listed texts. Each annotation points to one primary 1-based source line. Nearby and complementary clauses inform the note. Specific code requirements govern over a general welcome. A conditional label captures scoped triggers and exceptions. Notes distinguish scoped advice from obligations. Human authorship does not by itself establish a rule for the mechanism used to submit a message. A reviewer assignment does not assign an issue to a contributor. The AI review category concerns personal verification of generated output.
+
+One independent model reader produced these labels. Ambiguous language still warrants human adjudication. The sets have limited coverage of issue ownership and explicit conflicts, and the AI subset was deliberately enriched. Keep these snapshots and judgments unchanged when comparing methods.
