@@ -1,9 +1,10 @@
 import {scan} from './core/scan.mjs'
 import {parseTarget} from './core/target.mjs'
+import {policyMemo} from './core/memo.mjs'
 import {render} from './view.mjs'
 
 const $=id=>document.getElementById(id)
-const cache=new Map(), history=new Map()
+const cache=new Map(), history=new Map(), readings=policyMemo()
 const labels={issue:'ISSUE',pull:'PULL REQUEST',repo:'REPOSITORY'}
 let current='', sequence=0, controller, lastTab, query=0
 const key=()=>current+' '+$('scope').value.trim()
@@ -84,12 +85,7 @@ $('target').onsubmit=async e=>{
     const previous=history.get(k)
     history.delete(k)
     if (history.size>=8) history.delete(history.keys().next().value)
-    const prior=previous?.latest
-    const sameBase=prior?.profile.complete && result.profile.complete &&
-      prior.profile.rev===result.profile.rev && prior.project.branch===result.project.branch &&
-      prior.work?.base?.ref===result.work?.base?.ref && prior.work?.base?.sha===result.work?.base?.sha
-    history.set(k,{start:previous?.start||result,latest:result,goal:previous?.goal,sources,
-      previousReading:sameBase?previous?.previousReading:undefined})
+    history.set(k,{start:previous?.start||result,latest:result,goal:previous?.goal,sources,readings})
     show()
   } catch(error) {
     if (sequence!==id) return

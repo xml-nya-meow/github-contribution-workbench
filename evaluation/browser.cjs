@@ -68,6 +68,7 @@ function fakeGitHub() {
       return Response.json({full_name:'demo/project',private:false,default_branch:'main'})
     }
     if (p.endsWith('/issues/4')) return Response.json({...item,assignees:window.round ? [{login:'someone'}] : []})
+    if (p.endsWith('/issues/5')) return Response.json({...item,number:5,title:'Different work',body:'',labels:['docs'],state:'closed'})
     if (p.endsWith('/pulls/8')) return Response.json({...item,number:8,base:window.round===4 ?
       {ref:'release/1',sha:'d'.repeat(40)} : {ref:'main',sha:'c'.repeat(40)}})
     if (p.endsWith('/timeline')) return Response.json([])
@@ -168,10 +169,33 @@ async function test(ctx) {
   await until(()=>!document.querySelectorAll('#semantic button')[3].hidden)
   await evaluate(()=>document.querySelectorAll('#semantic button')[3].click())
   assert.match(await evaluate(()=>document.querySelector('#semantic section').innerText),/重新定位上次引文/)
+  assert.match(await evaluate(()=>document.querySelector('#semantic section').innerText),/上次另有 1 项未通过/)
   assert.match(await evaluate(()=>document.querySelector('#semantic section').innerText),/已定位 1 项 · 未通过 0 项/)
   assert.match(await evaluate(()=>document.querySelector('.hero').className),/ask/)
   assert.match(await evaluate(()=>document.body.innerText),/与起始快照相比/)
   assert.equal(await evaluate(()=>document.querySelector('#result input').value),'Confirm the goal')
+  await evaluate(()=>{
+    const snapshot=document.querySelector('#semantic textarea').value.match(/Snapshot ([0-9a-f]+)\./)[1]
+    document.querySelectorAll('#semantic textarea')[1].value=JSON.stringify({snapshot,findings:[
+      {action:'posting',status:'forbid',rule:'禁止代理发言',when:'',ids:[1],exceptions:[]}
+    ]})
+    document.querySelectorAll('#semantic button')[2].click()
+  })
+  await until(()=>document.querySelector('#semantic section').textContent.includes('禁止代理发言'))
+  await page.goto('https://github.com/demo/project/issues/5')
+  await until(()=>document.querySelector('#type').textContent.includes('#5'))
+  await evaluate(()=>{document.querySelector('#scope').value='src';document.querySelector('#run').click()})
+  await until(()=>document.querySelector('.hero.hold'))
+  assert.equal(await evaluate(()=>document.querySelector('#result input').value),'')
+  assert.doesNotMatch(await evaluate(()=>document.querySelector('#result').innerText),/someone|Untrusted title|Confirm the goal/)
+  await evaluate(()=>{document.querySelector('#semantic').open=true})
+  await until(()=>document.querySelectorAll('#semantic button')[3]?.textContent.includes('复用同仓规则 · 来自 #4'))
+  await evaluate(()=>document.querySelectorAll('#semantic button')[3].click())
+  await until(()=>document.querySelector('#semantic section').textContent.includes('禁止代理发言'))
+  assert.match(await evaluate(()=>document.querySelector('#result').innerText),/Different work/)
+  assert.ok(await evaluate(()=>!!document.querySelector('.hero.hold')))
+  await page.goto('https://github.com/demo/project/issues/4')
+  await until(()=>document.querySelector('#type').textContent.includes('#4'))
   await evaluate(()=>{window.round=2;document.querySelector('#run').click()})
   await until(()=>document.querySelector('#status').textContent.includes('旧结果'))
   assert.ok(await evaluate(()=>!!document.querySelector('.hero.ask')))

@@ -1,7 +1,7 @@
 import {decide,choices,changes,brief,displayEffect} from './core/decision.mjs'
 import {actions} from './core/policy.mjs'
 import {sectionReader} from './core/sections.mjs'
-import {acceptReply,receipt,restore} from './core/transcript.mjs'
+import {acceptReply,receipt} from './core/transcript.mjs'
 import {nearby} from './core/support.mjs'
 
 const states = {open:'开放',closed:'已关闭',merged:'已合并'}
@@ -177,7 +177,8 @@ function reviewPanel(entry) {
   reuse.hidden=true
   const results=el('section')
   results.setAttribute('aria-live','polite')
-  let reader,packet,mode='full'
+  const {latest,readings}=entry
+  let reader,packet,mode=readings.preferred(latest)??'full'
   async function build() {
     packet=null
     reuse.hidden=true
@@ -188,7 +189,10 @@ function reviewPanel(entry) {
     try {
       reader=await sectionReader(entry.sources,mode,{interactive:true})
       packet=reader.start
-      reuse.hidden=packet.snapshot!==entry.previousReading?.initial
+      const prior=readings.match(latest,reader)
+      reuse.hidden=!prior
+      reuse.textContent=prior && prior.from!==latest.target.number ?
+        '复用同仓规则 · 来自 #'+prior.from : '重新定位上次引文'
       prompt.value=packet.prompt
       status.textContent='提供 '+packet.byId.size+' 段 · '+packet.included+' / '+packet.total+' 行正文 · '+prompt.value.length+' 字符'+
         (packet.included<packet.total?' · 按需阅读可能漏掉限制和例外':' · 已读文件全文')
@@ -208,7 +212,10 @@ function reviewPanel(entry) {
     check.disabled=toggle.disabled=reuse.disabled=answer.disabled=true
     results.replaceChildren()
     try {
-      const reply=previous?await restore(reader,entry.previousReading):await acceptReply(reader,JSON.parse(answer.value))
+      // Keep prior supplemental passages out of any new manual conversation.
+      const reply=previous
+        ? await readings.reuse(latest,await sectionReader(entry.sources,mode,{interactive:true}))
+        : await acceptReply(reader,JSON.parse(answer.value))
       const {report}=reply
       packet=reply.packet
       reuse.hidden=true
@@ -222,10 +229,13 @@ function reviewPanel(entry) {
       }
       if (previous) {
         answer.value=''
-        results.append(el('p','已重新定位上次引文。沿用原有判断及其局限，未再次调用模型。请另看最新任务状态。','warn'))
+        const origin=reply.from!==latest.target.number?'来自 #'+reply.from+' 的规则已按本次来源重新定位。':'已重新定位上次引文。'
+        results.append(el('p',origin+'沿用原有判断及其局限，未再次调用模型。请按当前任务核对条件和例外。','warn'))
+        if (reply.rejected) results.append(el('p','上次另有 '+reply.rejected+' 项未通过，未沿用。','warn'))
+        status.textContent='复用的阅读范围 · '+packet.included+' / '+packet.total+' 行正文'
       } else {
         const located=receipt(reader,report)
-        if (located) entry.previousReading=located
+        if (located && !readings.remember(latest,located)) results.append(el('p','来源或任务未核齐，未保存供复用。','warn'))
       }
       results.append(el('p','已定位 '+report.accepted.length+' 项 · 未通过 '+report.rejected.length+' 项','meta'),
         el('p','以下是模型判断。原句可定位，仍需核实语义、范围与例外。结果不会覆盖上方建议。','warn'))
