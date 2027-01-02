@@ -14,7 +14,7 @@ export async function indexGuides(docs) {
   const rows=[]
   const files=originals.map(({lines,...file},i)=>{
     const visible=lines.join('\n').replace(/<!--[\s\S]*?(?:-->|$)/g,x=>x.replace(/[^\n]/g,' ')).split('\n')
-    let section=0,fence='',block,introduction
+    let section=0,fence='',block,introduction,continuation
     for (let j=0;j<visible.length;j++) {
       const raw=visible[j],text=raw.trim()
       if (!text) {block=null;continue}
@@ -27,7 +27,11 @@ export async function indexGuides(docs) {
         if (!fence) {
           fence=mark
           const last=rows.at(-1)
-          introduction=last?.file===i+1 && !last.code && !last.heading ? last.id : undefined
+          // Adjacent examples often illustrate the same instruction. A
+          // closing fence and blank lines do not introduce a new rule.
+          continuation=last?.file===i+1 && last.code
+          if (last?.file!==i+1 || last.heading) introduction=undefined
+          else if (!last.code) introduction=last.id
         }
         else if (mark.startsWith(fence)) fence=''
       }
@@ -38,7 +42,10 @@ export async function indexGuides(docs) {
         const id=rows.length+1
         if (title) section=id
         block={id,file:i+1,line:j+1,end:j+1,text:raw,heading:!!title,section,code}
-        if (code && !mark && introduction) block.contextFor=introduction
+        if (code && !mark && introduction) {
+          block.contextFor=introduction
+          if (continuation) block.continuation=true
+        }
         rows.push(block)
       } else {
         block.text+='\n'+raw

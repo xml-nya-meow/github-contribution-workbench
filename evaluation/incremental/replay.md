@@ -56,6 +56,9 @@ node evaluation/semantic/fetch.mjs ../previous --numbered
 node evaluation/incremental/regression.mjs ../previous
 node evaluation/incremental/probe.mjs ../previous
 node evaluation/incremental/probe.mjs ../previous --codex
+node evaluation/incremental/replay-probes.mjs ../previous
 ```
+
+The last command checks the recorded follow-up citations without calling Codex. It reconstructs the delivery steps and checks that the paragraph IDs resolve. It cannot regrade meaning.
 
 The optional [audit control](audit-control.mjs) also requires locally retained full answers from the [earlier numbered experiment](../numbered/README.md) and trusted workbench source at revision `445b6e1`. The control imports code from that trusted export. Never point it at an external project's files. Earlier raw answers are excluded from this repository. A fresh set of answers would be a separate experiment.

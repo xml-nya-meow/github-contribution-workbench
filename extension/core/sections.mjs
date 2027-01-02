@@ -33,7 +33,9 @@ export function selectInitial(index) {
   // Keep short blocks with the prose. Do not execute their contents.
   const budgets=new Map()
   for (const p of index.rows) {
-    if (!p.contextFor || !seen.has(p.contextFor)) continue
+    // Automatically include the first example only. Further examples
+    // can share that introduction when requested by ID or by heading.
+    if (!p.contextFor || p.continuation || !seen.has(p.contextFor)) continue
     const used=(budgets.get(p.contextFor)??0)+p.text.length
     budgets.set(p.contextFor,used)
     if (used<=1200) seen.add(p.id)
