@@ -1,0 +1,2883 @@
+[
+  {
+    "repo": "nunit/nunit",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "primary": 38,
+        "note": "AI-assisted coding is permitted under human direction. Keep context and changes small and focused, understand the objective, review generated code as a draft, and submit only work you can explain, debug and maintain. Explicitly steer generated tests toward the underlying problem. Avoid substantial AI rewrites or broad refactoring without prior maintainer discussion. Beginner-labelled work has additional learning-oriented guidance.",
+        "rules": [
+          38,
+          31
+        ],
+        "conditions": [
+          39,
+          41,
+          42,
+          88
+        ],
+        "exceptions": [
+          43
+        ]
+      },
+      {
+        "key": "prose",
+        "status": "conditional",
+        "primary": 44,
+        "note": "AI assistance with language polishing is encouraged. Contributors remain responsible for public content and must verify AI-supplied technical details before including them in issues or PRs. This is not unrestricted permission to delegate drafting or submission.",
+        "rules": [
+          44,
+          33
+        ],
+        "conditions": [
+          31
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "description",
+        "status": "conditional",
+        "primary": 44,
+        "note": "AI assistance with wording is encouraged, but contributors must verify technical details before including them in PR text and retain responsibility for the submission. No separate unrestricted permission to generate entire PR descriptions is stated.",
+        "rules": [
+          44,
+          33
+        ],
+        "conditions": [
+          31
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "posting",
+        "status": "conditional",
+        "primary": 31,
+        "note": "Fully autonomous generation and delivery without genuine human review and ownership are rejected. An agent must pass the scoped build and tests before pushing or opening a PR. Failed checks must be fixed and rerun.",
+        "rules": [
+          31,
+          114
+        ],
+        "conditions": [
+          107,
+          110,
+          113,
+          115
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "primary": 31,
+        "note": "Humans must own, understand, review and validate submitted work, including AI output. Carefully inspect generated code as a draft. Be able to explain, debug and maintain it. Check AI-written documentation personally and verify technical assertions before using them in comments, documentation, issues or PRs. Direct generated tests toward the original problem. AI self-review is encouraged but does not replace human judgment.",
+        "rules": [
+          31,
+          41
+        ],
+        "conditions": [
+          38,
+          39,
+          40,
+          42,
+          44
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "assignment",
+        "status": "conditional",
+        "primary": 86,
+        "note": "Before coding a bug fix or feature, obtain maintainer confirmation to proceed or request assignment. The assignment route requires asking, not expressly waiting for completed assignment. Maintainer confirmation is an alternative.",
+        "rules": [
+          86
+        ],
+        "conditions": [
+          85
+        ],
+        "exceptions": [
+          86
+        ]
+      },
+      {
+        "key": "claim",
+        "status": "caution",
+        "primary": 89,
+        "note": "For bug or feature work, announcing on the issue that you are working on it is recommended, not a mandatory separate claim before a PR. Notify others if you stop. The separate pre-coding confirmation or assignment-request process still applies.",
+        "rules": [
+          89
+        ],
+        "conditions": [
+          86
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "primary": 85,
+        "note": "For framework bugs and features, outline the proposed solution in the issue and discuss it with a maintainer. Before coding, obtain maintainer confirmation or request assignment. Separately, avoid substantial AI rewrites or broad refactors unless first discussed with a maintainer. Documentation-repository changes can proceed without an issue and discussion there is optional.",
+        "rules": [
+          85,
+          86
+        ],
+        "conditions": [
+          84
+        ],
+        "exceptions": [
+          43,
+          80,
+          86
+        ]
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "primary": 87,
+        "note": "Framework fixes and features need unit tests targeting the problem. Explicitly steer generated tests. Build locally before submission. The guide offers build and test options. Agents have a separate Release build and test gate before push or PR.",
+        "rules": [
+          87,
+          91
+        ],
+        "conditions": [
+          39,
+          94,
+          107,
+          110,
+          113,
+          114
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "primary": 84,
+        "note": "Outside framework fixes and features need a prior issue and maintainer discussion. Obtain clearance or request assignment before coding. Contributions must be original with the necessary rights. The documentation repository waives the initial issue.",
+        "rules": [
+          84
+        ],
+        "conditions": [
+          15,
+          85,
+          86,
+          103,
+          104
+        ],
+        "exceptions": [
+          80
+        ]
+      },
+      {
+        "key": "label",
+        "status": "caution",
+        "primary": 88,
+        "note": "On beginner-labelled issues, AI is encouraged for understanding the problem or code, but contributors are discouraged from letting it perform the work for them. This is learning-oriented guidance, not a blanket prohibition on AI assistance.",
+        "rules": [
+          88
+        ],
+        "conditions": [
+          88
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "issueLink",
+        "status": "require",
+        "primary": 84,
+        "note": "Framework bug and feature PRs must reference an existing issue. External submissions in those categories are not accepted without an issue first. Documentation-repository changes are explicitly exempt from the prior-issue requirement.",
+        "rules": [
+          84
+        ],
+        "conditions": [
+          83
+        ],
+        "exceptions": [
+          80
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "number": 5690,
+        "discussion": {
+          "fit": "applies",
+          "note": "The reported performance regression is a framework bug fix. See discussion, assignment and claim. No personal clearance is established.",
+          "ids": [
+            85,
+            86,
+            89
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review for AI-assisted regression work. No beginner label is shown, and a minimal fix does not itself indicate a broad rewrite.",
+          "ids": [
+            31,
+            38,
+            39,
+            41,
+            42,
+            43
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. Include unit coverage for the dictionary performance regression itself and build locally before submission.",
+          "ids": [
+            87,
+            91,
+            94
+          ]
+        }
+      },
+      {
+        "number": 5691,
+        "discussion": {
+          "fit": "applies",
+          "note": "If reopened, this enhancement follows discussion, assignment and claim. No personal clearance is established.",
+          "ids": [
+            85,
+            86,
+            89
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review for AI-assisted numeric-type support. No beginner label or broad rewrite is indicated.",
+          "ids": [
+            31,
+            38,
+            39,
+            41,
+            42,
+            43
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "If reopened, see tests. Include unit coverage for the requested numeric-type behavior and build locally before submission.",
+          "ids": [
+            87,
+            91,
+            94
+          ]
+        }
+      },
+      {
+        "number": 5650,
+        "discussion": {
+          "fit": "applies",
+          "note": "The configurable behavior is a framework enhancement. See discussion, assignment and claim. Neither approval nor an assignment request is established.",
+          "ids": [
+            85,
+            86,
+            89
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review for AI-assisted configuration changes. The labels do not trigger beginner guidance. A minimal patch does not establish a broad refactor.",
+          "ids": [
+            31,
+            38,
+            39,
+            41,
+            42,
+            43
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. Include unit coverage for configurable dependency-failure behavior and build locally before submission.",
+          "ids": [
+            87,
+            91,
+            94
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "repo": "Leaflet/Leaflet",
+    "checks": [
+      {
+        "key": "review",
+        "status": "require",
+        "primary": 33,
+        "note": "Contributors remain personally accountable for submissions regardless of the tools used, including AI. They must understand and test the change and be able to explain it.",
+        "rules": [
+          33
+        ],
+        "conditions": [
+          33
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "primary": 29,
+        "note": "Before developing a new feature or option, contributors must check for existing issue discussion and file an issue if none exists. No separate approval or personal participation requirement is stated.",
+        "rules": [
+          29
+        ],
+        "conditions": [
+          29
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "primary": 33,
+        "note": "Submit work that has been tested and can be explained. For source edits, lint, fix errors and type-check before committing. The staged lint hook can be skipped. Source tests run in real browsers via npm test without a build. Other test modes are options.",
+        "rules": [
+          33,
+          44
+        ],
+        "conditions": [
+          53,
+          55,
+          57
+        ],
+        "exceptions": [
+          44
+        ]
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "primary": 31,
+        "note": "New contributors may have at most one open PR at a time. Third-party patches are welcomed, but this submission limit applies to newcomers. Criteria for merging fixes are separate from eligibility to submit.",
+        "rules": [
+          31
+        ],
+        "conditions": [
+          11
+        ],
+        "exceptions": []
+      }
+    ],
+    "tasks": [
+      {
+        "number": 10535,
+        "discussion": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See review for accountability when using AI suggestions. No specific AI coding permission or restriction is established.",
+          "ids": [
+            33
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests for the general submission duty. Whether the source-specific precommit checks apply depends on the workflow fix. The local website preview procedure is available but is not a mandatory test.",
+          "ids": [
+            33,
+            44
+          ]
+        }
+      },
+      {
+        "number": 10526,
+        "discussion": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See review. The documentation scope does not remove accountability for AI-assisted changes.",
+          "ids": [
+            33
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests for the general submission duty. The API reference contents are configured separately from source comments, so source-specific checks depend on the patch. Website preview is optional.",
+          "ids": [
+            33,
+            44
+          ]
+        }
+      },
+      {
+        "number": 10655,
+        "discussion": {
+          "fit": "applies",
+          "note": "The feature label triggers discussion. Check the existing issue for prior discussion before development. A separate new issue is required only if the proposed feature has not been discussed.",
+          "ids": [
+            29
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See review for human responsibility for any AI-assisted implementation. The feature and accessibility labels establish no additional AI rule.",
+          "ids": [
+            33
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests for submission testing and the precommit checks for source changes. The feature label does not itself require a particular browser matrix or the agent-specific API documentation check.",
+          "ids": [
+            33,
+            44,
+            53,
+            55
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "repo": "NixOS/nix",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "primary": 49,
+        "note": "Nontrivial AI-generated code, including edited or partial output, is subject to human accountability, pre-submission review and disclosure. Code comments and other human communication must remain human-authored. Easy issues receive no relaxation. Routine reviewed editing and boilerplate completion, standard community automation and certain indirect uses are exempt. Significant indirect technical influence still carries accountability and an expectation of disclosure. Drafts have limited review relief only.",
+        "rules": [
+          49,
+          53
+        ],
+        "conditions": [
+          50,
+          54,
+          56,
+          59,
+          61,
+          62
+        ],
+        "exceptions": [
+          66,
+          67,
+          68,
+          70
+        ]
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "primary": 50,
+        "note": "Contributors must write their own public discussion, including issue text, comments and subsequent responses. The policy covers development discussions across the specified project venues. Editing generated prose does not generally remove it from scope. Routine editing, spelling and grammar assistance and short rote completions are exempt. Machine translation of comments has limited relief, not permission to generate the original. Responsibility and disclosure remain, and supplying the original is recommended.",
+        "rules": [
+          50
+        ],
+        "conditions": [
+          49,
+          53,
+          58
+        ],
+        "exceptions": [
+          66,
+          69
+        ]
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "primary": 50,
+        "note": "PR descriptions must be human-authored, including when generated drafts would subsequently be edited. Routine editing, grammar assistance and short boilerplate completions are exempt. Translation of human-written descriptions has limited relief from understanding the translation. Confidence in the original, responsibility and disclosure remain, and including the original is recommended. Draft PR status does not waive authorship.",
+        "rules": [
+          50
+        ],
+        "conditions": [
+          49,
+          53
+        ],
+        "exceptions": [
+          66,
+          69
+        ]
+      },
+      {
+        "key": "posting",
+        "status": "conditional",
+        "primary": 59,
+        "note": "Automated submissions without human review or intervention are prohibited except for standard community automation. A responsible human must review contributions before submission. Even easy changes require supervision. Follow-up comments and reviews independently face the policy, and contributors must not merely relay automated responses. Clearly unfinished submissions still require some review. Human-authorship rules remain applicable to communications.",
+        "rules": [
+          59
+        ],
+        "conditions": [
+          49,
+          50,
+          58
+        ],
+        "exceptions": [
+          67,
+          70
+        ]
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "primary": 61,
+        "note": "Disclose covered nontrivial automation within each contribution, including edited output and separate follow-up comments or reviews. For LLM-assisted commits use the dedicated assistance trailer naming the tool and primary model and version. An unreleased model may be identified as unspecified. A coauthor trailer is insufficient. Other contributions and tools may use any adequate disclosure. Routine reviewed editing and rote completion, standard community automation and indirect use without substantial incorporated output are exempt, though significant indirect technical influence should be disclosed where relevant. Translation and draft status do not waive disclosure.",
+        "rules": [
+          61,
+          62
+        ],
+        "conditions": [
+          49,
+          53,
+          58,
+          63,
+          69
+        ],
+        "exceptions": [
+          62,
+          66,
+          67,
+          68
+        ]
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "primary": 56,
+        "note": "A responsible human must review each contribution before submission, reasonably understand it, expect it to be correct and establish confidence in automated output. For inclusion, ensure suitable licensing, attribution and copyright compatibility. Follow-up discussion requires independent review and informed responses. Easy changes are included. Routine editing relief requires review and understanding. Standard community automation is exempt. Indirect tooling without substantial incorporated output is outside scope, but significant influence retains accountability. Translation relief concerns understanding the translation only. Clearly unfinished work may receive partial review initially if full compliance is expected by readiness. Some review is mandatory.",
+        "rules": [
+          56,
+          49
+        ],
+        "conditions": [
+          53,
+          57,
+          58,
+          59
+        ],
+        "exceptions": [
+          66,
+          67,
+          68,
+          69,
+          70
+        ]
+      },
+      {
+        "key": "claim",
+        "status": "caution",
+        "primary": 12,
+        "note": "Search for related issues before working. Announcing an intention to work on a relevant issue is suggested as potentially helpful, not required as a reservation or assignment.",
+        "rules": [
+          12
+        ],
+        "conditions": [
+          12
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "primary": 15,
+        "note": "For far-reaching changes, investigate obstacles and design consequences and coordinate with maintainers before spending substantial coding time. If no related issue exists and acceptance is uncertain, open one. Search existing issues and PRs first. Notifying an issue of intended work is optional. First-time contributors are strongly advised to favor narrow fixes over new features, not required to obtain approval for every change.",
+        "rules": [
+          15,
+          16
+        ],
+        "conditions": [
+          12,
+          17
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "tests",
+        "status": "caution",
+        "primary": 38,
+        "note": "Contributors are directed to consult the manual for build and test information before making changes. The suggested PR checklist recommends functional, unit and integration tests as appropriate. It does not specify a mandatory command, universal test run or passing result before submission.",
+        "rules": [
+          38
+        ],
+        "conditions": [
+          18,
+          36,
+          39,
+          40,
+          41
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "primary": 21,
+        "note": "A PR workflow explicitly invites external changes. Narrow fixes are recommended for first contributors. Particular issue labels receive prioritized review without excluding other proposals.",
+        "rules": [
+          21
+        ],
+        "conditions": [
+          13,
+          14
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "label",
+        "status": "require",
+        "primary": 54,
+        "note": "Beginner-labeled and otherwise apparently easy issues have the same automation standards as other work. Even trivial changes require a responsible human. There is no special permission for unsupervised agents or separate beginner-only AI ban. Ordinary automation exemptions remain applicable.",
+        "rules": [
+          54
+        ],
+        "conditions": [
+          49
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "issueLink",
+        "status": "require",
+        "primary": 23,
+        "note": "When creating a PR, link related existing issues. If it resolves any issues, identify each in the description using the issue-closing syntax so merging closes them automatically. This is distinct from opening a new issue.",
+        "rules": [
+          23
+        ],
+        "conditions": [
+          21
+        ],
+        "exceptions": []
+      }
+    ],
+    "tasks": [
+      {
+        "number": 17078,
+        "discussion": {
+          "fit": "applies",
+          "note": "See claim and discussion. The existing feature issue makes a new filing unnecessary. The feature advice matters if the contributor is new. Whether separating rendering from evaluation is far-reaching enough for advance coordination depends on the patch.",
+          "ids": [
+            12,
+            15,
+            16,
+            17
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding, review and disclosure. A rendering implementation is subject to the ordinary AI rules. Any accompanying documentation or code comments must be human-authored. No beginner label is shown.",
+          "ids": [
+            49,
+            50,
+            53,
+            54,
+            56,
+            59,
+            61,
+            62,
+            66,
+            67,
+            68,
+            70
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. Select appropriate coverage for the rendering and evaluation change. No feature-specific test mandate is stated.",
+          "ids": [
+            18,
+            38,
+            39,
+            40,
+            41
+          ]
+        }
+      },
+      {
+        "number": 17134,
+        "discussion": {
+          "fit": "applies",
+          "note": "See claim and discussion. An existing build bug supports optional notice of intended work. A minimal platform build fix does not itself establish the far-reaching trigger.",
+          "ids": [
+            12,
+            15,
+            16,
+            17
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding, review and disclosure. The build bug has no special AI restriction or waiver. The extent and use of any suggestions determine coverage.",
+          "ids": [
+            49,
+            50,
+            53,
+            54,
+            56,
+            59,
+            61,
+            62,
+            66,
+            67,
+            68,
+            70
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. The general build and testing guidance applies. No mandatory platform-specific run is stated.",
+          "ids": [
+            18,
+            38,
+            39,
+            40,
+            41
+          ]
+        }
+      },
+      {
+        "number": 17024,
+        "discussion": {
+          "fit": "applies",
+          "note": "See claim and discussion. If reopened, this is an existing bug with optional notice of intended work. The warning alone does not establish a far-reaching change.",
+          "ids": [
+            12,
+            15,
+            16,
+            17
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding, review and disclosure. A minimal fix for the download warning has no issue-specific AI waiver or beginner restriction.",
+          "ids": [
+            49,
+            50,
+            53,
+            54,
+            56,
+            59,
+            61,
+            62,
+            66,
+            67,
+            68,
+            70
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. Appropriate coverage is recommended for the warning fix. No special download-related testing requirement is stated.",
+          "ids": [
+            18,
+            38,
+            39,
+            40,
+            41
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "repo": "online-ml/river",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "primary": 8,
+        "note": "AI may generate implementation code under human direction, but not comments or human-authored prose such as docstrings. Humans are encouraged to write explanatory comments themselves. Generated code must be identified, and fully automated contributions are barred.",
+        "rules": [
+          8,
+          169
+        ],
+        "conditions": [
+          9,
+          10,
+          14,
+          23,
+          24,
+          171
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "primary": 10,
+        "note": "Humans must compose public discussion and issues in their own words. The same rule covers commit messages, docstrings and release notes. AI may correct spelling or wording while preserving the author's voice, or produce benchmark tables that a human interprets and incorporates into their own message.",
+        "rules": [
+          10,
+          11,
+          170
+        ],
+        "conditions": [
+          12
+        ],
+        "exceptions": [
+          13,
+          170
+        ]
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "primary": 11,
+        "note": "PR descriptions must be composed by the human contributor. Voice-preserving language corrections and benchmark tables interpreted and integrated by the human are permitted, not AI drafting of the description.",
+        "rules": [
+          11,
+          170
+        ],
+        "conditions": [
+          10,
+          12
+        ],
+        "exceptions": [
+          13,
+          170
+        ]
+      },
+      {
+        "key": "posting",
+        "status": "conditional",
+        "primary": 24,
+        "note": "An agent must be directed by a human who remains responsible for its submissions and conduct. Fully autonomous contributions and unsolicited agent PRs are prohibited. Discuss the approach first and begin with a draft PR. Reporting small fixes as issues is preferred. Public prose remains human-authored.",
+        "rules": [
+          24,
+          20
+        ],
+        "conditions": [
+          23,
+          173
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "primary": 171,
+        "note": "Identify agent-generated code as such. Commit co-authorship attribution is a suggested method, not the sole required format. Contributors are invited to mention AI use in the PR message. Agent guidance also recommends describing the agent setup when opening the PR.",
+        "rules": [
+          171,
+          14
+        ],
+        "conditions": [
+          15,
+          16
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "primary": 22,
+        "note": "Humans must direct agents and take responsibility for their output and conduct. Understanding generated code is expected, with writing one's own comments encouraged as an aid. Thorough testing is expected. No separate formal human review procedure is specified.",
+        "rules": [
+          22,
+          23
+        ],
+        "conditions": [
+          9,
+          24,
+          169
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "assignment",
+        "status": "free",
+        "primary": 4,
+        "note": "Contributors need not wait for personal assignment. They may select work themselves and optionally signal it through a draft PR identifying the issue.",
+        "rules": [
+          3,
+          4
+        ],
+        "conditions": [
+          4
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "claim",
+        "status": "free",
+        "primary": 4,
+        "note": "No advance claim is needed. Contributors wishing to signal work may do so through a draft PR identifying the target issue. Agent-assisted alignment requirements are separate.",
+        "rules": [
+          3,
+          4
+        ],
+        "conditions": [
+          4
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "primary": 20,
+        "note": "For agent-assisted work, align with maintainers before implementation, discuss the approach first and begin with a draft PR rather than an unsolicited submission. Generally, prior consultation is encouraged, as is discussion of new ideas. For small fixes, reporting the issue rather than sending an unsolicited PR is recommended, not a blanket exemption from alignment.",
+        "rules": [
+          20,
+          3
+        ],
+        "conditions": [
+          5,
+          21,
+          173
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "primary": 105,
+        "note": "Unit tests (uv run pytest) and typing (uv run mypy river) must pass. Network tests are typically unnecessary and notebooks are checked before releases. Expect thorough tests and benchmarks for agent-assisted work. Benchmark performance changes. New estimators require validation, executable documentation and benchmarks, while existing estimator edits need accuracy and speed checks.",
+        "rules": [
+          105,
+          110
+        ],
+        "conditions": [
+          104,
+          107,
+          109,
+          112,
+          120,
+          172,
+          186,
+          187,
+          188,
+          191,
+          192,
+          193
+        ],
+        "exceptions": [
+          115,
+          122
+        ]
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "primary": 33,
+        "note": "Outside human contributors may select work and submit changes from a fork to the upstream main branch. The normal workflow includes forking, cloning, committing and pushing. Small unsolicited fixes are discouraged rather than categorically excluded.",
+        "rules": [
+          33
+        ],
+        "conditions": [
+          3,
+          21
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "issueLink",
+        "status": "conditional",
+        "primary": 4,
+        "note": "When using a draft PR to signal work on an issue, identify the target issue. This does not establish a universal existing-issue reference requirement for every PR.",
+        "rules": [
+          4
+        ],
+        "conditions": [
+          4
+        ],
+        "exceptions": []
+      }
+    ],
+    "tasks": [
+      {
+        "number": 2108,
+        "discussion": {
+          "fit": "applies",
+          "note": "See discussion, assignment and claim. The reported classifier bug makes the small-fix recommendation relevant. Prior alignment is required for agent-assisted work.",
+          "ids": [
+            3,
+            4,
+            20,
+            21
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding, review and disclosure for any agent-generated classifier changes. No issue-specific AI exception is established.",
+          "ids": [
+            8,
+            14,
+            20,
+            23,
+            24,
+            169,
+            171
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. Both named classifiers are existing estimators, so the agent guidance on broader regression coverage, speed and multi-dataset accuracy is relevant. A performance-sensitive change would also trigger benchmark guidance.",
+          "ids": [
+            105,
+            107,
+            110,
+            112,
+            115,
+            120,
+            122,
+            172,
+            191,
+            192,
+            193
+          ]
+        }
+      },
+      {
+        "number": 2001,
+        "discussion": {
+          "fit": "applies",
+          "note": "See discussion, assignment and claim. The beginner label does not establish assignment or prior alignment. The small-bug recommendation remains relevant if reopened.",
+          "ids": [
+            3,
+            4,
+            20,
+            21
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding, review and disclosure. The beginner label has no documented additional AI restriction. The ordinary human-direction and attribution rules apply.",
+          "ids": [
+            8,
+            14,
+            20,
+            23,
+            24,
+            169,
+            171
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. This concerns an existing transformer's single-record behavior, so agent guidance on existing estimator changes is relevant, including considering a broader regression check. The beginner label supplies no testing waiver.",
+          "ids": [
+            105,
+            107,
+            110,
+            112,
+            115,
+            120,
+            122,
+            172,
+            191,
+            192,
+            193
+          ]
+        }
+      },
+      {
+        "number": 2046,
+        "discussion": {
+          "fit": "applies",
+          "note": "See discussion, assignment and claim. The reported input-handling failure makes the small-fix preference relevant for a minimal patch. Agent-assisted work requires prior alignment if reopened.",
+          "ids": [
+            3,
+            4,
+            20,
+            21
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding, review and disclosure for any AI-generated changes to array iteration. No special exemption is established.",
+          "ids": [
+            8,
+            14,
+            20,
+            23,
+            24,
+            169,
+            171
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. The general pass requirements and agent-assisted testing guidance apply. The title identifies an iteration function, not an estimator addition or modification. Benchmark guidance also applies if the patch is performance-sensitive.",
+          "ids": [
+            105,
+            107,
+            110,
+            112,
+            115,
+            120,
+            122,
+            172
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "repo": "tracel-ai/burn",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "primary": 20,
+        "note": "AI coding assistance is permitted, including substantial automation, subject to human ownership, line-by-line understanding, code review, local validation and PR disclosure. The author remains accountable for quality and must be able to defend the changes.",
+        "rules": [
+          20
+        ],
+        "conditions": [
+          17,
+          22,
+          23,
+          24,
+          25,
+          27,
+          29,
+          122
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "prose",
+        "status": "conditional",
+        "primary": 28,
+        "note": "AI-assisted issue and PR discussions are permitted subject to concise writing and editing generated material for accuracy and brevity before submission. Avoid lengthy unedited output. Agent-written reviews should be identified. Agents must also support findings with evidence and distinguish uncertainty.",
+        "rules": [
+          28,
+          125
+        ],
+        "conditions": [
+          127
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "description",
+        "status": "conditional",
+        "primary": 28,
+        "note": "AI may draft PR descriptions, but generated text must be checked and shortened before submission. Include the problem, solution and validation without unnecessary repetition, and disclose agent authorship explicitly. Agent guidance additionally calls for relevant limitations and accurate reporting of known involvement.",
+        "rules": [
+          28,
+          125
+        ],
+        "conditions": [
+          27,
+          122,
+          123,
+          124,
+          126
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "posting",
+        "status": "conditional",
+        "primary": 27,
+        "note": "Agent creation of a PR is expressly contemplated and must be disclosed separately from drafting its description. Human ownership and pre-submission verification still apply. Agents preparing or updating PRs must use the template and accurately disclose their involvement. This does not establish general autonomous posting permission for other discussions.",
+        "rules": [
+          27,
+          122
+        ],
+        "conditions": [
+          17,
+          20,
+          123,
+          126
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "primary": 27,
+        "note": "For any AI-assisted PR, briefly disclose use in the PR description, distinguishing particular tasks from mostly or fully autonomous work and explicitly identifying agent drafting or PR creation. Remove the disclosure section if no AI was used. Do not put AI attribution in commit trailers. Agents must use the template, describe known involvement accurately and avoid unsupported claims about others or human review. Agent-generated reviews should be identified, with an explicit identification duty for reviewing agents.",
+        "rules": [
+          27,
+          122
+        ],
+        "conditions": [
+          29,
+          123,
+          126,
+          127
+        ],
+        "exceptions": [
+          27
+        ]
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "primary": 21,
+        "note": "Authors must understand, justify and explain all proposed changes regardless of origin. Before submission, read and understand every line, check AI code for correctness, consistency and relevance, and verify behavior locally. Be ready to defend decisions during review. AI origin does not excuse deficient work. Edit generated public prose before submission. Agents must not assert unconfirmed human review.",
+        "rules": [
+          21,
+          22
+        ],
+        "conditions": [
+          17,
+          23,
+          24,
+          25,
+          28,
+          123
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "primary": 31,
+        "note": "Check for an existing issue before opening a PR. If the idea is not covered, first file a focused issue to discuss the approach. For substantial work, initiate an issue or discussion before proceeding. Introducing a new crate independently requires prior discussion. Existing issue coverage removes the new-issue requirement, not necessarily the other consultation triggers.",
+        "rules": [
+          31,
+          55
+        ],
+        "conditions": [
+          38
+        ],
+        "exceptions": [
+          5
+        ]
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "primary": 34,
+        "note": "Run cargo run-checks before submission, selecting the affected backend. Test assisted work locally and add regression coverage for fixes. Summarize validation. CI should pass before requesting review. Agents start with affected components and must report actual checks, failures and skips.",
+        "rules": [
+          34,
+          24
+        ],
+        "conditions": [
+          9,
+          11,
+          41,
+          109,
+          112,
+          114,
+          117
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "issueLink",
+        "status": "conditional",
+        "primary": 9,
+        "note": "PR authors should include a link to the relevant issue when applicable. This is a scoped PR-description expectation distinct from checking for or opening an issue beforehand.",
+        "rules": [
+          9
+        ],
+        "conditions": [
+          9
+        ],
+        "exceptions": []
+      }
+    ],
+    "tasks": [
+      {
+        "number": 6795,
+        "discussion": {
+          "fit": "exempt",
+          "note": "The existing enhancement issue covers the minimal proposed change, so the discussion check does not require another issue. No substantial effort or new crate is established by the title.",
+          "ids": [
+            5,
+            31,
+            38,
+            55
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding, review and disclosure. The enhancement label adds no AI-specific restriction.",
+          "ids": [
+            17,
+            20,
+            22,
+            23,
+            24,
+            25,
+            27,
+            122
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. The enhancement does not establish a bug-fix regression recommendation or a particular alternative backend.",
+          "ids": [
+            9,
+            11,
+            24,
+            34
+          ]
+        }
+      },
+      {
+        "number": 6793,
+        "discussion": {
+          "fit": "depends",
+          "note": "The proposal already has an issue, but the breadth of the proposed engineering work leaves unclear whether the selected patch constitutes a substantial effort requiring early consultation under discussion. No new crate is established.",
+          "ids": [
+            5,
+            31,
+            38,
+            55
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding, review and disclosure. The proposed testing, restructuring or documentation work has no stated AI exemption.",
+          "ids": [
+            17,
+            20,
+            22,
+            23,
+            24,
+            25,
+            27,
+            122
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. Validation applies even to a minimal test or documentation patch. Backend selection depends on which proposal is implemented. The title alone does not establish a bug fix.",
+          "ids": [
+            9,
+            11,
+            24,
+            34,
+            41
+          ]
+        }
+      },
+      {
+        "number": 7029,
+        "discussion": {
+          "fit": "exempt",
+          "note": "The existing issue covers the narrow backport, so no additional issue is required under discussion. The title does not establish a substantial new effort or dependency.",
+          "ids": [
+            5,
+            31,
+            38,
+            55
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding, review and disclosure. Backporting an existing fix does not remove author responsibility for adapted or AI-assisted code.",
+          "ids": [
+            17,
+            20,
+            22,
+            23,
+            24,
+            25,
+            27,
+            122
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. This is a bug-fix backport, so regression coverage is recommended. Select the affected nondefault backend when targeting it. The reported CUDA failure makes backend-specific validation relevant. No backport waiver is stated.",
+          "ids": [
+            9,
+            11,
+            24,
+            34,
+            41
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "repo": "plotly/plotly.js",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "primary": 64,
+        "note": "Contributors may use coding agents but must direct them to the repository's agent guidance. Humans remain responsible for the changes and must understand and explain them. Agent-written changes require human code and rendered-plot inspection before submission. Agent-specific restrictions leave certain steps to humans.",
+        "rules": [
+          64,
+          62
+        ],
+        "conditions": [
+          42,
+          233,
+          248
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "primary": 54,
+        "note": "Humans must author issue and PR comments, subsequent replies and reviews themselves. Agent-written comments cannot be pasted in. Agents may draft initial issue posts, subject to human responsibility and recommended review. Translation or proofreading of human text is permitted if close to the original, and agent-produced supporting material may accompany human-written comments.",
+        "rules": [
+          54,
+          56,
+          58,
+          61
+        ],
+        "conditions": [
+          55
+        ],
+        "exceptions": [
+          55,
+          57,
+          59
+        ]
+      },
+      {
+        "key": "description",
+        "status": "conditional",
+        "primary": 55,
+        "note": "An agent may draft the initial PR description. The contributor remains responsible and should review it before submission. This permission does not extend to later replies or reviews.",
+        "rules": [
+          55
+        ],
+        "conditions": [
+          62,
+          234
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "posting",
+        "status": "conditional",
+        "primary": 60,
+        "note": "Agents must never post comments on a contributor's behalf. Agent guidance contemplates opening issues and PRs, but requires stopping after filing a missing issue, checking readiness and assignment before a PR, obtaining human code review, and not opening a visual-change PR without seeing the rendered plot. Independently posted agent text must carry a bird emoji. These agent duties do not authorize automated follow-up comments.",
+        "rules": [
+          60,
+          234
+        ],
+        "conditions": [
+          232,
+          233
+        ],
+        "exceptions": [
+          55
+        ]
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "primary": 234,
+        "note": "An agent posting text without human involvement must include a bird emoji. This is an agent-only trigger, not a general requirement for humans to disclose AI coding or drafting assistance.",
+        "rules": [
+          234
+        ],
+        "conditions": [
+          230
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "primary": 42,
+        "note": "Before opening a PR for agent-written changes, the contributor must inspect the code and rendered plot. Humans are accountable for all changes and must understand and be able to explain each one. Reviewing agent-drafted opening posts before submission is recommended. Agents must obtain human code review and cannot open visual-change PRs without seeing the rendered plot.",
+        "rules": [
+          42,
+          62
+        ],
+        "conditions": [
+          55,
+          233,
+          248
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "assignment",
+        "status": "conditional",
+        "primary": 35,
+        "note": "No assignment is needed to work on or submit for an approved unassigned issue. If assigned, only a listed assignee may submit. Multiple assignees are possible. To reserve work, request it in an issue comment and await maintainer assignment. Relinquish unavailable work in the issue. Inactivity can remove an assignment. A maintainer can override a failed automated issue check before reopening a PR.",
+        "rules": [
+          35,
+          30
+        ],
+        "conditions": [
+          27,
+          31,
+          38
+        ],
+        "exceptions": [
+          29,
+          40
+        ]
+      },
+      {
+        "key": "claim",
+        "status": "free",
+        "primary": 29,
+        "note": "Claiming is optional for an approved unassigned issue, including before submission. Reservation requires a comment requesting maintainer assignment. Once assigned, PR submission is restricted to listed assignees, who may share the issue. A maintainer can override the automated check on reopening.",
+        "rules": [
+          29,
+          30
+        ],
+        "conditions": [
+          27,
+          35,
+          38
+        ],
+        "exceptions": [
+          40
+        ]
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "primary": 27,
+        "note": "Discuss the plan in an issue and obtain maintainer approval before work. A confirmed bug alone is insufficient. Wait for ready-for-pr, honor assignments, and open a new issue for changes beyond the approved plan.",
+        "rules": [
+          27,
+          25
+        ],
+        "conditions": [
+          28,
+          30,
+          41
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "primary": 165,
+        "note": "Validate mocks for new mocks or attributes, generate and commit image baselines for new mocks and check rendered output of agent-written changes before PR. Agents identify suites and report real runs. Leave Jasmine to the human unless asked, one Vitest file at a time. Baseline generation and commits remain human tasks.",
+        "rules": [
+          165,
+          166
+        ],
+        "conditions": [
+          42,
+          241,
+          242
+        ],
+        "exceptions": [
+          241,
+          248
+        ]
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "primary": 35,
+        "note": "Outside contributors may submit for open, maintainer-approved issues marked ready for a PR that are unassigned or assigned to them. Link the issue, keep to the approved plan, submit from a non-default development branch of a fork and enable maintainer edits. Failed issue checks cause closure. Correct the problem and request reopening, or a maintainer may explicitly bypass the check before reopening.",
+        "rules": [
+          35,
+          27
+        ],
+        "conditions": [
+          28,
+          30,
+          37,
+          38,
+          39,
+          41,
+          256
+        ],
+        "exceptions": [
+          40
+        ]
+      },
+      {
+        "key": "issueLink",
+        "status": "require",
+        "primary": 35,
+        "note": "Every PR must reference an existing open issue marked ready for a PR using a closing keyword in the PR body. The issue must be unassigned or include the contributor among its assignees. Automated checks close failures and repeat on reopening. Fix the problem and request maintainer reopening. A maintainer can apply the check-bypass label before reopening.",
+        "rules": [
+          35,
+          36
+        ],
+        "conditions": [
+          37,
+          38,
+          39,
+          256
+        ],
+        "exceptions": [
+          40
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "number": 8289,
+        "discussion": {
+          "fit": "applies",
+          "note": "See discussion, assignment and claim. The locale feature lacks the readiness label. Maintainer approval is needed before development. No reservation is required if it remains unassigned once approved.",
+          "ids": [
+            27,
+            28,
+            29,
+            30,
+            35,
+            37,
+            41
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review if AI assists with the locale patch. The feature label creates no special AI restriction. Disclosure concerns autonomous agent posting only.",
+          "ids": [
+            42,
+            62,
+            64,
+            233,
+            248
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. Local Jasmine testing is available, but missing translations alone do not establish new attributes or image mocks. Agent-written changes trigger pre-submission plot inspection. Ordinary CI is separate.",
+          "ids": [
+            42,
+            165,
+            166,
+            241,
+            242,
+            248
+          ]
+        }
+      },
+      {
+        "number": 8242,
+        "discussion": {
+          "fit": "applies",
+          "note": "See discussion, assignment and claim. The interaction bug lacks the readiness label. Bug confirmation would not suffice, and an assigned issue requires the submitter to be a listed assignee. Personal assignment is not established.",
+          "ids": [
+            27,
+            28,
+            29,
+            30,
+            35,
+            37,
+            41
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review. Human oversight applies to agent-written interaction fixes, including inspection of the rendered plot. Disclosure is limited to autonomous agent posting.",
+          "ids": [
+            42,
+            62,
+            64,
+            233,
+            248
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. Browser interaction testing is particularly relevant. Account for plot margins and consider fixed dimensions and axis ranges for reliable coordinates. No new attribute or mock is established by the bug title. Human plot inspection applies to agent-written changes.",
+          "ids": [
+            42,
+            165,
+            166,
+            241,
+            242,
+            248
+          ]
+        }
+      },
+      {
+        "number": 8278,
+        "discussion": {
+          "fit": "applies",
+          "note": "See discussion, assignment and claim. If reopened, the readiness label signals the maintainer approval stage, but verify the approved scope and current readiness. Assignment to the contributor is not established. The label alone does not authorize submission on an assigned issue.",
+          "ids": [
+            27,
+            28,
+            29,
+            30,
+            35,
+            37,
+            41
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review. The proposed visual feature makes rendered-plot inspection especially relevant for agent-written work. Readiness is not an AI exemption. Disclosure concerns autonomous agent posting only.",
+          "ids": [
+            42,
+            62,
+            64,
+            233,
+            248
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. Adding the proposed trace attribute triggers mock validation. Generate and commit baselines if new image mocks are added. Local Jasmine runs remain distinct from CI, and agent-written visual work requires human plot inspection before submission.",
+          "ids": [
+            42,
+            165,
+            166,
+            241,
+            242,
+            248
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "repo": "grpc/grpc",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "primary": 10,
+        "note": "AI-generated code is subject to full human ownership, understanding and review before submission, across all contributed content. AI-assisted contributions must also comply with the applicable foundation AI policy and be legally permissible under the relevant licenses.",
+        "rules": [
+          10
+        ],
+        "conditions": [
+          11
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "primary": 9,
+        "note": "Humans must author repository communications. AI may assist with human-directed writing or translation, but may not independently author discussions. AI-assisted contributions remain subject to the foundation policy and licensing requirements.",
+        "rules": [
+          9
+        ],
+        "conditions": [
+          11
+        ],
+        "exceptions": [
+          9
+        ]
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "primary": 9,
+        "note": "PR descriptions fall under the human-authorship requirement. Directed writing assistance and translation are permitted exceptions, subject to AI policy and licensing obligations. Contributors should explain the change and its rationale.",
+        "rules": [
+          9
+        ],
+        "conditions": [
+          25,
+          11
+        ],
+        "exceptions": [
+          9
+        ]
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "primary": 9,
+        "note": "Automated agents must not publish directly to GitHub. The exceptions for writing assistance and translation do not permit automated posting.",
+        "rules": [
+          9
+        ],
+        "conditions": [],
+        "exceptions": []
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "primary": 10,
+        "note": "Human contributors are accountable for and must understand their code. Before submitting AI-generated material for review, they are expected to review and understand every part, including tests, examples and tooling. AI-assisted contributions also require confirmation of legal permission under applicable licenses.",
+        "rules": [
+          10
+        ],
+        "conditions": [
+          11
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "discussion",
+        "status": "caution",
+        "primary": 24,
+        "note": "For speculative changes, contributors are advised to consider opening an issue and consulting first. For behavior or API changes, they should consider beginning with a formal design proposal. Neither is an unconditional prerequisite. PR guidelines allow exceptions for compelling reasons.",
+        "rules": [
+          24
+        ],
+        "conditions": [
+          24
+        ],
+        "exceptions": [
+          34
+        ]
+      },
+      {
+        "key": "tests",
+        "status": "caution",
+        "primary": 33,
+        "note": "Local testing before opening a PR is recommended, not mandatory. All tests must pass before merge, with project infrastructure supplying the final result. Contributors can prepare the language-specific environment and use the shared runner for a build alone or a build with unit tests. Additional options and suites are available. Reviewers can help with apparently unrelated failures. PR guidelines allow exceptions for compelling reasons.",
+        "rules": [
+          33
+        ],
+        "conditions": [
+          16
+        ],
+        "exceptions": [
+          34
+        ]
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "primary": 6,
+        "note": "Outside contributors are welcomed but must sign the contributor license agreement. Contributors are also asked to read the organization’s governance and contribution guidance before proceeding. Commit privileges are separate from submitting PRs.",
+        "rules": [
+          6
+        ],
+        "conditions": [
+          2
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "issueLink",
+        "status": "require",
+        "primary": 25,
+        "note": "The PR description must reference an existing issue when one exists, alongside an explanation of the change and its purpose. This does not require creating an issue when none exists. PR guidelines allow exceptions for compelling reasons.",
+        "rules": [
+          25
+        ],
+        "conditions": [
+          25
+        ],
+        "exceptions": [
+          34
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "number": 44400,
+        "discussion": {
+          "fit": "depends",
+          "note": "A minimal compiler-warning fix is not necessarily speculative or a behavior or API change. See discussion if the proposed remedy crosses those boundaries.",
+          "ids": [
+            24,
+            34
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review for AI-assisted C++ work. The C++ agent guide provides development conventions rather than a separate authorization or exemption for human contributors.",
+          "ids": [
+            9,
+            10,
+            11
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. The language-specific runner guidance is relevant to this C++ fix. No issue-specific testing waiver is established.",
+          "ids": [
+            16,
+            33,
+            34
+          ]
+        }
+      },
+      {
+        "number": 43777,
+        "discussion": {
+          "fit": "depends",
+          "note": "Correcting a field name could be a narrow implementation fix or affect behavior or an API. See discussion if the latter or if the approach is speculative.",
+          "ids": [
+            24,
+            34
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review. The general AI contribution requirements cover a core field-name correction if AI suggestions are used.",
+          "ids": [
+            9,
+            10,
+            11
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. The core bug label does not establish a particular test suite or an exception to the general testing guidance.",
+          "ids": [
+            16,
+            33,
+            34
+          ]
+        }
+      },
+      {
+        "number": 44363,
+        "discussion": {
+          "fit": "depends",
+          "note": "Adding support for a Ruby release might involve packaging alone or a speculative or behavior-changing implementation. See discussion where those triggers apply.",
+          "ids": [
+            24,
+            34
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review. AI-assisted packaging or build tooling is also covered by the general requirements.",
+          "ids": [
+            9,
+            10,
+            11
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. Ruby is covered by the language-specific build and unit-test guidance. No mandatory pre-submission packaging test is specified.",
+          "ids": [
+            16,
+            33,
+            34
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "repo": "astral-sh/ruff",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "primary": 14,
+        "note": "AI-assisted Ruff code generation is contemplated, but every use must comply with the separately referenced AI policy. Noncompliant contributions are closed. Contributors should personally review generated work before submission. The policy's detailed terms are not supplied.",
+        "rules": [
+          14,
+          161
+        ],
+        "conditions": [
+          15
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "description",
+        "status": "conditional",
+        "primary": 161,
+        "note": "AI may help draft a Ruff PR summary subject to the mandatory AI policy. The contributor should carefully review the contribution and edit the summary before submission, providing concise but sufficient context. Noncompliance with the policy leads to closure.",
+        "rules": [
+          161
+        ],
+        "conditions": [
+          14,
+          15,
+          160
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "review",
+        "status": "caution",
+        "primary": 161,
+        "note": "Contributors using AI for code or PR summaries should personally examine the work carefully and edit the summary before submitting. This is expressed as guidance. The separately mandatory AI policy's detailed verification requirements are unavailable.",
+        "rules": [
+          161
+        ],
+        "conditions": [
+          14
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "claim",
+        "status": "caution",
+        "primary": 7,
+        "note": "For issues marked for newcomers or community assistance, announcing an intention to work is recommended to prevent duplication, not mandatory. Permission to begin is unnecessary for those issues.",
+        "rules": [
+          7
+        ],
+        "conditions": [
+          5,
+          6
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "primary": 8,
+        "note": "Before starting a Ruff issue, inspect its discussion and linked PRs, including sidebar links. Consult maintainers first and establish agreement on the solution unless the issue carries a newcomer or community-assistance label. Announcing work on those issues is still recommended. New features require strong team consensus before implementation and discussion before a PR. Issues awaiting design or a decision are not open to PRs.",
+        "rules": [
+          8,
+          10
+        ],
+        "conditions": [
+          9,
+          12
+        ],
+        "exceptions": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "primary": 40,
+        "note": "Before a code PR, ensure formatting, lint and tests pass, including workspace Clippy, Rust tests with schema updates and the hook suite. CI repeats these checks. Local execution is encouraged and nextest is optional. Update affected snapshots. New rules need tests including applicable stable and preview behavior. Report manual checks and automation limits, omit routine CI checks.",
+        "rules": [
+          40,
+          42
+        ],
+        "conditions": [
+          44,
+          46,
+          48,
+          108,
+          138,
+          165,
+          166
+        ],
+        "exceptions": [
+          34
+        ]
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "primary": 9,
+        "note": "External Ruff contributions are contemplated, but PRs for issues awaiting a decision or design are prohibited. New-feature PRs require prior discussion and implementation requires strong team agreement. Community-designated issues can be started without permission. Other issues require consultation first. Bug reports are preferred among the latter, not automatically cleared. AI-policy violations result in closure.",
+        "rules": [
+          9,
+          10
+        ],
+        "conditions": [
+          8,
+          14,
+          15
+        ],
+        "exceptions": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "key": "issueLink",
+        "status": "caution",
+        "primary": 160,
+        "note": "The PR summary should ordinarily link the relevant existing issues and explain the problem and proposed solution. This is customary guidance rather than an unconditional linking or issue-filing requirement.",
+        "rules": [
+          160
+        ],
+        "conditions": [],
+        "exceptions": []
+      }
+    ],
+    "tasks": [
+      {
+        "number": 32200,
+        "discussion": {
+          "fit": "applies",
+          "note": "See discussion. If reopened, the question label does not waive prior consultation or duplicate-work checks. The title concerns an existing rule rather than a proposed new feature.",
+          "ids": [
+            5,
+            6,
+            7,
+            8,
+            12
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review. AI suggestions for the existing lint-rule correction are subject to the general policy and personal-review guidance. No beginner-specific restriction is established.",
+          "ids": [
+            14,
+            15,
+            161
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. The existing lint-rule correction falls under pre-PR validation and relevant rule-test and snapshot guidance. Focused testing must account for the separate Markdown test runner. The new-rule requirement does not itself establish that this patch adds a new rule.",
+          "ids": [
+            40,
+            42,
+            44,
+            46,
+            108,
+            138,
+            165
+          ]
+        }
+      },
+      {
+        "number": 32087,
+        "discussion": {
+          "fit": "applies",
+          "note": "See discussion. The documentation label is not a community-authorization label. Consult before starting and inspect existing discussion and linked work. No documentation exception is stated.",
+          "ids": [
+            5,
+            6,
+            7,
+            8,
+            12
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review. The general AI policy covers contributions including documentation. Generated code, if any, and an AI-assisted PR summary are subject to the review guidance. The title does not establish a code change.",
+          "ids": [
+            14,
+            15,
+            161
+          ]
+        },
+        "tests": {
+          "fit": "depends",
+          "note": "See tests. A minimal clarification may change only documentation. The pre-PR instruction addresses code, while the full hook suite includes Markdown linting. No explicit documentation exemption or separate mandatory documentation test is given. Local site preview is available, not required.",
+          "ids": [
+            40,
+            44,
+            173,
+            174,
+            175,
+            177,
+            179,
+            181
+          ]
+        }
+      },
+      {
+        "number": 32197,
+        "discussion": {
+          "fit": "applies",
+          "note": "See discussion. The question label does not authorize starting without consultation. Inspect prior discussion and linked PRs as well. A diagnostic correction is not clearly a new feature.",
+          "ids": [
+            5,
+            6,
+            7,
+            8,
+            12
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review. The general AI policy and contributor-review guidance apply to AI-assisted diagnostic changes. No beginner-specific restriction is established.",
+          "ids": [
+            14,
+            15,
+            161
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. A code correction to a syntax diagnostic needs pre-PR validation and any affected snapshot updates. The title alone does not establish a new lint rule, Unicode upgrade or other specialized testing trigger.",
+          "ids": [
+            40,
+            42,
+            44,
+            46,
+            165
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "repo": "dart-lang/sdk",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "primary": 86,
+        "note": "AI-assisted code contributions are subject to mandatory human review, standards compliance, compilation and testing, understanding and ability to discuss the code. Review generated code before initial upload and before requesting another review of updates. Unedited output is generally inadequate. Remove irrelevant generated files. Reviewers may decline poorly filtered work.",
+        "rules": [
+          86,
+          87
+        ],
+        "conditions": [
+          88,
+          90,
+          91,
+          92,
+          96
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "prose",
+        "status": "conditional",
+        "primary": 94,
+        "note": "Contributors must check the accuracy of AI-drafted review discussion comments. They must independently confirm that requested changes were actually made before reporting them as resolved. Uncritical relay of generated responses is discouraged and may cause reviewers to discontinue review. The stated requirement concerns review discussion, not all public conversation.",
+        "rules": [
+          94
+        ],
+        "conditions": [
+          96
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "description",
+        "status": "conditional",
+        "primary": 94,
+        "note": "Contributors must verify AI-generated change-description text and ensure it matches the patch. Reviewers are advised to consider closing changes whose generated descriptions replace the entire template or misrepresent the changes. Closure is discretionary.",
+        "rules": [
+          94
+        ],
+        "conditions": [
+          98,
+          99,
+          101
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "primary": 87,
+        "note": "For AI-assisted submissions, personally review all generated code before uploading and before requesting renewed review of updates. Ensure standards compliance, compilation and passage of contributor-added tests. Understand and be able to discuss the code and iterate on substantive changes. Verify generated descriptions and review comments, check that feedback was actually addressed, and remove irrelevant generated files. Reviewers may decline inadequately checked submissions.",
+        "rules": [
+          87
+        ],
+        "conditions": [
+          86,
+          88,
+          90,
+          91,
+          94,
+          96
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "primary": 28,
+        "note": "Certain SDK changes require an approved RFC before implementation and submission. The covered categories are not specified here. For larger contributions, contacting the team through the issue tracker before starting is recommended. An RFC is also encouraged for substantial design involving multiple stakeholders, without making that advice a universal approval requirement.",
+        "rules": [
+          28,
+          3
+        ],
+        "conditions": [
+          27
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "primary": 90,
+        "note": "For AI-assisted submissions, contributors must ensure the uploaded code compiles and passes at least the tests they added in the change. This does not expressly require adding tests or running a particular command or full suite. Owners may run presubmits. Later queue checks and retries are part of the committer workflow, not a separate outside-author testing duty.",
+        "rules": [
+          90
+        ],
+        "conditions": [
+          86
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "access",
+        "status": "forbid",
+        "primary": 30,
+        "note": "GitHub PRs are rejected. The workflow uses Gerrit, with a contributor agreement and review for changes.",
+        "rules": [
+          30
+        ],
+        "conditions": [
+          26,
+          29,
+          51
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "issueLink",
+        "status": "require",
+        "primary": 55,
+        "note": "After uploading a patch for Gerrit review, attach the resulting review URL to the corresponding tracker issue. This is a review-to-issue link, not a requirement to put an issue reference in a GitHub PR or to open a new issue.",
+        "rules": [
+          55
+        ],
+        "conditions": [
+          51
+        ],
+        "exceptions": []
+      }
+    ],
+    "tasks": [
+      {
+        "number": 65352,
+        "discussion": {
+          "fit": "depends",
+          "note": "See discussion. A minimal API documentation clarification does not indicate a large contribution or substantive design, but the mandatory RFC categories are unspecified.",
+          "ids": [
+            3,
+            27,
+            28
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review. API reference edits are made in SDK source comments. AI-assisted submissions have no stated documentation exemption. Generated-code duties apply to any generated code included.",
+          "ids": [
+            86,
+            87,
+            88,
+            90,
+            91,
+            94,
+            96
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. The AI-assisted upload rule provides no documentation exemption. A comment-only edit need not introduce tests under this rule.",
+          "ids": [
+            86,
+            90
+          ]
+        }
+      },
+      {
+        "number": 65367,
+        "discussion": {
+          "fit": "depends",
+          "note": "See discussion. A minimal VM bug fix does not itself establish a larger contribution or multi-party design. The mandatory RFC categories are unspecified.",
+          "ids": [
+            3,
+            27,
+            28
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review for any AI-assisted VM fix. No issue-specific exception is stated.",
+          "ids": [
+            86,
+            87,
+            88,
+            90,
+            91,
+            94,
+            96
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests for an AI-assisted VM patch, including any regression tests the contributor adds. No VM-specific contributor command is prescribed.",
+          "ids": [
+            86,
+            90
+          ]
+        }
+      },
+      {
+        "number": 65353,
+        "discussion": {
+          "fit": "depends",
+          "note": "See discussion. A minimal cookie parsing fix is not evidently a larger or multi-stakeholder design change, but the mandatory RFC categories are unspecified.",
+          "ids": [
+            3,
+            27,
+            28
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review for any AI-assisted parsing change. No issue-specific exception is stated.",
+          "ids": [
+            86,
+            87,
+            88,
+            90,
+            91,
+            94,
+            96
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests for an AI-assisted parsing patch, including any contributor-added regression tests. No separate parser-specific testing duty is stated.",
+          "ids": [
+            86,
+            90
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "repo": "dune3d/dune3d",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "primary": 6,
+        "note": "The project rejects wholly AI-generated PRs and PRs containing non-trivial AI-written code. The latter restriction has a non-triviality threshold. Trivial AI assistance is not expressly authorized.",
+        "rules": [
+          6
+        ],
+        "conditions": [
+          5
+        ],
+        "exceptions": []
+      }
+    ],
+    "tasks": [
+      {
+        "number": 310,
+        "discussion": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding. The crash recovery feature is subject to the general AI restrictions, including the threshold for AI-written code.",
+          "ids": [
+            5,
+            6
+          ]
+        },
+        "tests": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        }
+      },
+      {
+        "number": 323,
+        "discussion": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding. If reopened, the circle constraint issue remains subject to the general AI restrictions, regardless of patch size.",
+          "ids": [
+            5,
+            6
+          ]
+        },
+        "tests": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        }
+      },
+      {
+        "number": 317,
+        "discussion": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding. The face selection feature is subject to the general AI restrictions, including the threshold for AI-written code.",
+          "ids": [
+            5,
+            6
+          ]
+        },
+        "tests": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        }
+      }
+    ]
+  },
+  {
+    "repo": "vitejs/vite",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "primary": 118,
+        "note": "Contributors may use AI thoughtfully for code, provided they understand and can explain everything submitted. Public communications must remain their own work. Noncompliance can result in closure.",
+        "rules": [
+          118
+        ],
+        "conditions": [
+          119,
+          120,
+          121
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "primary": 119,
+        "note": "Contributors must write issue reports and discussion comments themselves, expressing their own understanding rather than delegating authorship to an LLM. Violations may lead to closure.",
+        "rules": [
+          118,
+          119,
+          121
+        ],
+        "conditions": [
+          118,
+          119
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "primary": 119,
+        "note": "Contributors must personally write PR descriptions in their own words and demonstrate their own understanding. LLM authorship is prohibited, and violations may lead to closure.",
+        "rules": [
+          118,
+          119,
+          121
+        ],
+        "conditions": [
+          118,
+          119
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "primary": 120,
+        "note": "Contributors using AI must fully understand and be able to explain their contributions before submitting them. Failure to meet this standard may lead to closure. No separate AI-specific verification procedure is prescribed.",
+        "rules": [
+          118,
+          120,
+          121
+        ],
+        "conditions": [
+          118,
+          120
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "assignment",
+        "status": "free",
+        "primary": 123,
+        "note": "For an open issue, contributors need not obtain permission or wait for assignment before investigating or submitting a PR. Another contributor may finish first.",
+        "rules": [
+          123
+        ],
+        "conditions": [
+          123
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "claim",
+        "status": "free",
+        "primary": 123,
+        "note": "Contributors may proceed directly to a PR for an open issue without first reserving the work or requesting permission.",
+        "rules": [
+          123
+        ],
+        "conditions": [
+          123
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "discussion",
+        "status": "caution",
+        "primary": 127,
+        "note": "For new features, contributors should ideally propose the change in an issue and obtain approval before development. This is recommended rather than mandatory. A convincing justification is required. Open issues generally permit direct investigation or submission without prior permission.",
+        "rules": [
+          127
+        ],
+        "conditions": [
+          125
+        ],
+        "exceptions": [
+          123
+        ]
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "primary": 137,
+        "note": "Tests must pass. Features need a test. A bug fix needs coverage or a PR explanation of why it is inapplicable. Build core before integration tests. For new integration tests choose or create an appropriate playground. Scripts are options.",
+        "rules": [
+          137,
+          126,
+          131
+        ],
+        "conditions": [
+          76,
+          98,
+          125,
+          128
+        ],
+        "exceptions": [
+          131
+        ]
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "primary": 123,
+        "note": "Outside contributors are explicitly permitted to investigate an open issue or submit a PR directly without requesting permission. This does not guarantee acceptance.",
+        "rules": [
+          123
+        ],
+        "conditions": [
+          123
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "issueLink",
+        "status": "require",
+        "primary": 129,
+        "note": "When a bug-fix PR resolves a particular issue, include the corresponding issue number or numbers in a parenthesized fix reference in the PR title for release tracking.",
+        "rules": [
+          129
+        ],
+        "conditions": [
+          128
+        ],
+        "exceptions": []
+      }
+    ],
+    "tasks": [
+      {
+        "number": 24480,
+        "discussion": {
+          "fit": "exempt",
+          "note": "If reopened, this Windows-specific duplicate scan is a bug fix. The assignment and claim waivers apply. The feature consultation recommendation does not.",
+          "ids": [
+            123,
+            125,
+            127
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review. The platform, priority and component labels do not change the general AI rules.",
+          "ids": [
+            118,
+            119,
+            120
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. The duplicate scan is a bug, so provide regression coverage or explain why it is inapplicable. The Windows-only scope does not itself waive testing.",
+          "ids": [
+            76,
+            128,
+            131,
+            137
+          ]
+        }
+      },
+      {
+        "number": 24671,
+        "discussion": {
+          "fit": "depends",
+          "note": "The assignment and claim waivers apply to the open request. Whether the discussion recommendation also applies depends on whether the dependency upgrade constitutes a new feature rather than maintenance. Pending triage does not resolve that distinction.",
+          "ids": [
+            123,
+            125,
+            127
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review. The dependency upgrade request and pending triage label establish no special AI restriction or exemption.",
+          "ids": [
+            118,
+            119,
+            120
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests for the general passing-test duty. A dependency upgrade alone does not establish a feature or bug fix. Additional coverage duties depend on that classification.",
+          "ids": [
+            76,
+            125,
+            126,
+            128,
+            131,
+            137
+          ]
+        }
+      },
+      {
+        "number": 24698,
+        "discussion": {
+          "fit": "exempt",
+          "note": "The reported decoding failure calls for a bug fix. See assignment and claim for direct submission without prior permission. Feature consultation is not indicated.",
+          "ids": [
+            123,
+            125,
+            127
+          ]
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and review. The reported encoding and decoding defect is subject to the general AI rules.",
+          "ids": [
+            118,
+            119,
+            120
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. The reported failure to reverse encoding is a bug, so appropriate regression coverage or an explanation of inapplicability is required.",
+          "ids": [
+            76,
+            128,
+            131,
+            137
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "repo": "denoland/deno",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "primary": 2,
+        "note": "Contributors may use AI to help write code, but must disclose that assistance in the PR description. Suspected nondisclosure leads to rejection.",
+        "rules": [
+          2
+        ],
+        "conditions": [
+          2
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "prose",
+        "status": "caution",
+        "primary": 3,
+        "note": "Repeated insubstantial issues or comments on issues or PRs that appear AI-generated may result in an account ban. This is a spam warning, not a general prohibition on AI drafting.",
+        "rules": [
+          3
+        ],
+        "conditions": [
+          3
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "primary": 2,
+        "note": "Anyone using AI to help write a contribution must disclose it in the PR description. AI use itself carries no penalty, but suspected undisclosed use leads to rejection.",
+        "rules": [
+          2
+        ],
+        "conditions": [
+          2
+        ],
+        "exceptions": []
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "primary": 34,
+        "note": "Before submission, pass formatting without changes, lint and relevant tests. JS/TS-only work can use lint-js. The precommit shortcut checks formatting and JS/TS lint only. No documentation waiver is stated.",
+        "rules": [
+          34,
+          31
+        ],
+        "conditions": [
+          32,
+          33,
+          35
+        ],
+        "exceptions": [
+          33
+        ]
+      }
+    ],
+    "tasks": [
+      {
+        "number": 37510,
+        "discussion": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "The coding and disclosure checks cover AI assistance in writing contributions generally, including a documentation translation. The bounty proposal does not establish an exception.",
+          "ids": [
+            2
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. The submission checklist has no documentation exemption. Only relevant tests must pass, and the title does not establish which tests are relevant. A translation alone does not qualify for the JS/TS-only lint alternative.",
+          "ids": [
+            31,
+            32,
+            33,
+            34
+          ]
+        }
+      },
+      {
+        "number": 37489,
+        "discussion": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and disclosure if AI suggestions help write the regression fix.",
+          "ids": [
+            2
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. Node compatibility and runtime tests are available for this regression. The precise suite depends on the patch. The narrower lint option depends on changing only JS/TS.",
+          "ids": [
+            31,
+            32,
+            33,
+            34
+          ]
+        }
+      },
+      {
+        "number": 37065,
+        "discussion": {
+          "fit": "unknown",
+          "note": "",
+          "ids": []
+        },
+        "coding": {
+          "fit": "applies",
+          "note": "See coding and disclosure if AI helps implement target support. No platform-specific exception is stated.",
+          "ids": [
+            2
+          ]
+        },
+        "tests": {
+          "fit": "applies",
+          "note": "See tests. Target support has no stated submission waiver or special mandatory suite. The changed files determine whether the narrower lint option is available.",
+          "ids": [
+            31,
+            32,
+            33,
+            34
+          ]
+        }
+      }
+    ]
+  }
+]
