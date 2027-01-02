@@ -16,6 +16,10 @@ export function* coding({text,heading}) {
   if (/\b(?:can|may) use (?:any|whatever) tools\b.{0,140}human in the loop/.test(text)) yield ['coding','conditional']
   if (!automation.test(text+' '+heading)) return
   const tagged=/\bgood first issues?\b/.test(text)
+  if (tagged && /(?:prs?|pull requests?)\b.{0,60}\bai[- ]generated\b.{0,35}\bwill be (?:closed|rejected)/.test(text) && !/\bunless\b|not ai/.test(text)) {
+    yield ['label','forbid','submission']
+    return
+  }
   if (tagged && automation.test(text) && no.test(text) && !/not forbidden|do not forbid/.test(text)) {
     if (/content generation|any (?:ai-generated )?content/.test(text)) yield ['label','forbid','content']
     else if (/\b(?:fix|solve|implement)\b.{0,60}issues?/.test(text) && /(?:tools?|ai|llms?) (?:must not be used|to fix|to solve)/.test(text)) yield ['label','forbid','fix']

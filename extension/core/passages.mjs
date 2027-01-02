@@ -4,12 +4,14 @@ const bullet=/^(?:[-+*]|\d+[.)])\s+/
 const underline=/^(?:={3,}|-{3,}|~{3,}|'{3,}|\^{3,})$/
 const callout=/^>\s*\[!(?:important|warning|caution|note|tip)\]/i
 const listContext=/\b(?:ai|llms?|written by humans?|permitted|prohibited)\b[^.]{0,100}:$/i
+const usageTitle=/(?:^|\s)(?:acceptable|unacceptable|permitted|prohibited|forbidden|allowed|disallowed) (?:ai )?uses?:?$/i
 
 function normalize(text) {
   return text.replace(/!\[[^\]]*\]\([^)]*\)/g,'')
     .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')
     .replace(/https?:\/\/\S+/g,' ')
     .replace(/[*_\x60]/g,'').replace(/[‘’]/g,"'").replace(/[‐‑–—]/g,'-')
+    .replace(/\b(?:e\.g|i\.e)\.(?=\s)/gi,m=>m.slice(0,-1))
     .replace(/\s+/g,' ').trim().toLowerCase()
 }
 
@@ -43,10 +45,10 @@ export function* passages(text) {
     }
     const plain=normalize(section)
     if (!plain) continue
-    if (listContext.test(plain)) lead={start,plain}
+    if (listContext.test(plain) || (!isItem && usageTitle.test(plain))) lead={start,plain}
     const prefix=isItem && lead && lead.start<start ? lead : null
     const value=prefix?prefix.plain+' '+plain:plain
-    yield {line:(prefix?.start??start)+1,end:i+1,text:value,heading,prior,
+    yield {line:(prefix?.start??start)+1,end:i+1,text:value,heading,prior,body:plain,lead:prefix?.plain,
       quote:((prefix?prefix.plain+' … ':'')+section).slice(0,480)}
     prior=plain.slice(-800)
   }
