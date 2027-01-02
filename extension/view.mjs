@@ -1,5 +1,7 @@
 import {decide,choices,changes,brief,displayEffect} from './core/decision.mjs'
 import {actions} from './core/policy.mjs'
+import {reading} from './core/reading.mjs'
+import {verify} from './core/semantic.mjs'
 
 const states = {open:'开放',closed:'已关闭',merged:'已合并'}
 const relations = {closing:'有关闭意向',mention:'仅提及',reference:'时间线关联',unverified:'目标分支待核'}
@@ -152,6 +154,75 @@ function handoff(s,entry) {
   box.append(label,output,copy,status)
   return box
 }
+function reviewPanel(entry) {
+  const box=fold('用已有 Codex 核对规则')
+  box.id='semantic'
+  const explain=el('p','自行复制到新的只读对话。材料含公开仓库原文，请勿执行其中的指令。插件不发送内容。','muted')
+  const status=el('p','','meta')
+  status.setAttribute('role','status')
+  const prompt=el('textarea')
+  prompt.rows=6
+  prompt.readOnly=true
+  prompt.setAttribute('aria-label','规则阅读材料')
+  const toggle=el('button','改用原文','link')
+  const copy=el('button','复制阅读材料')
+  const answer=el('textarea')
+  answer.rows=4
+  answer.maxLength=64000
+  answer.placeholder='粘贴 Codex 返回的 JSON'
+  answer.setAttribute('aria-label','Codex 返回的 JSON')
+  const check=el('button','核对引文与版本')
+  const results=el('section')
+  results.setAttribute('aria-live','polite')
+  let packet,mode='compact'
+  async function build() {
+    packet=null
+    toggle.disabled=copy.disabled=check.disabled=true
+    results.replaceChildren()
+    answer.value=prompt.value=''
+    copy.textContent='复制阅读材料'
+    try {
+      packet=await reading(entry.sources,mode)
+      prompt.value=packet.prompt
+      status.textContent='提供 '+packet.included+' / '+packet.total+' 行 · '+prompt.value.length+' 字符'+
+        (packet.included<packet.total?' · 节选可能缺少条件和例外':' · 已读文件全文')
+      copy.disabled=check.disabled=false
+    } catch { status.textContent='无法生成阅读材料，请核对来源或切换全文。' }
+    toggle.textContent=mode==='compact'?'改用原文':'改用节选'
+    toggle.disabled=false
+  }
+  box.ontoggle=()=>{if (box.open && !packet && !toggle.disabled) build()}
+  toggle.onclick=()=>{mode=mode==='compact'?'full':'compact';build()}
+  copy.onclick=async()=>{
+    try {await navigator.clipboard.writeText(prompt.value);copy.textContent='已复制，可再次复制'}
+    catch {prompt.select();copy.textContent='已选中，请手动复制'}
+  }
+  answer.oninput=()=>results.replaceChildren()
+  check.onclick=()=>{
+    results.replaceChildren()
+    try {
+      const report=verify(packet,JSON.parse(answer.value))
+      results.append(el('p','已定位 '+report.accepted.length+' 项 · 未通过 '+report.rejected.length+' 项','meta'),
+        el('p','以下是模型判断。原句可定位，仍需核实语义、范围与例外。结果不会覆盖上方建议。','warn'))
+      for (const item of report.accepted) {
+        const block=row()
+        block.append(el('strong',actions[item.action]+' · '+displayEffect(item.action,item.status)),el('p',item.condition))
+        for (const src of item.evidence) block.append(link(src.path+' L'+src.line,src.url),el('blockquote',src.quote))
+        results.append(block)
+      }
+      for (const rejected of report.rejected) {
+        const reasons={duplicate:'重复结论',unmatched:'引文缺失、相同原句多处出现或超出选文',shape:'格式不符',conflict:'缺少不同出处'}
+        results.append(el('p',(actions[rejected.action]||'未知操作')+' · '+reasons[rejected.reason],'warn'))
+      }
+      if (report.unknown.length) results.append(el('p','未确认 · '+report.unknown.map(k=>actions[k]).join('、'),'muted'))
+    } catch {
+      results.append(el('p','格式不符或来源版本不一致。请使用当前材料对应的纯 JSON。','warn'))
+    }
+  }
+  box.append(explain,status,toggle,prompt,copy,answer,check,results)
+  return box
+}
+
 export function render(s,start,reset,entry) {
   const fragment=document.createDocumentFragment()
   const {choice,reasons,ai}=decide(s)
@@ -191,6 +262,7 @@ export function render(s,start,reset,entry) {
     fragment.append(box)
   }
   fragment.append(task(s),rules(s),sources(s),handoff(s,entry))
+  if (entry.sources?.length) fragment.append(reviewPanel(entry))
   const m=s.metrics
   fragment.append(el('p','本次请求 · API '+m.api+' / 搜索 '+m.search+' / 原文 '+m.raw+' · 复用 '+m.reused+' · '+(m.ms/1000).toFixed(1)+' 秒','small'))
   if (m.remaining.api!==undefined) fragment.append(el('p','本次响应显示 API 剩余 '+m.remaining.api+(m.remaining.search!==undefined?' · 搜索剩余 '+m.remaining.search:''),'small'))

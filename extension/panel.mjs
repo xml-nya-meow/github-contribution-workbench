@@ -78,12 +78,13 @@ $('target').onsubmit=async e=>{
   $('run').className='busy'
   status('正在核对任务和项目文件。已有结果尚未刷新。')
   try {
-    const result=await scan(current,{scope:$('scope').value.trim(),cache,signal:controller.signal})
+    let sources=[]
+    const result=await scan(current,{scope:$('scope').value.trim(),cache,signal:controller.signal,onSources:docs=>{sources=docs}})
     if (sequence!==id) return
     const previous=history.get(k)
     history.delete(k)
     if (history.size>=8) history.delete(history.keys().next().value)
-    history.set(k,{start:previous?.start||result,latest:result,goal:previous?.goal})
+    history.set(k,{start:previous?.start||result,latest:result,goal:previous?.goal,sources})
     show()
   } catch(error) {
     if (sequence!==id) return
