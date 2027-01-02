@@ -1,0 +1,53 @@
+import {visibleLines} from './documents.mjs'
+
+const bullet=/^(?:[-+*]|\d+[.)])\s+/
+const underline=/^(?:={3,}|-{3,}|~{3,}|'{3,}|\^{3,})$/
+const callout=/^>\s*\[!(?:important|warning|caution|note|tip)\]/i
+const listContext=/\b(?:ai|llms?|written by humans?|permitted|prohibited)\b[^.]{0,100}:$/i
+
+function normalize(text) {
+  return text.replace(/!\[[^\]]*\]\([^)]*\)/g,'')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')
+    .replace(/https?:\/\/\S+/g,' ')
+    .replace(/[*_\x60]/g,'').replace(/[‘’]/g,"'").replace(/[‐‑–—]/g,'-')
+    .replace(/\s+/g,' ').trim().toLowerCase()
+}
+
+// Assemble wrapped prose once. Starting a fresh parse at each continuation
+// loses qualifiers and can turn a negated requirement into an instruction.
+export function* passages(text) {
+  const lines=visibleLines(text)
+  let heading='',alert=false,lead=null,prior=''
+  for (let i=0;i<lines.length;i++) {
+    let raw=lines[i].trim()
+    if (!raw) {alert=false;continue}
+    if (callout.test(raw)) { alert=true;continue }
+    if (!raw.startsWith('>')) alert=false
+    if (/^>\s*\*\*[^*]{1,65}:\s*/.test(raw)) alert=true
+    if (/^>/.test(raw) && !alert) continue
+    raw=raw.replace(/^>\s*/,'')
+    if (/^#{1,6}\s/.test(raw) || underline.test(lines[i+1]?.trim()||'')) {
+      heading=normalize(raw.replace(/^#+\s*/,''))
+      prior=''; lead=null
+      continue
+    }
+    if (underline.test(raw) || /^\[.+?\]:/.test(raw) || /^\.\.\s+_/.test(raw)) continue
+    const start=i, isItem=bullet.test(raw)
+    if (!isItem || i-(lead?.start??i)>12) lead=null
+    let section=raw.replace(bullet,'').slice(0,1800)
+    while (i+1<lines.length && i-start<9 && section.length<1800 && !/[.!?。:]$/.test(section.trimEnd())) {
+      const next=lines[i+1].trim()
+      if (!next || /^(?:#|>|\.\.\s|\[.+?\]:)/.test(next) || bullet.test(next) || underline.test(next)) break
+      section+=' '+next.slice(0,1000)
+      i++
+    }
+    const plain=normalize(section)
+    if (!plain) continue
+    if (listContext.test(plain)) lead={start,plain}
+    const prefix=isItem && lead && lead.start<start ? lead : null
+    const value=prefix?prefix.plain+' '+plain:plain
+    yield {line:(prefix?.start??start)+1,end:i+1,text:value,heading,prior,
+      quote:((prefix?prefix.plain+' … ':'')+section).slice(0,480)}
+    prior=plain.slice(-800)
+  }
+}

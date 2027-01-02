@@ -1,3 +1,4 @@
+import {passages} from './passages.mjs'
 import {sourceUrl} from './sources.mjs'
 
 // Each match is a lead for a reader. Never treat the surrounding document
@@ -13,42 +14,8 @@ export const effects = {
   free:'无需等待', caution:'建议谨慎', conflict:'有冲突', unknown:'未识别'
 }
 
-// Split wrapped list items and prose into bounded two- or three-line windows.
-// Quoted examples and bibliography titles are common sources of false bans.
-function* passages(text) {
-  const lines = text.replace(/<!--[\s\S]*?(?:-->|$)/g, m=>m.replace(/[^\n]/g,' ')).split(/\r?\n/)
-  let fence = '', skip = false
-  const usable = []
-  for (const raw of lines) {
-    const line = raw.trim()
-    const mark = line.match(/^(\x60{3,}|~{3,})/)?.[1]
-    if (mark && (!fence || fence[0] === mark[0] && mark.length >= fence.length)) fence = fence ? '' : mark
-    if (!fence && /^#{1,6}\s/.test(line)) skip = /^#+\s+(references|examples|bibliography)\b/i.test(line)
-    usable.push(mark || fence || skip || /^(>|\[.+?\]:|#{1,6}\s)/.test(line) ? '' : line.slice(0,600))
-  }
-  let lead=null
-  for (let i=0;i<usable.length;i++) {
-    if (/^#{1,6}\s/.test(lines[i].trim())) lead=null
-    if (!usable[i]) continue
-    if (i>0 && /(?:\bnot|\bnever|\bdon't|\bnot required to|\bno need to|\bnot necessary to)\s*$/i.test(usable[i-1])
-      && !/^(?:[-+*]|\d+\.)\s/.test(usable[i])) continue
-    const plain=usable[i].replace(/[*_\x60]/g,'')
-    if (/^(do not use ai for|how you may use ai):$/i.test(plain)) lead={i,plain}
-    else if (!/^(?:[-+]|\d+\.)\s/.test(plain)) lead=null
-    let section = usable[i]
-    let end = i
-    while (end < i+2 && usable[end+1] && !/^(?:[-+*]|\d+\.)\s/.test(usable[end+1]) && !/[.!?。]$/.test(section)) {
-      section += ' '+usable[++end]
-    }
-    yield {line:i+1,end:end+1,text:section.replace(/[\x60*]/g,'').toLowerCase(),quote:section.slice(0,360)}
-    if (lead && lead.i<i && i-lead.i<=8) {
-      const item=section.replace(/^(?:[-+*]|\d+\.)\s+/,'')
-      yield {line:lead.i+1,end:end+1,text:(lead.plain+' '+item).toLowerCase(),quote:lead.plain+' … '+item.slice(0,280)}
-    }
-  }
-}
-
 function* classify(s) {
+  if (/\bnot (?:required|obliged) to\b/.test(s)) return
   if (/^do not use ai for: creating novel code/.test(s)) yield ['coding','conditional',undefined,'禁止生成新代码。测试范围及例外需核对原文。']
   if (/^how you may use ai: (?:for exploring the codebase|to automate mechanical tasks)/.test(s)) yield ['coding','conditional',undefined,'允许的辅助操作按清单列出，请检查适用范围。']
   if (/write pr descriptions and comments by hand/.test(s)) {
