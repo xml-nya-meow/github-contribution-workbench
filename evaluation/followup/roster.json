@@ -1,0 +1,146 @@
+[
+  {
+    "repo": "open-telemetry/opentelemetry-python",
+    "rev": "fa19bcdf2a8371c00c17cc2ff16af235741f724c",
+    "branch": "main",
+    "files": [
+      "CONTRIBUTING.md",
+      "AGENTS.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      "AGENTS.md": "agents"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "a50dc58d559d494da734ff0a7ef6648436796278d344863eb56fe4de63a0fe31",
+      "AGENTS.md": "050f5ea1b4b167f7d97010acce7f6a5d90cef783cf1e3234ce8dfce78a7d06e1"
+    },
+    "issues": [
+      {
+        "number": 6213,
+        "labels": [],
+        "state": "open",
+        "assigned": false,
+        "updatedAt": "2027-01-02T13:37:11Z",
+        "facts": "9f3942fc5ea46da9f7c8bfd1ec8e3c5167bc4d00b4c9f9dd1827368cc05d976e"
+      },
+      {
+        "number": 6137,
+        "labels": [],
+        "state": "closed",
+        "assigned": false,
+        "updatedAt": "2026-12-23T22:13:39Z",
+        "facts": "b1f85afea755973bd0a603b262b595cea1d022d297671d09f6caff64444b8af4"
+      },
+      {
+        "number": 6212,
+        "labels": [
+          "feature-request"
+        ],
+        "state": "open",
+        "assigned": false,
+        "updatedAt": "2027-01-02T03:49:45Z",
+        "facts": "7c70223fb3c5ceb06d73969f51d408fd74d4d289ffca1079b290ae9e908fa466"
+      }
+    ]
+  },
+  {
+    "repo": "quarkusio/quarkus",
+    "rev": "388550513673af15d1cce079abbf1f7f881a7ad2",
+    "branch": "main",
+    "files": [
+      "CONTRIBUTING.md",
+      "AGENTS.md",
+      ".github/PULL_REQUEST_TEMPLATE.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      "AGENTS.md": "agents",
+      ".github/PULL_REQUEST_TEMPLATE.md": "pullTemplate"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "551a8021a3c2255cc859b9f0ced508f6936794db3b111734547df7336d67130d",
+      "AGENTS.md": "38d2d477d6e6f1749e30301b84679eea4cf13c48a18948453076d98f8299cfa0",
+      ".github/PULL_REQUEST_TEMPLATE.md": "4e5a1d4b545723f09060e495fe49389ba00568b76795e963760d9fec472a9942"
+    },
+    "issues": [
+      {
+        "number": 59677,
+        "labels": [
+          "triage/needs-triage"
+        ],
+        "state": "open",
+        "assigned": false,
+        "updatedAt": "2027-01-01T05:03:10Z",
+        "facts": "6d6627daf724a3274e092a58de7f4ea3e23c982b40d3e5aa2cb73b3ee64365ef"
+      },
+      {
+        "number": 59663,
+        "labels": [
+          "kind/extension-proposal",
+          "area/quarkiverse"
+        ],
+        "state": "closed",
+        "assigned": false,
+        "updatedAt": "2026-12-28T22:31:21Z",
+        "facts": "ab48100352c40fbac7f21262c175107f428e88b73761a3ce9ea8a29b61375daa"
+      },
+      {
+        "number": 59581,
+        "labels": [
+          "area/rest-client",
+          "env/windows"
+        ],
+        "state": "open",
+        "assigned": false,
+        "updatedAt": "2026-12-23T05:43:09Z",
+        "facts": "5ec324716a013bc3600b1b6b82eedb245b9cf82d0f34fc98da1f85c2cc56b8d9"
+      }
+    ]
+  },
+  {
+    "repo": "tildearrow/furnace",
+    "rev": "b6c54c82d35d2f81519788b0511ff9a76d2a008f",
+    "branch": "master",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "2c244ceccf9318486a70936659fa48f04aeabb97ce48a062738203f5d52d10b4"
+    },
+    "issues": [
+      {
+        "number": 3002,
+        "labels": [
+          "bug",
+          "done"
+        ],
+        "state": "closed",
+        "assigned": true,
+        "updatedAt": "2026-12-28T22:47:56Z",
+        "facts": "40a46d06257f600f01a4bcd3e7f5d9329e7ae0d1622bef74cbfc86fc58199b4b"
+      },
+      {
+        "number": 2985,
+        "labels": [
+          "bug"
+        ],
+        "state": "open",
+        "assigned": false,
+        "updatedAt": "2026-11-12T19:08:22Z",
+        "facts": "57c2607651b12fe70ab92cdd226d6659219310ee333199084498e3402f695853"
+      },
+      {
+        "number": 2972,
+        "labels": [],
+        "state": "closed",
+        "assigned": false,
+        "updatedAt": "2026-10-30T12:04:33Z",
+        "facts": "3432baaaaa8c1cce48b24216fc8a0ff21642c1547e483fd7d30bf96143a3aa8d"
+      }
+    ]
+  }
+]

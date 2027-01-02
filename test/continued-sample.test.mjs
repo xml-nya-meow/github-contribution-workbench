@@ -1,14 +1,17 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {readFile} from 'node:fs/promises'
-import sample from '../evaluation/continued/roster.json' with {type:'json'}
+import long from '../evaluation/continued/roster.json' with {type:'json'}
+import final from '../evaluation/followup/roster.json' with {type:'json'}
 import previous from '../evaluation/incremental/roster.json' with {type:'json'}
 import older from '../evaluation/numbered/sample.json' with {type:'json'}
 import semantic from '../evaluation/semantic/sample.json' with {type:'json'}
 
-test('continued readings use a disjoint pinned sample in the declared order',async()=>{
-  const plan=await readFile(new URL('../evaluation/continued/protocol.md',import.meta.url),'utf8')
+for (const [study,sample,n] of [['continued',long,6],['followup',final,3]]) {
+test(study+' uses a disjoint pinned sample in the declared order',async()=>{
+  const plan=await readFile(new URL('../evaluation/'+study+'/protocol.md',import.meta.url),'utf8')
   const known=[...previous,...older,...semantic]
+  if (study==='followup') known.push(...long)
   for (const group of ['A','B','C','D','E']) {
     for (const type of ['policies',...('ABC'.includes(group)?['pairs']:[])]) {
       const dir='../evaluation/blind/'+group+'/'+type+'.json'
@@ -18,7 +21,7 @@ test('continued readings use a disjoint pinned sample in the declared order',asy
   const owner=row=>row.repo.split('/')[0].toLowerCase()
   const owners=new Set(known.map(owner)),digests=new Set()
   let pos=-1
-  assert.equal(sample.length,6)
+  assert.equal(sample.length,n)
   for(const r of sample) {
     assert.ok(plan.indexOf('. '+r.repo+'\n')>pos)
     pos=plan.indexOf('. '+r.repo+'\n')
@@ -39,3 +42,4 @@ test('continued readings use a disjoint pinned sample in the declared order',asy
     }
   }
 })
+}
