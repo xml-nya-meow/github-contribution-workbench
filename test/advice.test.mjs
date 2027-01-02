@@ -42,8 +42,27 @@ test('issue questions preserve exceptions, isolate public facts and reject stale
   p.coding.detail='allow'
   assert.deepEqual(checkIssue(q,p).rows.map(a=>a.fit),['unknown','unknown','unknown'])
   assert.equal(checkIssue(q,p).rows.filter(a=>a.rejected).length,2)
+  assert.deepEqual(checkIssue(q,p).rows.map(r=>r.reason),[undefined,'nonempty_unknown','unavailable_id'])
   assert.throws(()=>issueQuestion({...s(1),work:null},f))
   assert.throws(()=>issueQuestion(s(1),{...f,report:{...f.report,snapshot:'stale'}}))
+})
+
+test('explain a rejected task cell without retaining the invalid claim or changing valid answers',async()=>{
+  const q=issueQuestion(s(1),await fixture())
+  for (const [bad,reason] of [[{ids:[]},'no_citation'],[{ids:[3,3]},'duplicate_id'],
+    [{ids:'bad'},'shape'],[{detail:'hidden\u0000text'},'detail'],[{ids:[123]},'unavailable_id']]) {
+    const input=proposal(1)
+    Object.assign(input.tests,bad)
+    const row=checkIssue(q,input).rows[2]
+    assert.deepEqual(row,{topic:'tests',fit:'unknown',detail:'',ids:[],evidence:[],rejected:true,reason})
+  }
+  const code=await sectionReader([{repo:'p/q',path:'guide.md',rev:'a'.repeat(40),text:'Test.\n\n~~~\nrun-tests\n~~~'}])
+  const candidate=proposal(1)
+  candidate.tests.ids=[3]
+  const check=()=>checkIssue({packet:code.start,facts:q.facts},candidate).rows[2]
+  assert.equal(check().reason,'unintroduced_code')
+  candidate.tests.ids=[1,3]
+  assert.equal(check().reason,undefined)
 })
 
 test('isolated issue turns omit prior task text and full history only receives the next question',async()=>{

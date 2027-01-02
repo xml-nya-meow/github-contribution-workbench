@@ -69,16 +69,27 @@ export function issueQuestion(snapshot,reading,history=false) {
 const exact=(obj,schema)=>obj && typeof obj==='object' && !Array.isArray(obj) &&
   Object.keys(obj).length===schema.required.length && schema.required.every(k=>Object.hasOwn(obj,k))
 
+function issueRejection(a,packet,evidence) {
+  if (!exact(a,answer) || !fits.includes(a.fit) || typeof a.detail!=='string' ||
+      !Array.isArray(a.ids)) return 'shape'
+  if (a.detail.length>900 || /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(a.detail)) return 'detail'
+  if (a.fit==='unknown') return a.detail || a.ids.length?'nonempty_unknown':undefined
+  if (!a.detail.trim()) return 'detail'
+  if (evidence) return
+  if (!a.ids.length) return 'no_citation'
+  if (a.ids.some(id=>!Number.isSafeInteger(id) || !packet.byId.has(id))) return 'unavailable_id'
+  if (new Set(a.ids).size!==a.ids.length) return 'duplicate_id'
+  return 'unintroduced_code'
+}
+
 export function checkIssue({packet,facts},raw) {
   if (!exact(raw,issueSchema) || raw.number!==facts.number) throw Error('Wrong issue or response shape')
   const rows=[]
   for (const topic of topics) {
     const a=raw[topic]
     const evidence=a?.fit==='unknown'?[]:resolveIds(packet,a?.ids)
-    const valid=exact(a,answer) && fits.includes(a.fit) && typeof a.detail==='string' &&
-      a.detail.length<=900 && !/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(a.detail) &&
-      (a.fit==='unknown'?a.detail==='' && Array.isArray(a.ids) && !a.ids.length:a.detail.trim() && evidence)
-    rows.push(valid?{topic,...a,evidence}:{topic,fit:'unknown',detail:'',ids:[],evidence:[],rejected:true})
+    const reason=issueRejection(a,packet,evidence)
+    rows.push(reason?{topic,fit:'unknown',detail:'',ids:[],evidence:[],rejected:true,reason}:{topic,...a,evidence})
   }
   return {number:facts.number,rows}
 }
