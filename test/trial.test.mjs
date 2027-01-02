@@ -2,6 +2,12 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {trial,reconstruct,sequence,model} from '../evaluation/incremental/trial.mjs'
 import {fixture} from '../evaluation/incremental/fixtures.mjs'
+import {publicFacts} from '../extension/core/applicability.mjs'
+import {rebuild} from '../evaluation/incremental/rebuild.mjs'
+import {sha} from '../evaluation/incremental/source.mjs'
+import {mkdtemp,mkdir,rm,writeFile} from 'node:fs/promises'
+import {join} from 'node:path'
+import {tmpdir} from 'node:os'
 const row={repo:'a/demo',rev:'1'.repeat(40),branch:'main',issues:[1,2,3].map(number=>({number,state:'open',labels:[],assigned:false}))}
 const docs=[{repo:row.repo,rev:row.rev,path:'guide.md',type:'guide',
   text:'# Local\n\nContact us.\n\n# Background\n\n'+'Historical fact.\n\n'.repeat(360)}]
@@ -64,4 +70,34 @@ test('a failed turn is visible and cannot be substituted with the previous issue
   assert.equal(run.failed,true)
   assert.deepEqual(run.issues.map(i=>i.number),[1])
   assert.ok(run.wallMs>0)
+})
+test('local evidence replay can produce blinded cards without disclosing the arm or duration',async t=>{
+  const folder=await mkdtemp(join(tmpdir(),'paired-test-'))
+  t.after(()=>rm(folder,{recursive:true,force:true}))
+  const file=docs[0].path
+  const spec={...row,types:{[file]:'guide'},files:[file],digests:{[file]:sha(docs[0].text)},issues:[]}
+  const titles={}
+  await mkdir(join(folder,row.repo),{recursive:true})
+  await writeFile(join(folder,row.repo,file),docs[0].text)
+  for (const [i,issue] of row.issues.entries()) {
+    const {snapshot}=await load(i)
+    spec.issues.push({...issue,facts:sha(JSON.stringify(publicFacts(snapshot)))})
+    titles[issue.number]=snapshot.work.title
+  }
+  await writeFile(join(folder,row.repo,'titles.json'),JSON.stringify(titles))
+  const unknown={fit:'unknown',ids:[]}
+  const ref={repo:row.repo,checks:[{key:'discussion',status:'require',primary:2,rules:[2],conditions:[],exceptions:[]}],
+    tasks:row.issues.map(({number})=>({number,coding:unknown,tests:unknown,discussion:{fit:'applies',ids:[2]}}))}
+  let reference
+  for (const arm of sequence(0)) {
+    const result=await trial(row,arm,load,{host:mock([]),reference})
+    if (arm==='full') reference=result
+    await writeFile(join(folder,'0-'+arm+'.json'),JSON.stringify(result))
+  }
+  const {packet,sample}=await rebuild(folder,folder,0,spec,ref)
+  assert.equal(packet.ordered.length,4)
+  assert.doesNotMatch(packet.prompt,/wallMs|setupMs|initialChars|input_tokens|"arm"/)
+  assert.equal(sample.demand.policy.rows.filter(r=>r.anchored).length,1)
+  assert.equal(sample.full.tasks.flat().filter(r=>r.anchored).length,3)
+  assert.equal(sample.reuse.policy,undefined)
 })
