@@ -39,6 +39,12 @@ test('recognize checks without upgrading suggestions and commands',()=>{
   assert.equal(read('You do not need to add tests.').tests.status,'unknown')
   assert.equal(read('Run tests.').tests.status,'unknown')
   assert.equal(read('You must not add tests for this.').tests.status,'unknown')
+  assert.equal(read('Build locally, then manually test your changes before submitting a PR.').tests.status,'require')
+  assert.equal(read('We could not test your changes before merging the PR.').tests.status,'unknown')
+  assert.equal(read('Do not manually test your changes before opening a PR.').tests.status,'unknown')
+  assert.equal(read('Contributions with test coverage are easier to accept.').tests.status,'caution')
+  assert.equal(read('.. rst-class:: checklist\n\n- All unit tests pass.').tests.status,'require')
+  assert.equal(read('All unit tests pass.').tests.status,'unknown')
 })
 test('distinguish contributor eligibility from submission and review requirements',()=>{
   assert.equal(read('We do not accept pull requests from non-maintainers.').access.status,'forbid')

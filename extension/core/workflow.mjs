@@ -20,7 +20,7 @@ const tests=/\b(?:unit |regression |integration |automated |new |existing )?test
 const testVerb=/\b(?:add|write|run|include|create|provide|execute|update|cover|pass|have|accompanied by|accompany|require)\b.{0,48}\btests?\b|\btests? (?:must |should )?(?:be (?:provided|included|added|written)|pass|are required)\b|\btest (?:it|the changes?|your (?:code|changes?|work))\b/
 const beforeWork=/\b(?:before (?:you )?(?:start|begin|work|cod|writ|implement)|prior to (?:start|work)|beforehand)/
 
-export function* workflow({text,heading,prior}) {
+export function* workflow({text,heading,prior,checklist}) {
   for (const s of text.split(/(?<=[.!?])\s+/)) {
     if (/^(?:(?:we (?:do not|don't)|(?:this (?:project|repository)|the [\w -]+ project) does not) accept|we are (?:currently )?not accepting) (?:external |outside )?(?:contributions|pull requests)[.!]?$|^this is a read-only (?:repository|tracker)[.!]?$|^不接受外部贡献。?$/.test(s)) {
       yield ['access','forbid']
@@ -78,7 +78,12 @@ export function* workflow({text,heading,prior}) {
 
     if (exemption || /\b(?:must not|do not|don't|never|no|avoid) (?:add|run|write|include|require|tests?)\b|\bnot (?:required|needed|necessary|mandatory)\b/.test(s)) continue
     const imperative=/^(?:please )?(?:add|write|run|include|create|provide|execute|update|test|cover|pass|check|verify|ensure)\b/
-    if ((tests.test(s) && testVerb.test(s) && (mandate.test(s) || soft.test(s) ||
+    const manual=/\b(?:manually )?test (?:your |the )?(?:work|changes|code|patch) before\b/.test(s) && pr.test(s)
+    const check=checklist && /(?:^|[- :])tests? (?:must )?pass\b/.test(s)
+    if (/\b(?:changes|contributions|patches) with test (?:cases|coverage)\b.{0,36}\b(?:easier|preferred|encouraged)\b/.test(s)) {
+      yield ['tests','caution']
+    } else if ((manual && !/\b(?:cannot|unable to|failed to|not|don't|never|how to|avoid|did you)\b/.test(s)) || check ||
+        (tests.test(s) && testVerb.test(s) && (mandate.test(s) || soft.test(s) ||
         (imperative.test(s) && (!/^(?:run|execute)\b/.test(s) || first.test(s) || /before|checklist/.test(heading))) ||
         /before you (?:push|submit)|successfully passes the ci tests/.test(s))) ||
         /必须.{0,10}测试|must pass (?:all )?ci (?:checks|tests)|successfully passes the ci tests|must come with a reproducer|should (?:also )?test the\b/.test(s) ||

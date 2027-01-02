@@ -19,7 +19,7 @@ function normalize(text) {
 // loses qualifiers and can turn a negated requirement into an instruction.
 export function* passages(text) {
   const lines=visibleLines(text)
-  let heading='',sectionId=0,alert=false,lead=null,prior=''
+  let heading='',sectionId=0,alert=false,lead=null,prior='',checklist=-1
   for (let i=0;i<lines.length;i++) {
     let raw=lines[i].trim()
     if (!raw) {alert=false;continue}
@@ -30,11 +30,13 @@ export function* passages(text) {
     raw=raw.replace(/^>\s*/,'')
     if (/^#{1,6}\s/.test(raw) || underline.test(lines[i+1]?.trim()||'')) {
       heading=normalize(raw.replace(/^#+\s*/,''))
-      sectionId++;prior=''; lead=null
+      sectionId++;prior=''; lead=null;checklist=-1
       continue
     }
     if (underline.test(raw) || /^\[.+?\]:/.test(raw) || /^\.\.\s+_/.test(raw)) continue
+    if (/^\.\. (?:rst-)?class::\s+checklist\b/i.test(raw)) {checklist=i;continue}
     const start=i, isItem=bullet.test(raw)
+    if (!isItem) checklist=-1
     if (!isItem || i-(lead?.start??i)>12) lead=null
     let section=raw.replace(bullet,'').slice(0,1800)
     while (i+1<lines.length && i-start<9 && section.length<1800 && !/[.!?。:]$/.test(section.trimEnd())) {
@@ -49,6 +51,7 @@ export function* passages(text) {
     const prefix=isItem && lead && lead.start<start ? lead : null
     const value=prefix?prefix.plain+' '+plain:plain
     yield {line:(prefix?.start??start)+1,end:i+1,text:value,heading,sectionId,prior,body:plain,lead:prefix?.plain,
+      checklist:checklist>=0 && start-checklist<=32,
       quote:((prefix?prefix.plain+' … ':'')+section).slice(0,480)}
     prior=plain.slice(-800)
   }
