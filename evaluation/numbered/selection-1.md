@@ -1,0 +1,11 @@
+# Selection and scope
+
+One independent model reader selected five public projects from distinct owners beginning with A through M. The screening excluded historical evaluation owners and checked the project documentation and tests for prior mentions. Public guide searches and targeted GitHub lookups favored English-language projects with identifiable contribution guidance. Four packets contain AI rules. One covers ordinary workflow alone. Three packets exceed 13,000 characters and two are short. This purposive selection cannot estimate policy prevalence or accuracy across GitHub.
+
+The default branch HEAD for each project was resolved through its public Git remote. Each listed file was downloaded as bytes from raw.githubusercontent.com at that commit. SHA-256 digests cover the unmodified bytes. Four packets use one guide each. A fifth pairs a guide with its explicitly linked agent policy. Only the listed texts count, regardless of rules on other pages, live issue activity or actual enforcement. Agent-directed statements are evidence about upstream policy only.
+
+All thirteen actions were assessed before predictions. Missing keys indicate insufficient evidence in the packet. Each primary line is one-based. The required list marks the decisive rule, conditions and exceptions, including supporting clauses in other sections. When a disclosure waiver and its exception share one physical line, that line carries both roles. A citation to that line alone cannot show that a reader understood both clauses.
+
+The claim category covers taking ownership of a ticket. Assignment requires explicit guidance about obtaining assignment before starting work. An instruction to avoid duplicates alone establishes neither. Issue association is distinct from advice to discuss a proposal. A review-stage license check does not itself prevent opening a PR. A ban on unsupervised agent submissions is scoped to that behavior. A rule requiring confirmation for each agent action is conditional. Restrictions on requesting automated reviews are recorded under review and do not imply a blanket ban on agent delivery. First-time contributor limits unrelated to AI belong under access.
+
+These judgments are a single independent reading of the frozen sources. Ambiguous language and alternatives to the designated evidence lines remain possible.

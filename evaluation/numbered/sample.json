@@ -1,0 +1,2397 @@
+[
+  {
+    "repo": "ggml-org/llama.cpp",
+    "rev": "38004c66c115636ed1c281e4f0d941f1da4bd963",
+    "files": [
+      "CONTRIBUTING.md",
+      "AGENTS.md"
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "a29cce10ec5b7a75b4b1bdacbd57c0d61b0c7a8f821c2ce8f64bcaa34f2deff9",
+      "AGENTS.md": "3d5ca2b0a0f73e39e7fc217b54d49156c3ee13e49f9e4e362b3240d5a07302be"
+    },
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "AGENTS.md",
+        "line": 3,
+        "note": "Upstream accepts generated code under human oversight. The user owns every line, must be able to defend the design, and must be able to review the entire change. Fully autonomous contributors are excluded. Agent rules exempt forks.",
+        "required": [
+          {
+            "path": "AGENTS.md",
+            "line": 3,
+            "kind": "rule"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 53,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 23,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 5,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "prose",
+        "status": "conditional",
+        "path": "AGENTS.md",
+        "line": 21,
+        "note": "Upstream agent-written public messages need an agent footer and the specified short format. Open with what changed and why, collapse lengthy material, and avoid headings, bold, emojis and long lists in comments. Use permanent line links for existing project code. Forks are exempt.",
+        "required": [
+          {
+            "path": "AGENTS.md",
+            "line": 21,
+            "kind": "rule"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 192,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 194,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 196,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 202,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 5,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "description",
+        "status": "conditional",
+        "path": "AGENTS.md",
+        "line": 21,
+        "note": "For upstream PRs, agents must name themselves in a footer, fill in the AI field and use the short format in each template section. Collapse lengthy material. Name models tested for shared code and use permanent line links for existing code. Performance changes need reproducible steps, full results, hardware and backend with measured claims. Forks are exempt.",
+        "required": [
+          {
+            "path": "AGENTS.md",
+            "line": 21,
+            "kind": "rule"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 22,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 192,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 194,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 196,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 198,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 200,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 202,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 5,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "posting",
+        "status": "conditional",
+        "path": "AGENTS.md",
+        "line": 16,
+        "note": "Upstream agents need user confirmation each time before commits, pushes, opening or commenting on issues and PRs, or submitting reviews. No unsupervised agents, PR bursts including drafts, or unsolicited third-party reviews. Only maintainers and the author should initiate automated reviews. Unsolicited test reports must demonstrate a specific regression. Forks are exempt.",
+        "required": [
+          {
+            "path": "AGENTS.md",
+            "line": 16,
+            "kind": "rule"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 23,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 18,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 19,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 20,
+            "kind": "exception"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 5,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "AGENTS.md",
+        "line": 22,
+        "note": "Upstream agents must answer the PR template AI field truthfully, identify the agent in a footer on all public text they write and use Assisted-by instead of Co-authored-by in commits. Forks are exempt.",
+        "required": [
+          {
+            "path": "AGENTS.md",
+            "line": 22,
+            "kind": "rule"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 21,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 17,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 5,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "AGENTS.md",
+        "line": 53,
+        "note": "The upstream user must own and be able to defend the design independently and bear responsibility for every line. Agents must keep changes reviewable by the user and check the full diff before pushing or opening a PR. Forks are exempt.",
+        "required": [
+          {
+            "path": "AGENTS.md",
+            "line": 53,
+            "kind": "rule"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 3,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 177,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 179,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 5,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "path": "AGENTS.md",
+        "line": 55,
+        "note": "Upstream agents need maintainer discussion before adding CLI tools. Large changes risk rejection without prior issue discussion. Large or novel patterns require user confirmation. For a materially different approach to overlapping work the user should explain it in the issue before a PR. Forks are exempt.",
+        "required": [
+          {
+            "path": "AGENTS.md",
+            "line": 55,
+            "kind": "rule"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 56,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 40,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 5,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 28,
+        "note": "Before publishing, run full local CI and check perplexity and speed. Bug fixes need reproduction and usually a failing regression test. Check ggml across backends and add operator tests when touched. New quantization types require a public small GGUF and comparisons for perplexity, divergence and CPU speed. Large changes need CI support. Upstream agents must test and name affected models for shared code and report reproducible performance results. Maintainers wait for CI before merging.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 28,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 18,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 29,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 30,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 31,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 35,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 36,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 37,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 38,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 39,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 174,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 198,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 200,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 59,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 5,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 21,
+        "note": "New contributors without a merged PR have one open PR at a time, drafts included, and must skip trivial fixes. Check for existing work first. Upstream agents cannot duplicate PRs, start on claimed work, submit isolated minor edits or contribute unsupervised. Bundle mechanical cleanups with substantive work. Large contributions need a collaborator for long-term review and maintenance. Agent rules exempt forks.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 21,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 20,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 22,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 186,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 17,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 38,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 39,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 23,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 171,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 173,
+            "kind": "condition"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 44,
+            "kind": "exception"
+          },
+          {
+            "path": "AGENTS.md",
+            "line": 5,
+            "kind": "exception"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "storybookjs/storybook",
+    "rev": "a1617d02954bf317f698838ce85a074c2610a45f",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "d07bf0d6e285d41f24ee18be403763d86ada5609f7918d05532dbf0dc9e0436e"
+    },
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 25,
+        "note": "Contributors can use AI as a personal assistant. A human must stand behind and open the PR with the official template and disclose the tool used.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 25,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 27,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "prose",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 31,
+        "note": "Keep a human voice in public. Maintainers hide AI comments on issues, PRs or discussions if inaccurate or unhelpful. Spam can lead to a ban.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 31,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 23,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "description",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 23,
+        "note": "Do not delegate your voice in the PR. A human must be involved, use the template and name any assisting tool. The guide gives no specific drafting procedure.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 23,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 25,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 27,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 27,
+        "note": "A real person must open issues and PRs with official templates. Wholly automated submissions get labeled and auto-close after three days unless a real person responds. That response affects closure only.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 27,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 29,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 27,
+        "note": "If AI helped create a PR, the submitter is asked to name the tool used.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 27,
+            "kind": "rule"
+          }
+        ]
+      },
+      {
+        "key": "tests",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 218,
+        "note": "For changes under /code or to other packages, run pnpm test from the root to catch regressions. A package path can narrow the run.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 218,
+            "kind": "rule"
+          }
+        ]
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 155,
+        "note": "Code contributors of any experience can submit from a fork. A human must open the PR with the official template.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 155,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 5,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 27,
+            "kind": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "immerjs/immer",
+    "rev": "06364d1444eb72619418154391762dc589c65890",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "c36831556b578753a16993557efca3263402c17f4c835a4b681e231bf923d943"
+    },
+    "checks": [
+      {
+        "key": "coding",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 27,
+        "note": "Contributors may write code with AI. There is no disclosure duty for coding alone.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 27,
+            "kind": "rule"
+          }
+        ]
+      },
+      {
+        "key": "disclosure",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 27,
+        "note": "Ordinary AI coding needs no disclosure. Authors are asked to disclose when they specifically sent a tool looking for bugs and it found the reported problem.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 27,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 27,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 17,
+        "note": "Fixes need a regression test failing without the change on supported data. Exclude unsupported behavior. Report bundle size before and after. Benchmark drafting, copying, finalizing or freezing changes.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 17,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 18,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 19,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 3,
+        "note": "Bug fixes are welcome. Check support and prior work first. Outside ordinary supported use, provide affected application code. Broken guarantees are sought. Plain JavaScript differences alone are usually declined. The special demand label needs real application evidence to proceed.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 3,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 9,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 10,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 13,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 23,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 11,
+            "kind": "exception"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "SeleniumHQ/selenium",
+    "rev": "5ced56eebff50f8827e0da4fdc73f4c63e4e09e9",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "722db3e2d06d5d181fdf03674a45af5f97740171e06809d781e1a95e687d431f"
+    },
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 64,
+        "note": "AI help with code, tests and documentation is allowed. Understand and review output before requesting review, explain it independently, respect rights, test fixes and features where possible and disclose substantial assistance in the PR with tool name and generated content.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 64,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 67,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 68,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 71,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 72,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 81,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 85,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 86,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "posting",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 75,
+        "note": "Bots or agents need direct human approval and human ownership of the result to open PRs, push commits or post review comments.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 75,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 76,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 71,
+        "note": "For substantial AI assistance, put the tool name and generated material in the PR description. Never add AI co-author tags to commits.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 71,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 72,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 77,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 67,
+        "note": "The author must read, review and understand all AI-assisted output before requesting review, and explain the change and rationale independently of the tool.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 67,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 68,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "discussion",
+        "status": "caution",
+        "path": "CONTRIBUTING.md",
+        "line": 110,
+        "note": "When adding a dependency, consider first checking alignment with committers via IRC or the mailing list.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 110,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 111,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 112,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 113,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 243,
+        "note": "Verify new and existing tests pass locally before pushing. Include tests for bug fixes and features wherever possible.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 243,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 244,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 81,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 52,
+        "note": "New contributors can submit fork PRs. Send changes to bundled third-party files upstream. Dependency upgrades and removal of unnecessary dependencies are welcome here.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 52,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 92,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 330,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 331,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 109,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 110,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 104,
+            "kind": "exception"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 105,
+            "kind": "exception"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 106,
+            "kind": "exception"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 107,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "issueLink",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 208,
+        "note": "When a commit fixes an issue, include Fixes #N in the commit message.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 208,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 209,
+            "kind": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "django/django",
+    "rev": "de3886e0126ca7eaec894471dce073b23ca791a0",
+    "files": [
+      "docs/internals/contributing/writing-code/submitting-patches.txt"
+    ],
+    "digests": {
+      "docs/internals/contributing/writing-code/submitting-patches.txt": "d7b0e242fe357b6d81a565aa37072925bf33d75424dc36d1bb4f073b072b6785"
+    },
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+        "line": 164,
+        "note": "AI may aid drafting, code generation and exploration. Human understanding and verification are mandatory. Identify the tools and tasks, check architecture, tests and documentation, pass the suite and checks and apply the contribution checklist.",
+        "required": [
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 164,
+            "kind": "rule"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 165,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 167,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 169,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 170,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 172,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 173,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 174,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 176,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+        "line": 169,
+        "note": "Any AI use in preparation requires identifying the tools and their purposes. Assisting tools must declare involvement, give name, version and exact use and flag possible noncompliance with reasons.",
+        "required": [
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 169,
+            "kind": "rule"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 167,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 195,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 198,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 201,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 202,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 217,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+        "line": 172,
+        "note": "Humans must verify all AI output, including architectural fit, suitable tests and docs, a passing full suite and relevant checks, and checklist compliance. No requests for automated AI review on upstream PRs. Personal forks may use such reviews before submission.",
+        "required": [
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 172,
+            "kind": "rule"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 165,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 167,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 173,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 174,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 176,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 185,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 186,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 189,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "claim",
+        "status": "conditional",
+        "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+        "line": 36,
+        "note": "Claim work you have time and ability to do by self-assignment. Create missing tickets. On accepted tickets confirm the reporter declined to patch and no one owns the issue. Months of inactivity may justify reassignment. Tiny changes can skip claiming. Update long efforts and release work you cannot pursue.",
+        "required": [
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 36,
+            "kind": "rule"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 39,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 47,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 51,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 52,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 54,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 65,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 84,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 86,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 93,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 58,
+            "kind": "exception"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 104,
+            "kind": "exception"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 106,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+        "line": 223,
+        "note": "New functionality involving design decisions needs wider discussion, especially breaking changes and deprecations. Propose or join feature ideas, explain need, approach and alternatives and link discussions. Discussion before writing a major proposal is recommended.",
+        "required": [
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 223,
+            "kind": "rule"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 224,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 225,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 233,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 235,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 236,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 245,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 271,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+        "line": 490,
+        "note": "Code PRs must pass the suite. Review reported coverage gaps, check accessibility for admin or rendered HTML changes, include a failing regression for bugs and exercise all new feature code. AI output must pass all relevant checks. Test locally in a project. Performance patches should provide before and after benchmarks and reproduction commands.",
+        "required": [
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 490,
+            "kind": "rule"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 491,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 494,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 509,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 519,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 174,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 400,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 425,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 426,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+        "line": 125,
+        "note": "Contributors can submit code PRs when ready. An accepted ticket is needed before nontrivial review. Pure typos and minor rewording are generally unsuitable first patches unless included with substantial accepted work. Experimental features are excluded. The CLA is optional. Trac patches are an alternative when PRs are impractical.",
+        "required": [
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 125,
+            "kind": "rule"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 446,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 447,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 250,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 476,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 127,
+            "kind": "exception"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 18,
+            "kind": "exception"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 20,
+            "kind": "exception"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 21,
+            "kind": "exception"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 22,
+            "kind": "exception"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 478,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "issueLink",
+        "status": "conditional",
+        "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+        "line": 477,
+        "note": "Nontrivial work needs an accepted Trac ticket before review. Mark the ticket as patched and clear outstanding flags. Experienced authors are encouraged to send trivial PRs without tickets. A small bug may skip claiming without necessarily being trivial.",
+        "required": [
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 477,
+            "kind": "rule"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 446,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 447,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 144,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 145,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 14,
+            "kind": "condition"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 478,
+            "kind": "exception"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 19,
+            "kind": "exception"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 104,
+            "kind": "exception"
+          },
+          {
+            "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+            "line": 106,
+            "kind": "exception"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "temporalio/sdk-dotnet",
+    "rev": "e74de5d6a95e9f5d4a8f0b88d9aff689dd4af12e",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "db6ff40a38923f3b87f1f47e16281cb4b9daf0b41368d919de89251a57cc5469"
+    },
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 277,
+        "note": "AI help is acceptable with personal responsibility for quality, correctness and maintenance. Understand and explain the fix, keep changes focused and self-review for correctness, test coverage where appropriate and project conventions before opening a PR.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 277,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 278,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 280,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 281,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 286,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 287,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 288,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 290,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "prose",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 281,
+        "note": "Contributors must show understanding in PR replies and design discussions. Entirely AI-driven interactions risk closure. Avoid verbose generated writing.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 281,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 280,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 282,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 283,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 290,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 286,
+        "note": "Before opening the PR, personally review generated code and documentation for correctness, appropriate testing and consistency with project style. Understand the issue and be able to explain the fix.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 286,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 287,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 288,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 280,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 281,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 49,
+        "note": "Open or join an issue before substantial feature work, behavior changes or API design changes. Record decisions there even after Slack discussions. Discuss legal edits with maintainers. Small bug fixes, documentation fixes and narrow maintenance may go directly to PR.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 49,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 50,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 53,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 54,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 55,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 268,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 273,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 57,
+            "kind": "exception"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 58,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 71,
+        "note": "Include tests for behavior changes, run local checks when practical and report validation in the PR. CI must pass before merge. Check generated code and docs before opening the PR and test where appropriate.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 71,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 72,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 65,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 69,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 286,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 287,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 57,
+        "note": "Contributors can send small bug fixes, documentation fixes and narrow maintenance directly as PRs. Substantial features, behavior changes and API design require prior issue discussion. All contributors need a completed CLA before merge.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 57,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 58,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 49,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 50,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 295,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 296,
+            "kind": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "date-fns/date-fns",
+    "rev": "a9739fb3e5384a810e90d7376446f6d84ecc5029",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "1da750be45d4266b6bcbe0f34e48b03c48a34e9f1a950458893ce896380b55fc"
+    },
+    "checks": [
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 52,
+        "note": "Contributors must write tests. The guide lists ways to run them without specifying a mandatory full-suite gate.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 52,
+            "kind": "rule"
+          }
+        ]
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 26,
+        "note": "Contributors can propose code changes including fixes, improvements and features via forks. New functions duplicating existing or native behavior or substantially increasing build size may be rejected or redirected to another package.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 26,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 24,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 64,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 43,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 44,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 45,
+            "kind": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "TanStack/router",
+    "rev": "7d0c668aa25625fa5e4a7c66cbe9e941bc9c624e",
+    "files": [
+      "CONTRIBUTING.md",
+      ".github/pull_request_template.md"
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "39083a2cfaa27dcf1760a470472ad7700417757a41b0b473ccb4480bf5705b4d",
+      ".github/pull_request_template.md": "5c37063f9ebe0f9f0f21af22da4bc6eddc87bb49c40a71d95b67730adf588dbd"
+    },
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 161,
+        "note": "Treat generated code and tests as drafts. Verify claims and behavior, adapt the work, remove unjustifiable material, understand and explain changes, and never paste output verbatim. Do not mass-submit unrelated or low-quality AI PRs.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 161,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 164,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 165,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 166,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "prose",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 163,
+        "note": "Review and rewrite generated issue reports and code comments in your own voice. Check claims, adapt the draft and remove anything you cannot justify. Never paste generated output unchanged.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 163,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 165,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "description",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 163,
+        "note": "Review and rewrite any generated PR description in your own voice. Verify claims and avoid verbatim output. Complete the template and checklist with a concise account of what changed and why.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 163,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 165,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 44,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 47,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 164,
+        "note": "Understand and explain every change, verify behavior against tests and documentation, check generated claims and remove unjustified content. The mandatory PR checklist confirms understanding of all code including AI output.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 164,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 165,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 44,
+            "kind": "condition"
+          },
+          {
+            "path": ".github/pull_request_template.md",
+            "line": 9,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 40,
+        "note": "Propose API changes in an issue and obtain maintainer sign-off before implementation. Check both open and closed PRs for duplicates before starting work.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 40,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 39,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 73,
+        "note": "Before opening a code PR, run at least lint, type and unit checks. Add unit tests for isolated behavior and end-to-end tests for browser or app workflows. Exercise affected examples. Confirm local testing or inapplicability in the mandatory checklist.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 73,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 76,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 77,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 78,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 88,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 44,
+            "kind": "condition"
+          },
+          {
+            "path": ".github/pull_request_template.md",
+            "line": 8,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 3,
+        "note": "Community PRs for Router and Start are welcome. Propose API changes in an issue and obtain approval before implementation. Use the required PR template and keep unrelated changes separate.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 3,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 40,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 44,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 46,
+            "kind": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "keras-team/keras",
+    "rev": "0394b2f2b4727a615785bc4bb2a59cf94c1dfdb9",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "a5f0882511c4df48527668109743d2b250697cc430e5160e27fb67f0eed6627e"
+    },
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 354,
+        "note": "AI can assist with code the author understands. Review, refine and test generated scaffolding, documentation drafts and test templates. Disclose any coding agent use in the PR. Human authors accept responsibility for code and license and intellectual property compliance.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 354,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 355,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 356,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 343,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 344,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 346,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 347,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 348,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 365,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 367,
+        "note": "Contributors must answer maintainers personally in code review, including architectural questions. Automatically generated responses to feedback are prohibited.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 367,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 368,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 369,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 370,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 362,
+        "note": "An autonomous agent must not take an issue through patch creation and PR submission without the contributor first performing comprehensive manual review and testing.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 362,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 363,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 364,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 343,
+        "note": "Any role for an AI coding agent in creating the PR must be declared in its description.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 343,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 344,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 356,
+        "note": "Authors must understand the fix and manually review, refine and test generated scaffolding, documentation drafts and test templates. An agent cannot submit an issue patch without comprehensive manual review and testing by the contributor.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 356,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 354,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 355,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 362,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 363,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 364,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 365,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 366,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 18,
+        "note": "Discuss changes in a GitHub issue before editing, opening one if needed. This is recommended, with possible closure of unsolicited complex fixes. Simple bug fixes or documentation fixes can go straight to PR.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 18,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 19,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 20,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 21,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 23,
+            "kind": "exception"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 24,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 29,
+        "note": "Run unit tests while preparing code and address failures. Application tests can be skipped. New operations require both paths tested with parameterization and immediate registration of flag cleanup. Agent-submitted issue patches require personal testing first.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 29,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 49,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 225,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 275,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 276,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 277,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 362,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 363,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 364,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 211,
+            "kind": "exception"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 212,
+            "kind": "exception"
+          }
+        ]
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 34,
+        "note": "External authors can submit a fork PR to master. Sign the CLA if needed after opening for the check to pass. Unsolicited complex fixes risk closure without prior issue discussion. Minor fixes may proceed directly.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 34,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 35,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 39,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 40,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 41,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 20,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 21,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 23,
+            "kind": "exception"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 24,
+            "kind": "exception"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "webpack/webpack",
+    "rev": "29dbab31fe762edafece3cc6dfd6c3f6ec3dc026",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "bbb2d876f338ae6fc2bd0e813d0522461f5efeaf1b705b0acf1793582a1cc627"
+    },
+    "checks": [
+      {
+        "key": "claim",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 94,
+        "note": "Comment on an issue you want to work on. If the assignee appears inactive, you can ask in a comment about reassignment if the original assignee has fully abandoned it. No wait for formal assignment is stated.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 94,
+            "kind": "rule"
+          }
+        ]
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 4,
+        "note": "Open an issue first for a new feature or API change. The guide also asks contributors to get feedback before sending a fork PR.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 4,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 5,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 47,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "tests",
+        "status": "caution",
+        "path": "CONTRIBUTING.md",
+        "line": 53,
+        "note": "Writing tests is recommended to improve the chance of acceptance.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 53,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 51,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 47,
+        "note": "Outside contributors are welcome to submit fork PRs after feedback. Open an issue first for new features and API changes.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 47,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 3,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 4,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 5,
+            "kind": "condition"
+          }
+        ]
+      },
+      {
+        "key": "issueLink",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 56,
+        "note": "For a major fix or feature ensure there is an issue, creating one if needed. Use closing keywords in the PR description for a related issue. These steps improve acceptance chances.",
+        "required": [
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 56,
+            "kind": "rule"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 51,
+            "kind": "condition"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "line": 57,
+            "kind": "condition"
+          }
+        ]
+      }
+    ]
+  }
+]
