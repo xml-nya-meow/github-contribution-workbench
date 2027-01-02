@@ -27,7 +27,7 @@ const controls=/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066
 const exactKeys=(o,keys)=>o && typeof o==='object' && !Array.isArray(o) &&
   Object.keys(o).length===keys.length && keys.every(k=>Object.hasOwn(o,k))
 
-function source(doc) {
+export function source(doc) {
   if (!validRepo(doc.repo) || !/^[a-f0-9]{40}$/.test(doc.rev) || typeof doc.path!=='string' ||
       /[\\\0]/.test(doc.path) || controls.test(doc.path) || doc.path.split('/').some(x=>!x || x==='.' || x==='..') ||
       typeof doc.text!=='string') throw Error('Invalid source')
