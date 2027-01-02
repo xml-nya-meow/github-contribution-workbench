@@ -1,0 +1,266 @@
+[
+  {
+    "repo": "florianv/swap",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 37,
+        "note": "AI assistance is allowed under continuous human responsibility and verification."
+      },
+      {
+        "key": "prose",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 54,
+        "note": "Edit generated issue or comment text for relevance and respond personally to reviewers."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 58,
+        "note": "Autonomous agents opening issues or PRs violate the participation rules and risk immediate closure."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 39,
+        "note": "Name the tool for substantial generation and mark generated code in commits. Brief completion is exempt."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 47,
+        "note": "Understand each edit independently, run checks, verify factual claims and remove unjustified changes."
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 9,
+        "note": "Propose changes larger than bug fixes in an issue first."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 27,
+        "note": "Cover changed behavior with tests and pass CI. AI-assisted work also requires local checks."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 3,
+        "note": "The project invites help through focused and tested contributions."
+      }
+    ]
+  },
+  {
+    "repo": "jeertmans/languagetool-rust",
+    "checks": [
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 72,
+        "note": "The testing instructions specifically request coverage for fixes and features."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 5,
+        "note": "The invitation covers code, documentation and other improvements."
+      }
+    ]
+  },
+  {
+    "repo": "junit-team/junit-framework",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 60,
+        "note": "Assisted code requires disclosure, personal editing, understanding and compliance with authorship terms."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 57,
+        "note": "Contributors must compose issue text, responses and discussions themselves."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 57,
+        "note": "The writing restriction explicitly covers the PR description."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 62,
+        "note": "Explain the extent of any AI involvement in the PR."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 69,
+        "note": "Contributors must personally check and revise generated material before submission."
+      },
+      {
+        "key": "assignment",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 9,
+        "note": "Wait for the team to assign the issue before editing code."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 8,
+        "note": "The standard process starts with a comment requesting approval to start work."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 5,
+        "note": "New contributors are explicitly invited."
+      }
+    ]
+  },
+  {
+    "repo": "neundorf/CuteCom",
+    "checks": [
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 3,
+        "note": "The project invites pull requests."
+      }
+    ]
+  },
+  {
+    "repo": "rdf-elixir/jsonld-ex",
+    "checks": [
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 1,
+        "note": "An issue for advance discussion is the first contribution step."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 4,
+        "note": "Add passing tests and execute the full suite."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 9,
+        "note": "The documented fork workflow explicitly directs contributors to submit PRs."
+      }
+    ]
+  },
+  {
+    "repo": "xmtp/xmtp-react-native",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 23,
+        "note": "Human-led assistance is possible, but predominantly generated PRs are rejected."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 36,
+        "note": "Contributors using AI must personally verify and understand generated code."
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 19,
+        "note": "An initial feature request is suggested generally. Major protocol changes need a proposal before development."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 3,
+        "note": "The project welcomes outside input and code."
+      }
+    ]
+  },
+  {
+    "repo": "yuin/goldmark",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 70,
+        "note": "AI can help write code if the contributor validates and explains it before submission."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 74,
+        "note": "Personally inspect, verify and summarize changes before submitting."
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 48,
+        "note": "Only collaborators can open PRs. External contributors may share patches through issues."
+      }
+    ]
+  },
+  {
+    "repo": "z411/trackma",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 4,
+        "note": "Generated code is excluded from submissions, while private study is permitted."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 4,
+        "note": "The prohibition expressly includes tracker comments."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 5,
+        "note": "Personal authorship is mandatory for all submitted text, including PR descriptions."
+      }
+    ]
+  }
+]

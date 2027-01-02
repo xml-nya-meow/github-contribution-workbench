@@ -1,0 +1,34 @@
+{
+  "yuin/goldmark": {
+    "label": "conditions",
+    "signals": 10
+  },
+  "xmtp/xmtp-react-native": {
+    "label": "conditions",
+    "signals": 8
+  },
+  "z411/trackma": {
+    "label": "mentions",
+    "signals": 3
+  },
+  "florianv/swap": {
+    "label": "disclosure",
+    "signals": 10
+  },
+  "junit-team/junit-framework": {
+    "label": "forbids",
+    "signals": 10
+  },
+  "neundorf/CuteCom": {
+    "label": "none",
+    "signals": 0
+  },
+  "rdf-elixir/jsonld-ex": {
+    "label": "none",
+    "signals": 0
+  },
+  "jeertmans/languagetool-rust": {
+    "label": "none",
+    "signals": 0
+  }
+}

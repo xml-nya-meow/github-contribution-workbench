@@ -1,0 +1,315 @@
+[
+  {
+    "repo": "yuin/goldmark",
+    "rev": "e1beb7ee162304afaa3accc3536a745bda4c5be8",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 74,
+        "note": "AI can help write code if the author understands, checks and summarizes it before submission."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 74,
+        "note": "Contributors must personally inspect and validate AI-assisted changes."
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 48,
+        "note": "Only collaborators can open PRs. Outside contributors may share patches in issues."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "850a00ff993f94f1edfa92d192bf921549a4c0c02484760f6e9d7dc4e80faff5"
+    }
+  },
+  {
+    "repo": "xmtp/xmtp-react-native",
+    "rev": "f0a3d5ecec7552ee479de24b2f151db3e85fbb50",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 23,
+        "note": "Assistance is possible, but predominantly generated PRs are rejected."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 36,
+        "note": "The contributor must inspect and understand generated code."
+      },
+      {
+        "key": "discussion",
+        "status": "caution",
+        "path": "CONTRIBUTING.md",
+        "line": 19,
+        "note": "A feature request is suggested first, with a proposal recommended for major protocol work."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 3,
+        "note": "The project invites code from contributors."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "dcf788024f5ba4531597f1984271646a4a0ecc3c263e27c3913faa96ee5c59b5"
+    }
+  },
+  {
+    "repo": "z411/trackma",
+    "rev": "b1f073aeabf7a364c2cbdd06c684ea40a295b74b",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "coding",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 4,
+        "note": "Generated code cannot be submitted. Research and learning remain permitted."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 4,
+        "note": "The submission ban explicitly extends to issue comments."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 5,
+        "note": "All submitted material must be written by the contributor, including PR text."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "ae59cb87cd8f47b97b0741c24b2106672d260b40d8bae4ca2c8883fe373bc720"
+    }
+  },
+  {
+    "repo": "florianv/swap",
+    "rev": "88786f2a7eb0509bd46d3ba99ec89074d8410453",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 37,
+        "note": "AI assistance requires human ownership, checks and applicable disclosures."
+      },
+      {
+        "key": "prose",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 54,
+        "note": "Edited assistance is possible in issues and comments. Contributors must answer reviews personally."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 58,
+        "note": "Autonomous agent submissions violate the human participation rules and may be closed."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 39,
+        "note": "Name tools for substantial generated material and identify generated code in commits. Minimal completion is exempt."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 47,
+        "note": "The author must inspect every line, verify claims and run checks before submission."
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 9,
+        "note": "Open an issue before starting work larger than a bug fix."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 27,
+        "note": "Cover changed behavior with tests. The AI section also mandates local checks."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "3684adc4c231b2252a174ad00733ed52331103aa472cc6a06be5669f765e649e"
+    }
+  },
+  {
+    "repo": "junit-team/junit-framework",
+    "rev": "1f89cc3c71ac1210980585e37573517d7a930fd4",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 60,
+        "note": "Assistance requires disclosure, human understanding, revision and compliance with authorship terms."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 57,
+        "note": "Contributors must compose public messages themselves."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 57,
+        "note": "The writing restriction specifically covers PR descriptions."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 62,
+        "note": "Explain the extent of every AI use in the PR."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 69,
+        "note": "Authors must inspect and edit generated content before submitting it."
+      },
+      {
+        "key": "assignment",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 9,
+        "note": "Wait for the team to assign the issue before coding."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 8,
+        "note": "Ask the team in an issue comment before beginning work and wait for a response."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 5,
+        "note": "The project invites new contributors."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "74bc10d35ba47fade47518adc31aff6f73769274911429b72e7a179d82a629bc"
+    }
+  },
+  {
+    "repo": "neundorf/CuteCom",
+    "rev": "efc3f0efb72f9fc7d6506f6908ca83d689a09fe1",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 3,
+        "note": "The guide explicitly invites pull requests."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "f88fc208f1f2bea4d76e4621a2e5df849f959e9dfb7d31ed91ffe246120104f0"
+    }
+  },
+  {
+    "repo": "rdf-elixir/jsonld-ex",
+    "rev": "510fe91618f13c69599b03848d47dc267908140c",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 1,
+        "note": "The first contribution step is to open an issue for discussion."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 4,
+        "note": "Supply passing tests with the change and run the full suite."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 2,
+        "note": "The guide explicitly directs contributors through a fork and PR workflow."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "a35a9a27bdcbf8a5088d5885aa5f8761ba8c55ddba2f8ea79d0223799518b110"
+    }
+  },
+  {
+    "repo": "jeertmans/languagetool-rust",
+    "rev": "de209849abcd43bec51f75771fbd10b9576a0c4c",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "tests",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 72,
+        "note": "The guide asks for tests on new features and bug fixes."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 5,
+        "note": "The guide invites a broad range of outside changes."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "03758d00f7c689b3a271884001c7be534ce370f9ea350d1356db2d12095ed560"
+    }
+  }
+]

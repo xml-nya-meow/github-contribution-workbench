@@ -1,0 +1,7 @@
+# Selection and annotation
+
+I selected eight public software repositories from different owners and ecosystems using GitHub code search. I searched English CONTRIBUTING.md files for AI-generated contributions and for ordinary terms including tests, issue and fork. I retained five guides with substantive AI rules and three controls without visible AI rules. I verified public visibility and pinned each root guide to the default branch HEAD, which agreed with the indexed revision. Each local copy contains the raw bytes from that commit.
+
+I read each guide independently before seeing any system output and considered all twelve dimensions once per guide. Omitted dimensions are unknown for the supplied text. Line numbers are one-based. I treated a general human-authorship rule covering all submissions as covering PR text, and distinguished drafting from autonomous delivery. Issue volume limits alone do not govern prose authorship. I counted explicit invitations and instructions to contribute through a fork as evidence of access. Test naming rules and wishes for a testing framework alone do not request tests for a change.
+
+This is a small purposive sample from indexed English guides, with single-reader model annotations and no independent human adjudication. The controls say nothing about policies elsewhere. The exercise excludes linked pages, other repository files, hidden comments and issue history. It cannot estimate policy prevalence or full-repository performance.
