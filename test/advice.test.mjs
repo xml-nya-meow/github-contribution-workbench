@@ -1,0 +1,60 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {advise} from '../scripts/advice.mjs'
+import {sectionReader} from '../extension/core/sections.mjs'
+import {checkIssue,issueQuestion} from '../extension/core/applicability.mjs'
+const s=n=>({target:{kind:'issue',number:n},project:{archived:false},gaps:[],
+  work:{kind:'issue',number:n,title:'Example '+n,summary:'Private goal',assignees:['NotAField'],
+    labels:['docs'],state:'open',locked:false,claims:[],related:[]}})
+async function fixture() {
+  const guide=await sectionReader([{repo:'a/b',path:'guide.md',rev:'1'.repeat(40),text:[
+    '# Testing','Scope first.','You must test.','Step one.','Except prose.',
+    '# Other','Long history.','Do not include this paragraph.'
+  ].join('\n\n')}])
+  return guide.finish({snapshot:guide.start.snapshot,findings:[{action:'tests',status:'require',rule:'invented model text',
+    when:'',ids:[3],exceptions:[{text:'文档例外',ids:[5]}]}]})
+}
+const blank=()=>({fit:'unknown',detail:'',ids:[]})
+const proposal=number=>({number,discussion:blank(),coding:blank(),tests:{fit:'exempt',detail:'文档豁免',ids:[3,5]}})
+
+test('issue questions preserve exceptions, isolate public facts and reject stale numbers or undelivered IDs',async()=>{
+  const f=await fixture()
+  const q=issueQuestion(s(1),f)
+  assert.match(q.prompt,/Except prose/)
+  assert.match(q.prompt,/Scope first/)
+  assert.doesNotMatch(q.prompt,/Long history|NotAField|Private goal|invented model text/)
+  assert.equal(checkIssue(q,proposal(1)).rows[2].fit,'exempt')
+  assert.throws(()=>checkIssue(q,proposal(2)))
+  const p=proposal(1)
+  p.tests.ids=[3,8]
+  p.coding.detail='allow'
+  assert.deepEqual(checkIssue(q,p).rows.map(a=>a.fit),['unknown','unknown','unknown'])
+  assert.equal(checkIssue(q,p).rows.filter(a=>a.rejected).length,2)
+  assert.throws(()=>issueQuestion({...s(1),work:null},f))
+  assert.throws(()=>issueQuestion(s(1),{...f,report:{...f.report,snapshot:'stale'}}))
+})
+
+test('isolated issue turns omit prior task text and full history only receives the next question',async()=>{
+  let count=0
+  const f=await fixture()
+  const server={start:async read=>{
+    assert.equal(read,undefined)
+    const local=++count
+    return {ask:async prompt=>{
+      assert.match(prompt,new RegExp('Example '+local))
+      assert.doesNotMatch(prompt,new RegExp('Example '+(3-local)))
+      return {result:proposal(local)}
+    }}
+  }}
+  for (const n of [1,2]) {
+    const result=await advise(server,s(n),f)
+    assert.equal(result.report.number,n)
+    assert.equal(result.report.rows[2].evidence[1].id,5)
+  }
+  const other=await advise(server,s(3),f,{ask:async prompt=>{
+    assert.doesNotMatch(prompt,/Except prose/)
+    return {result:proposal(3)}
+  }})
+  assert.equal(other.available.length,8)
+  assert.equal(count,2)
+})
