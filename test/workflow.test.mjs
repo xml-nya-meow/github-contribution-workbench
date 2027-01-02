@@ -16,6 +16,7 @@ test('assignment of reviewers is not a claim and label alternatives survive',()=
   assert.equal(read('When a PR has the Needs Issue Assignment label, a timer starts.').claim.status,'unknown')
   assert.equal(read('Read their guide before you start since our issue assignment and PR rules do not apply.').claim.status,'unknown')
   assert.equal(read('Ask before you escalate.').discussion.status,'unknown')
+  assert.equal(read('When in doubt, ask before committing time to a patch.').discussion.status,'caution')
   assert.equal(read('Use a draft PR before we assign a reviewer to an issue.').claim.status,'unknown')
   assert.equal(read('An issue must be assigned to you before a PR, or it must have the help wanted label.').claim.status,'conditional')
   assert.equal(read('Unassigned issues are available.').assignment.status,'free')

@@ -2,7 +2,7 @@
 // A suggestion to coordinate is weaker than a prerequisite for submitting.
 const soft=/\b(?:recommend(?:ed)?|encourag(?:e|ed)|should|helpful|good idea|suggest|ideally|prefer(?:red)?|when in doubt)\b/
 const first=/\b(?:first|before|prior to|in advance|up front|ahead of|early on|always need)\b/
-const talk=/\b(?:discuss(?:ion|ed|ing)?|consult|ask before (?:start|work|committ|cod|implement)|check(?:ing)? (?:in )?with|talk (?:to|with|first)|open (?:an|a new) issue|propose (?:the )?changes)\b/
+const talk=/\b(?:discuss(?:ion|ed|ing)?|consult|ask before (?:start|work|committ|cod|implement)\w*|check(?:ing)? (?:in )?with|talk (?:to|with|first)|open (?:an|a new) issue|propose (?:the )?changes)\b/
 const pr=/\b(?:pr|pull request)s?\b/
 const mandate=/\b(?:must|mandatory|required|needs? to|have to|ensure|make sure|please)\b/
 const invitation=/\b(?:welcomes?|appreciate|accept(?:ing)?)\s+(?:(?:all|any|outside|external|your|new|community|code|and|welcome)\W+){0,4}contributions?\b|\b(?:contributions?|pull requests?) (?:are |is )?(?:always )?welcome\b|\bwelcome to contribute\b|\b(?:feel free to (?:open|submit)|submit patches as)(?: github)? pull requests?\b/
