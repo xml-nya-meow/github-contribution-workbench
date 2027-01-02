@@ -24,9 +24,9 @@ The panel makes no comments, claims, pushes or model calls. It suggests whether 
 
 ## Read the rules with Codex
 
-Open **用已有 Codex 核对规则** after a check. Preview the public guides, copy them to a fresh read-only Codex conversation and paste the JSON back. Verify the snapshot and exact quotes, then expand nearby lines to check context. Located findings remain separate from the task recommendation. An unchanged recheck can revalidate a previous reading in memory without a new model call. This preserves previous mistakes too.
+Open **用已有 Codex 核对规则** after a check. Preview the public guides, copy them to a fresh read-only Codex conversation and paste the JSON back. Select **核对段落与版本**. Codex supplies paragraph numbers. The panel reconstructs the pinned text and links locally. Check the actor, timing, prerequisites and independently cited exceptions in context. Located findings remain separate from the task recommendation. An unchanged recheck can revalidate a previous reading in memory without a new model call. This preserves previous mistakes too.
 
-Full text is the default for the documents found. On [12 new repositories](evaluation/semantic/README.md), excerpt selection saved 27% of input tokens and 12% of elapsed time. Strict matches fell from 52 to 36 out of 92 reference decisions. A strict match requires a correct status, a nearby source citation and a blinded model review for substantive conditions.
+Full text is the default for the documents found. **改用按需阅读** keeps an outline and selected passages. If Codex asks for more, copy the full prompt and check the new answer. The [quote-based experiment](evaluation/semantic/README.md) remains available for regression. Older answers need a fresh reading.
 
 For a terminal workflow use Node 22.12+ and a compatible signed-in [Codex CLI](https://developers.openai.com/codex/noninteractive/). Only `--codex` sends public source passages for inference. This consumes account usage. The optional `--audit` adds another turn for nearby context when at least one finding has a verified location.
 
@@ -36,7 +36,7 @@ node scripts/semantic.mjs https://github.com/tj/commander.js --codex
 node scripts/semantic.mjs https://github.com/tj/commander.js --codex --audit
 ```
 
-The first command previews the prompt. Use `--verify` with a raw JSON answer on stdin to re-read the sources and check citations. Choose the same mode as the preview. `--compact` opts into lossy excerpts. Beyond 90,000 source characters, explicitly select `--full` or `--compact` for an automated call. The CLI starts in a temporary directory, ignores user configuration and requests an ephemeral read-only run with tools disabled. Use a trusted CLI installation. Treat all source and model text as untrusted. Check `gaps`, `unknown`, `rejected` and `needsReview`. A second opinion can miss exceptions in distant passages.
+The first command previews the prompt. Use `--verify` with a raw JSON answer on stdin to re-read the sources and check citations. Choose the same mode as the preview. The optional `--demand` mode (alias `--compact`) can request a second, full turn. Adding `--audit` can therefore use up to three calls. Beyond 90,000 source characters, explicitly select `--full` or `--demand` for an automated call. The CLI starts in a temporary directory, ignores user configuration and requests an ephemeral read-only run with tools disabled. Use a trusted CLI installation. Treat all source and model text as untrusted. Check `gaps`, `unknown`, `rejected` and `needsReview`. A valid paragraph number may point to unrelated text. Fenced code cannot serve as evidence, so check required commands in the original guide yourself.
 
 ## What to verify
 
@@ -64,6 +64,6 @@ The packager uses Git archive on a clean checkout and prints the commit and ZIP 
 
 ## Next
 
-Next, evaluate whether citing passage IDs can avoid losing correct findings to transcription errors. Use a fresh sample and measure exceptions and material prerequisites separately.
+The next research question is how to preserve operational details while avoiding repeated reading and unsupported permissions.
 
 [Apache-2.0](LICENSE). The referenced projects retain their own licenses.
