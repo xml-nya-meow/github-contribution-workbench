@@ -67,3 +67,15 @@ test('check, claim, and wait for assignment have different triggers',()=>{
   assert.equal(read('We do not assign issues until a proposal has been accepted.').assignment.status,'unknown')
   assert.notEqual(read('Do not work on an issue assigned to someone else before submitting a PR.').claim.status,'require')
 })
+test('read temporal prerequisites in both orders and keep no-issue exceptions',()=>{
+  for (const s of ['Once the issue is assigned to you, you can start coding.',
+    'Only start work after the task is assigned to you.',
+    'Do not begin until the issue is assigned to you.']) assert.equal(read(s).assignment.status,'require',s)
+  assert.equal(read('After the ticket is assigned to you, you can open a PR.').assignment.status,'unknown')
+  assert.equal(read('Only start work when a reviewer is assigned to you.').assignment.status,'unknown')
+  const r=read('If none exists, create an issue and state that you are working on it.')
+  assert.equal(r.claim.status,'conditional')
+  assert.equal(r.discussion.status,'conditional')
+  assert.equal(read('Make sure your tests succeed.').tests.status,'require')
+  assert.equal(read('Have test cases for new features.').tests.status,'require')
+})
