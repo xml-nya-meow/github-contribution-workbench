@@ -138,10 +138,11 @@ function handoff(s,entry) {
 }
 export function render(s,start,reset,entry) {
   const fragment=document.createDocumentFragment()
-  const {choice,reasons}=decide(s)
+  const {choice,reasons,ai}=decide(s)
   const hero=el('section',undefined,'card hero '+choice)
   hero.append(el('h2',choices[choice]))
   for (const reason of reasons.slice(0,2)) hero.append(el('p',reason))
+  hero.append(el('p','AI 实施判断 · '+ai,'ai-note'))
   if (reasons.length>2) {
     const more=fold('其他线索 · '+(reasons.length-2),'more')
     for (const reason of reasons.slice(2)) more.append(el('p',reason))

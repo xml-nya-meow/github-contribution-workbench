@@ -36,6 +36,7 @@ a:hover { text-decoration:none }
 .hero { background:var(--tint); border:1px solid transparent; color:var(--teal) }
 .hero.ask,.hero.hold,.alert,.chip.warn { background:var(--amber); color:var(--warn) }
 .hero h2 { font-size:20px; margin:2px 0 6px }
+.ai-note { padding-top:7px; border-top:1px solid currentColor; font-size:13px }
 .more { margin-top:8px; font-size:13px }
 .more summary { font-size:12px; font-weight:500 }
 .more summary::marker { color:currentColor }

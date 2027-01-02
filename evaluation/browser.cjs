@@ -68,12 +68,15 @@ function fakeGitHub() {
       return Response.json({full_name:'demo/project',private:false,default_branch:'main'})
     }
     if (p.endsWith('/issues/4')) return Response.json({...item,assignees:window.round ? [{login:'someone'}] : []})
+    if (p.endsWith('/pulls/8')) return Response.json({...item,number:8,base:window.round===4 ?
+      {ref:'release/1',sha:'d'.repeat(40)} : {ref:'main',sha:'c'.repeat(40)}})
     if (p.endsWith('/timeline')) return Response.json([])
     if (p.endsWith('/search/issues')) return Response.json({items:[]})
     if (p.endsWith('/.github/commits')) return new Response('',{status:404})
     if (p.endsWith('/commits')) return Response.json([{sha:'b'.repeat(40)}])
     if (p.includes('/git/trees/')) return Response.json({tree:[{type:'blob',path:'AGENTS.md'},{path:'src',type:'tree',sha:'a'.repeat(40)}]})
-    if (p.endsWith('AGENTS.md')) return new Response('Agents must not post comments.')
+    if (p.endsWith('AGENTS.md')) return new Response(p.includes('d'.repeat(40)) ?
+      'AI-generated code is prohibited.' : 'Agents must not post comments.')
     throw Error('Unknown request')
   }
   Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text}}})
@@ -117,6 +120,13 @@ async function test(ctx) {
   await until(()=>document.querySelector('#type').textContent.includes('#8'))
   await sleep(520)
   assert.equal(await evaluate(()=>document.querySelector('#result').textContent),'')
+  await evaluate(()=>{window.round=0;document.querySelector('#run').click()})
+  await until(()=>document.querySelector('#result').innerText.includes('目标分支 · main'))
+  await evaluate(()=>{window.round=4;document.querySelector('#run').click()})
+  await until(()=>document.querySelector('#result').innerText.includes('main → release/1'))
+  await evaluate(()=>Array.from(document.querySelectorAll('#result button')).find(b=>b.textContent==='复制摘要').click())
+  assert.match(await evaluate(()=>window.copied),/release\/1.*dddddddddddd/)
+  assert.match(await evaluate(()=>window.copied),/不要生成代码/)
   await page.goto('https://github.com/demo/project')
   await until(()=>document.querySelector('#type').textContent==='REPOSITORY')
   await page.goto('https://github.com/demo/project/issues/4')

@@ -61,3 +61,15 @@ test('a label restriction overrides the invitation to help',()=>{
   assert.equal(decide(s).choice,'hold')
   assert.match(brief(s),/停止生成/)
 })
+test('local reproduction is separate from coding assistance and both conflict sources survive',()=>{
+  const s=snapshot()
+  const file={repo:'a/b',rev:'a'.repeat(40),type:'guide',path:'one.md',text:'AI-generated code is prohibited.'}
+  s.rules=policy([file])
+  assert.match(brief(s),/可先本地复现/)
+  assert.match(decide(s).ai,/禁止/)
+  s.rules=policy([file,{...file,path:'two.md',text:'AI-assisted code is allowed.'}])
+  assert.equal(decide(s).choice,'ask')
+  for (const evidence of s.rules.coding.evidence) assert.ok(brief(s).includes(evidence.url))
+  assert.match(brief(s),/禁止 .*one.md#L1/)
+  assert.match(brief(s),/明确允许 .*two.md#L1/)
+})
