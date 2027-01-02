@@ -1,0 +1,87 @@
+{
+  "labels": {
+    "ms": 82380.1691,
+    "tokens": {
+      "input_tokens": 28675,
+      "cached_input_tokens": 0,
+      "output_tokens": 3287,
+      "reasoning_output_tokens": 0
+    },
+    "rows": [
+      {
+        "repo": "open-telemetry/opentelemetry-python",
+        "ms": 36739.2246,
+        "tokens": {
+          "input_tokens": 8348,
+          "cached_input_tokens": 0,
+          "output_tokens": 1372,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "repo": "quarkusio/quarkus",
+        "ms": 30083.915299999993,
+        "tokens": {
+          "input_tokens": 17280,
+          "cached_input_tokens": 0,
+          "output_tokens": 1310,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "repo": "tildearrow/furnace",
+        "ms": 15557.029200000004,
+        "tokens": {
+          "input_tokens": 3047,
+          "cached_input_tokens": 0,
+          "output_tokens": 605,
+          "reasoning_output_tokens": 0
+        }
+      }
+    ]
+  },
+  "grades": {
+    "ms": 44929.081,
+    "tokens": {
+      "input_tokens": 41228,
+      "cached_input_tokens": 0,
+      "output_tokens": 1637,
+      "reasoning_output_tokens": 52
+    },
+    "rows": [
+      {
+        "repo": "open-telemetry/opentelemetry-python",
+        "claims": 32,
+        "ms": 17607.6964,
+        "tokens": {
+          "input_tokens": 14061,
+          "cached_input_tokens": 0,
+          "output_tokens": 671,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "repo": "quarkusio/quarkus",
+        "claims": 18,
+        "ms": 14495.1057,
+        "tokens": {
+          "input_tokens": 21875,
+          "cached_input_tokens": 0,
+          "output_tokens": 509,
+          "reasoning_output_tokens": 32
+        }
+      },
+      {
+        "repo": "tildearrow/furnace",
+        "claims": 22,
+        "ms": 12826.278899999998,
+        "tokens": {
+          "input_tokens": 5292,
+          "cached_input_tokens": 0,
+          "output_tokens": 457,
+          "reasoning_output_tokens": 20
+        }
+      }
+    ]
+  }
+}
