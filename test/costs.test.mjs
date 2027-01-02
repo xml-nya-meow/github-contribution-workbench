@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {accounts,groupCosts,pairedCosts} from '../evaluation/incremental/costs.mjs'
+import {accounts,groupCosts,pairedCosts,openingCosts} from '../evaluation/incremental/costs.mjs'
 import {batchUsage,usage} from '../scripts/usage.mjs'
 const cost=(a,b,c,d)=>{
   const tokens={input_tokens:a,cached_input_tokens:b,output_tokens:c,reasoning_output_tokens:d}
@@ -14,6 +14,17 @@ function example() {
     issues:[{durationMs:10,cost:cost(20,0,10,0)},{durationMs:20,cost:cost(40,20,10,5)},
       {durationMs:20,reread:{cost:cost(60,10,15,0)},cost:cost(30,10,10,0)}]}
 }
+test('show first input separately from repeated input without inferring request latency',()=>{
+  const a=example().policy.cost
+  const b=cost(50,0,3,1)
+  const {first,later}=openingCosts([a,b])
+  assert.deepEqual([first.requests,first.uncached,first.tokens.input_tokens],[2,80,80])
+  assert.deepEqual([later.requests,later.uncached,later.tokens.input_tokens],[1,80,100])
+  assert.equal(first.ms,undefined)
+  assert.throws(()=>openingCosts([]))
+  a.tokens.input_tokens++
+  assert.throws(()=>openingCosts([a]),/Inconsistent/)
+})
 test('costs include local deltas, fresh readings, cached subsets and exit without double-counting',()=>{
   const parts=accounts(example())
   assert.equal(parts.cold.peak,100)

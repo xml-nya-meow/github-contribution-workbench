@@ -32,7 +32,7 @@ Values are sums across six projects, except peak and median. Peak is the largest
 | Three issues | Full | 221,828 | 159,143 | 62,685 | 13,139 | 57 | 13,371 | 351.61 | 58.33 |
 | Three issues | Continued | 275,591 | 190,529 | 85,062 | 17,182 | 255 | 11,896 | 458.66 | 78.19 |
 
-All six shorter openings led to one lookup during the policy turn. **No issue turn requested further evidence.** The other four tool calls occurred in fresh policy readings. Targeted tests with missing passages exercise the follow-up capability separately. Its availability does not guarantee the model will use it.
+All six shorter openings led to one lookup during the policy turn. Initial requests used 46,342 versus 35,209 input tokens. The six additional inferences then used 39,661 input tokens, 35,191 cached. This brought the continued policy total to 74,870. **No issue turn requested further evidence.** The other four tool calls occurred in fresh policy readings. Targeted tests with missing passages exercise the follow-up capability separately. Its availability does not guarantee the model will use it.
 
 The initial policy took 2.2% longer, with 14.4% less uncached input and 61.6% more total input. Through the first question the difference was +1.1% time and −12.7% uncached input. The later pair was 81.8% slower. Full history used 24 inference requests overall, continued reading 38. Eight of twelve later tasks used a rechecked receipt. Four required a fresh reading.
 

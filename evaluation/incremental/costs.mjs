@@ -7,6 +7,24 @@ const median=values=>{
   const middle=Math.floor(sorted.length/2)
   return (sorted[middle]+sorted[sorted.length-1-middle])/2
 }
+
+// The first request is the opening context. Subsequent requests within
+// that turn also count against the cost of a cold policy reading. Codex
+// supplies token deltas per request but only a duration for the turn.
+export function openingCosts(calls) {
+  if (!calls.length || calls.some(c=>!c.requests?.length)) throw Error('Missing opening request')
+  const part=records=>{
+    const totals=empty()
+    for (const name of names) totals[name]=sum(records,r=>r[name])
+    return {requests:records.length,tokens:totals,uncached:totals.input_tokens-totals.cached_input_tokens}
+  }
+  const first=part(calls.map(c=>c.requests[0]))
+  const later=part(calls.flatMap(c=>c.requests.slice(1)))
+  for (const key of names) {
+    if (first.tokens[key]+later.tokens[key]!==sum(calls,c=>c.tokens[key])) throw Error('Inconsistent policy cost')
+  }
+  return {first,later}
+}
 export function accounts(run) {
   if (run.failed || run.issues.length!==3) throw Error('Incomplete trial. Report failures separately')
   const policy=run.policy.cost

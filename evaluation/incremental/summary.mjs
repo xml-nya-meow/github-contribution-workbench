@@ -1,7 +1,7 @@
 import {compare} from '../numbered/score.mjs'
 import {topics} from '../../extension/core/applicability.mjs'
 import {topicCounts} from './marking.mjs'
-import {groupCosts,pairedCosts} from './costs.mjs'
+import {groupCosts,pairedCosts,openingCosts} from './costs.mjs'
 
 const arms=['full','demand','reuse']
 const windows=['cold','first','later','total']
@@ -66,6 +66,7 @@ function article(samples,arm,previous) {
       falsePermissions:count(policies,r=>['allow','free'].includes(r.status)&&!['allow','free'].includes(r.want))},
     issues:{first:topicCounts(first),later:topicCounts(later),all:topicCounts(tasks),pipeline:pipeline(tasks),
       topics:by(topics,k=>topicCounts(tasks.filter(r=>r.topic===k))),gaps:differences(tasks)},
+    opening:openingCosts(samples.map(s=>policy(s,arm).cost)),
     costs:by(windows,key=>groupCosts(samples.map(s=>s[arm].accounts[key]),
       samples.reduce((n,s)=>n+rowCosts(s,arm)[key],0))),
     paired:by(windows,key=>pairedCosts(samples.map(s=>[s.full.accounts[key],s[arm].accounts[key]]))),
