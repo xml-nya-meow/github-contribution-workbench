@@ -18,6 +18,23 @@ const qualified=[
 ]
 const safeguard=/\b(?:must (?:understand|explain|review)|without (?:that|full) understanding|(?:able to|can't) explain|responsib\w* for|human oversight|human in the loop)\b/
 
+// Require an actual rejection, a deliverable and tool authorship in a
+// single clause. "We reject incomplete tests for AI software" lacks that link.
+function rejectedOutput(sentence) {
+  const refusal=/\b(?:do not|don't|does not|cannot|won't|will not|no longer) (?:accept|review|merge)\b/
+  const passive=/\b(?:not (?:accepted|allowed|permitted)|will be (?:closed|rejected)|are (?:banned|forbidden|prohibited))\b/
+  if ((!refusal.test(sentence) && !passive.test(sentence)) || /[,;] (?:yet|but|however|instead)\b/.test(sentence)) return
+  if (/\b(?:not forbidden|not prohibited|not banned|not (?:normally|always)|unrelated|example|not limited to|docs? only|copyright|license|disclosure|attribution|signed|not generated)\b/.test(sentence)) return
+  const deliverable=/\b(?:code|contributions?|patches|prs?|pull requests?)\b(?! (?:reviews?|comments?|descriptions?|titles?|summaries))/
+  const viaTool=/\b(?:generated|assisted|produced|created|authored|written|made|developed) (?:by|using|with) (?:an? )?(?:generative )?(?:ai|llms?|coding agents?)\b/
+  const modifier=/\b(?:ai|llm|agent)[- ](?:assisted|generated|authored|written|created) (?:code|patches|contributions?|prs?|pull requests?)\b(?! (?:reviews?|comments?|descriptions?|titles?))/
+  const subject=sentence.match(deliverable)
+  if (!subject || !modifier.test(sentence) && !viaTool.test(sentence.slice(subject.index))) return
+  if (/\b(?:descriptions?|artwork|discussions?|comments?|texts?|translations?|images?|documentation|media|tests?|reports?)\b/.test(sentence)) return
+  if (/\b(?:without|unless|until|except|primarily|mostly|predominantly|entirely|unreviewed|unchecked|if|when|for|suspected|from)\b/.test(sentence) || restricted.test(sentence)) return 'conditional'
+  return 'forbid'
+}
+
 export function* coding({text,heading,neighbors=[]}) {
   if (text.endsWith(':') && !text.includes('. ')) return
   if (/禁止使用\s*ai\s*(?:生成|编写)代码/.test(text)) yield ['coding','forbid']
@@ -37,6 +54,12 @@ export function* coding({text,heading,neighbors=[]}) {
   for (const s of text.split(/(?<=[.!?])\s+/)) {
     if (!automation.test(s) && !automation.test(heading)) continue
     if (/not (?:banned|forbidden|prohibited)|do not (?:forbid|ban)|^if you use this tool|not required|is not considered|for example.{0,50}another project/.test(s)) continue
+    const rejected=rejectedOutput(s)
+    if (rejected) {
+      if (rejected==='forbid') yield ['coding','forbid']
+      else yield ['coding','conditional',undefined,'部分生成或辅助提交会被拒绝，请核对适用范围。','limited-ban']
+      continue
+    }
     if (/do not (?:categorically |generally )?reject\b/.test(s) && code.test(s) && generated.test(s)) {
       yield ['coding','conditional',undefined,'未一概拒绝，仍需核对范围与条件。','scope']
       continue
