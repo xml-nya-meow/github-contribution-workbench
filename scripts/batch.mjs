@@ -47,11 +47,20 @@ export async function inspectIssues(server,targets,{mode='full',scope='',fetcher
     const row={url,at:s.at,rev:s.profile.rev,gaps:s.gaps,metrics:s.metrics,decision:decide(s)}
     if (!s.work || !docs?.length) row.policy={unavailable:true}
     else {
-      const read=await acquire(s,docs)
-      row.policy={reused:read.reused,from:read.from,saved:read.saved,recheckMs:read.recheckMs,
-        cost:read.cost,coverage:read.report.coverage,snapshot:read.report.snapshot,
-        ...(read.reused?{}:{report:read.report,lookups:read.steps})}
-      if (inspect) row.advice=await inspect(server,s,read)
+      try {
+        const read=await acquire(s,docs)
+        row.policy={reused:read.reused,from:read.from,saved:read.saved,recheckMs:read.recheckMs,
+          cost:read.cost,coverage:read.report.coverage,snapshot:read.report.snapshot,
+          ...(read.reused?{}:{report:read.report,lookups:read.steps})}
+        if (inspect) row.advice=await inspect(server,s,read)
+      } catch {
+        // Preserve earlier rows and the independent public checks. Do not
+        // replace a missing answer with a guess or silently retry the turn.
+        signal?.throwIfAborted()
+        const part=row.policy?'advice':'policy'
+        row[part]={unavailable:true,usageIncomplete:true}
+        row.gaps.push(part==='advice'?'当前任务的模型判断未完成。请核对原文。':'规则阅读未完成。请检查 Codex 会话和来源。')
+      }
     }
     row.totalMs=performance.now()-start
     rows.push(row)

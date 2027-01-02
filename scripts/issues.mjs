@@ -17,7 +17,7 @@ if (!args.length || args.includes('--help')) {
   const issues=await withCodex(server=>inspectIssues(server,targets,{mode,scope,inspect}))
   console.log(JSON.stringify({mode,scope,issues,totalMs:performance.now()-start,
     notice:'Reuse confirms locations only. Review conditions and exceptions for each new issue. Decisions use fresh public checks.'},null,2))
-  if (issues.some(row=>row.policy.unavailable)) process.exitCode=1
+  if (issues.some(row=>row.policy.unavailable || row.advice?.unavailable)) process.exitCode=1
 } catch (error) {
   console.error(error.message)
   process.exitCode=1

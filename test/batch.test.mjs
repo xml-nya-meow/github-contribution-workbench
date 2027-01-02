@@ -57,4 +57,23 @@ test('fresh issue checks and live pins in a shared batch, including a failed iss
   assert.equal(list[3].policy.unavailable,true)
   assert.notEqual(list[0].policy.snapshot,list[4].policy.snapshot)
   assert.equal(list[2].metrics.search,1)
+  const seen=[]
+  const interrupted=await inspectIssues(server,issueTargets([1,2,1].map(issue)),{fetcher,inspect:async (host,s)=>{
+    seen.push(s.target.number)
+    if (s.target.number===2) throw Error('Untrusted diagnostic')
+    return {number:s.target.number}
+  }})
+  assert.deepEqual(seen,[1,2,1])
+  assert.equal(interrupted[0].policy.report.accepted.length,1)
+  assert.equal(interrupted[1].policy.from,1)
+  assert.equal(interrupted[1].decision.choice,'hold')
+  assert.equal(interrupted[1].advice.usageIncomplete,true)
+  assert.equal(interrupted[1].advice.unavailable,true)
+  assert.doesNotMatch(JSON.stringify(interrupted),/Untrusted diagnostic/)
+  assert.equal(interrupted[2].advice.number,1)
+  const broken={start:async()=>{throw Error('Session unavailable')}}
+  const [row]=await inspectIssues(broken,issueTargets([issue(2)]),{fetcher})
+  assert.equal(row.policy.unavailable,true)
+  assert.equal(row.decision.choice,'hold')
+  assert.ok(row.gaps.length)
 })
