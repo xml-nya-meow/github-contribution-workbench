@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {score,summary,order} from '../evaluation/semantic/score.mjs'
+import {reviewed,compare} from '../evaluation/semantic/metrics.mjs'
 import {prepare,verify} from '../extension/core/semantic.mjs'
 test('separate missed retrieval, wrong force, invented evidence and extra verdicts',async()=>{
   const doc={repo:'demo/demo',rev:'a'.repeat(40),path:'guide.md',text:'Consent required.\nAI prohibited.'}
@@ -22,6 +23,19 @@ test('separate missed retrieval, wrong force, invented evidence and extra verdic
   assert.equal(s.bans.miss,1)
   assert.equal(s.consultation.exact,1)
   assert.equal(s.scoped.wrong,1)
+  const row=compact.rows.find(r=>r.action==='discussion')
+  row.grade='partial'
+  const graded=reviewed([{compact}],'compact')
+  assert.equal(graded.strict,0)
+  assert.equal(graded.perSupportedAnchor,null)
+  assert.equal(graded.grades.partial.anchored,1)
+  assert.deepEqual(graded.errors,{primaryMissing:1,presentButWrongStatus:1,presentButAbstained:0,presentButLostToVerification:0})
+  const full=structuredClone(compact)
+  full.rows.find(r=>r.action==='discussion').grade='supported'
+  const comparison=compare([{compact,full}])
+  assert.equal(comparison.full.perSupportedAnchor.all,100)
+  assert.equal(comparison.pairs[0].strict,-1)
+  assert.equal(comparison.pairs[0].verified,0)
 })
 test('counterbalance first arm within each interleaved group',()=>{
   assert.deepEqual(Array.from({length:12},(_,i)=>order(i)[0]).join(' '),
