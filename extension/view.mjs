@@ -224,12 +224,17 @@ function reviewPanel(entry) {
         el('p','以下是模型判断。原句可定位，仍需核实语义、范围与例外。结果不会覆盖上方建议。','warn'))
       for (const item of report.accepted) {
         const block=row()
-          block.append(el('strong',actions[item.action]+' · '+displayEffect(item.action,item.status)),el('p',item.rule))
-          if (item.when) block.append(el('p','条件与时点 · '+item.when))
-          for (const ex of item.exceptions) {
-            block.append(el('p','例外 · '+ex.text+' 〔段 '+ex.ids.join('、')+'〕','warn'))
-          }
-          for (const src of item.evidence) {
+        block.append(el('strong',actions[item.action]+' · '+displayEffect(item.action,item.status)),el('p',item.rule))
+        if (item.when) block.append(el('p','条件与时点 · '+item.when))
+        for (const ex of item.exceptions) {
+          block.append(el('p','例外 · '+ex.text+' 〔段 '+ex.ids.join('、')+'〕','warn'))
+        }
+        let shown=0
+        const more=el('button','','link')
+        function nextEvidence() {
+          more.remove()
+          for (const src of item.evidence.slice(shown,shown+5)) {
+            shown++
             const context=fold('核对前后文','row')
             for (const [n,text] of nearby(entry.sources,src)) {
               if (!text.trim()) continue
@@ -242,10 +247,17 @@ function reviewPanel(entry) {
             const range=' L'+src.line+(src.line===src.end?'':'–'+src.end)
             block.append(link('段 '+src.id+' · '+src.path+range,src.url),el('blockquote',src.quote),context)
           }
+          if (shown<item.evidence.length) {
+            more.textContent='继续查看证据 · 还有 '+(item.evidence.length-shown)+' 段'
+            block.append(more)
+          }
+        }
+        more.onclick=nextEvidence
+        nextEvidence()
         results.append(block)
       }
       for (const rejected of report.rejected) {
-          const reasons={duplicate:'重复结论',unmatched:'段落未提供、编号无效或属于代码示例',shape:'格式或条件不完整',conflict:'缺少不同出处'}
+        const reasons={duplicate:'重复结论',unmatched:'段落未提供、编号无效或属于代码示例',shape:'格式或条件不完整',conflict:'缺少不同出处'}
         results.append(el('p',(actions[rejected.action]||'未知操作')+' · '+reasons[rejected.reason],'warn'))
       }
       if (report.unknown.length) results.append(el('p','未确认 · '+report.unknown.map(k=>actions[k]).join('、'),'muted'))

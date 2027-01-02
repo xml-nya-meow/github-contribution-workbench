@@ -6,6 +6,17 @@ const guide=await fullGuide([{...file,text:'Questions welcome.\n\nDiscuss change
 const row={action:'discussion',status:'conditional',rule:'贡献者先讨论改动',when:'编码前',ids:[2],
   exceptions:[{text:'拼写修正除外',ids:[3]}]}
 const check=(...findings)=>checkJudgment(guide,{snapshot:guide.snapshot,findings})
+test('a long checklist can cite every actual paragraph but no invented or repeated one',async()=>{
+  const steps=Array.from({length:48},(_,i)=>'Step '+(i+1)+' requires a check.')
+  const packet=await fullGuide([{...file,text:steps.join('\n\n')}])
+  const ids=steps.map((_,i)=>i+1)
+  const validate=ids=>checkJudgment(packet,{snapshot:packet.snapshot,findings:[
+    {action:'tests',status:'require',rule:'全部检查',when:'提交前',exceptions:[],ids}
+  ]})
+  assert.deepEqual(validate(ids).accepted[0]?.evidence.map(e=>e.quote),steps)
+  assert.equal(validate([1,1]).rejected.length,1)
+  assert.equal(validate([...ids.slice(1),49]).rejected.length,1)
+})
 test('resolve the gate and exception separately, restore only located rows',()=>{
   const report=check(row)
   assert.deepEqual(report.accepted[0].evidence.map(s=>s.line),[3,5])

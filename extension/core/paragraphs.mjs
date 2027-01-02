@@ -50,7 +50,7 @@ export async function indexGuides(docs) {
 
 // Only local data can supply links, text, revision and ranges.
 export function resolveIds(packet,ids) {
-  if (!Array.isArray(ids) || !ids.length || ids.length>12 || new Set(ids).size!==ids.length) return
+  if (!Array.isArray(ids) || !ids.length || ids.length>packet.byId.size || new Set(ids).size!==ids.length) return
   const evidence=[]
   for (const id of ids) {
     const p=Number.isSafeInteger(id) && packet.byId.get(id)

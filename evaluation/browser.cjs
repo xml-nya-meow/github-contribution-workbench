@@ -124,13 +124,19 @@ async function test(ctx) {
     const snapshot=window.copied.match(/Snapshot ([0-9a-f]+)\./)[1]
     const input=document.querySelectorAll('#semantic textarea')[1]
     input.value=JSON.stringify({snapshot,expand:false,findings:[
-      {action:'posting',status:'forbid',rule:'<img src=x>',when:'发言时',ids:[1],exceptions:[{text:'翻译',ids:[4]}]},
+      {action:'posting',status:'forbid',rule:'<img src=x>',when:'发言时',ids:Array.from({length:16},(_,i)=>i+1),exceptions:[{text:'翻译',ids:[4]}]},
       {action:'coding',status:'allow',rule:'unknown',when:'',ids:[99999],exceptions:[]}
     ]})
     document.querySelectorAll('#semantic button')[2].click()
   })
   assert.match(await evaluate(()=>document.querySelector('#semantic section').textContent),/已定位 1 项 · 未通过 1 项/)
   assert.equal(await evaluate(()=>document.querySelector('#semantic img')),null)
+  assert.equal(await evaluate(()=>document.querySelectorAll('#semantic section blockquote').length),5)
+  await evaluate(()=>document.querySelector('#semantic section button').click())
+  assert.equal(await evaluate(()=>document.querySelectorAll('#semantic section blockquote').length),10)
+  await evaluate(()=>{for (let i=0;i<2;i++) document.querySelector('#semantic section button').click()})
+  assert.equal(await evaluate(()=>document.querySelectorAll('#semantic section blockquote').length),16)
+  assert.equal(await evaluate(()=>document.querySelector('#semantic section button')),null)
   assert.match(await evaluate(()=>document.querySelector('#semantic section').innerText),/条件与时点 · 发言时.*例外 · 翻译 〔段 4〕/s)
   await evaluate(()=>document.querySelector('#semantic section summary').click())
   assert.match(await evaluate(()=>document.querySelector('#semantic section details strong').innerText),/L1\s+Agents must not post comments\./)
