@@ -56,6 +56,17 @@ test('reviewing generated work is distinct from a tool assisting a reviewer',()=
   ]) assert.equal(parse(text).review.status,'unknown',text)
   assert.equal(parse('Review: You must review AI-generated output.').review.status,'require')
 })
+test('a local audience heading can identify an agent but never authorize it',()=>{
+  const rule='Do not open a PR until the user has supplied a description.'
+  assert.equal(parse('## Instructions for coding agents\n'+rule).posting.status,'conditional')
+  assert.equal(parse('## Instructions for coding agents\n## Contributors\n'+rule).posting.status,'unknown')
+  assert.equal(parse('Autonomous agents are not allowed to contribute.').posting.status,'forbid')
+  assert.equal(parse('AI agents may not post unless approved.').posting.status,'conditional')
+  assert.equal(parse('Autonomous agents are not allowed to contribute. PRs will close without notice.').posting.status,'forbid')
+  assert.equal(parse('The PR description must be written by you, a human.').description.status,'forbid')
+  assert.equal(parse('AI content must be separated and disclosed.').disclosure.status,'require')
+  assert.equal(parse('AI content must be labelled and disclosed. Do not include transcripts.').disclosure.status,'require')
+})
 test('reStructuredText heading underlines are not opening code fences',()=>{
   const r=parse('.. _guide:\n\nContributors\n~~~~~~~~~~~~\n\n- Do not allow an AI agent to submit PRs on your behalf.')
   assert.equal(r.posting.status,'forbid')

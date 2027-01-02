@@ -31,7 +31,14 @@ function* agentRules(s) {
 }
 
 export function* authorship({text:s,prior,heading,neighbors=[]},type) {
-  if (type==='agents') yield* agentRules(s)
+  const addressed=type==='agents' || /\b(?:instructions?|guidelines?|notes?|rules) for (?:ai |coding )?agents\b/.test(heading+' '+prior)
+  if (addressed) {
+    yield* agentRules(s)
+    if (/^do not interact with (?:the |this )?(?:project|repository)\b/.test(s)) yield ['posting','forbid','agent','代理与仓库交互受到限制。']
+  }
+  const sentences=s.split(/(?<=[.!?])\s+/)
+  if (sentences.some(part=>/\b(?:autonomous |ai |coding )agents (?:are (?:not allowed|prohibited|banned)|may not|must not) (?:to )?(?:be used for )?(?:contribut\w*|submi\w*|post\w*|open\w*)/.test(part) &&
+      !/\b(?:unless|without|until|if)\b/.test(part))) yield ['posting','forbid','agent','核对自主代理参与和提交限制。']
   const here=automation.test(s)
   const context=here || automation.test(heading)
   const inAI=context || automation.test(prior)
@@ -42,7 +49,8 @@ export function* authorship({text:s,prior,heading,neighbors=[]},type) {
     const label=/\b(?:add|apply|use|include)\b.{0,55}\bai[- ](?:generated|assisted|used|use)\b.{0,24}\b(?:label|trailer|tag|line)\b/.test(s)
     const form=here && /\b(?:describe|list|specify|state|identify) (?:which |the |any |all |your )*(?:ai |llm )?(?:models?|tools?)\b/.test(s) && /\b(?:used|usage|generated|assisted)\b/.test(s) && !/\b(?:don't|do not|never|optional)\b/.test(s)
     const attribution=/(?:^|, )disclose (?:it|this|use|the use)\b.*(?:trailer|commit)|\bfill (?:out|in)\b.*\bai disclosure\b/.test(s)
-    if (written || imperative || label || form || attribution || direct && (here || /tool|usage|assistance|use of/.test(s))) {
+    const coordinated=sentences.some(part=>/\bmust be\b.{0,66}\band (?:clearly )?disclosed\b/.test(part) && !/\bnot\b/.test(part))
+    if (written || imperative || label || form || attribution || coordinated || direct && (here || /tool|usage|assistance|use of/.test(s))) {
       const recommended=/\b(?:should disclose|recommend disclosing|encourage disclosure)\b/.test(s) && !s.includes('must')
       yield ['disclosure',recommended?'caution':'require',undefined,
         label?'核对指定的标签、提交标记或尾注。':/significant|substantial|non-trivial|substantive/.test(s)?'披露要求有使用程度或改动范围的条件。':undefined]
@@ -72,7 +80,7 @@ export function* authorship({text:s,prior,heading,neighbors=[]},type) {
   const agentAct=/\b(?:ai |automated |coding )?(?:agents?|bots?)\b/.test(s) && post.test(s)
   if (requireHuman || /禁止代理.{0,10}(推送|发布)/.test(s) || /\b(?:don't|do not|cannot) accept (?:contributions|pull requests) from (?:autonomous |ai )?agents\b(?! (?:without|unless|if))/.test(s)) yield ['posting','forbid']
   else if (agentAct && !excluded.test(s) && (ban.test(s) || /\bbans agents|turn it off|no (?:ai )?agents?\b/.test(s))) {
-    const consent=/without (?:prior )?(?:explicit |human )?(?:approval|permission|consent)/.test(s)
+    const consent=/without (?:prior )?(?:explicit |human )?(?:approval|permission|consent)|\b(?:unless|until)\b/.test(s)
     yield ['posting',consent?'conditional':'forbid',undefined,consent?'对外操作需要人工同意。':'核对代理可执行的操作范围。']
   } else if (/never perform.{0,120}on behalf|do not (?:submit|post|open).{0,65}on (?:the |your )?user/.test(s)) yield ['posting','forbid']
 
@@ -82,7 +90,7 @@ export function* authorship({text:s,prior,heading,neighbors=[]},type) {
   }
   const extension=/\b(?:also applies to|also issues|but also|including)\b/.test(s) &&
     automation.test(prior) && /do not accept|prohibited|not allowed/.test(prior)
-  const human=humanOnly.test(s) || /\b(?:must|have to) be (?:in )?your own words\b/.test(s)
+  const human=humanOnly.test(s) || /\b(?:must|have to) be (?:in )?your own words\b|\b(?:are expected to|must|have to) be written by (?:you,? (?:a )?human|(?:a )?humans?)\b/.test(s)
   const whole=s.split(/(?<=[.!?])\s+/).some(part=>automation.test(part) && ban.test(part) &&
     /\b(?:write|generate|draft)\b.{0,25}\b(?:whole|entire|all of)\b/.test(part))
   const scope='限制整篇代写，其他辅助方式需核对。'
@@ -94,7 +102,7 @@ export function* authorship({text:s,prior,heading,neighbors=[]},type) {
     else if (human || extension) yield ['description','forbid']
     else if (here && soft.test(s) && /assist|generat|writ|draft/.test(s)) yield ['description','caution']
     else if (denied && /(?:use|generat|writ|draft).{0,70}(?:pr|pull request) description/.test(s)) yield ['description','forbid']
-    else if (conditional && drafted.test(s)) yield ['description','conditional']
+    else if (conditional && drafted.test(s) || inAI && personal) yield ['description','conditional']
   } else if (inAI && /(?:pr|pull request).{0,40}its description/.test(s) && personal) yield ['description','conditional']
   if (conversation.test(s)) {
     const banOnDrafting=s.split(/(?<=[.!?])\s+/).some(part=>ban.test(part) && conversation.test(part) &&
