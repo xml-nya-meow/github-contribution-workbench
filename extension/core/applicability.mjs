@@ -37,13 +37,13 @@ export function issueSlice({packet,report}) {
   const byId=new Map([...packet.byId].filter(([id])=>!selected.size || selected.has(id)))
   return {...packet,byId}
 }
-function passages(packet) {
+function passages(packet,numberFiles=false) {
   const data=[]
   let previous
   for (const p of packet.byId.values()) {
     if (p.file!==previous) {
       const {path,scope}=packet.files[p.file-1]
-      data.push(JSON.stringify({path,scope}))
+      data.push(JSON.stringify({...(numberFiles?{file:p.file}:{}),path,scope}))
       previous=p.file
     }
     data.push(JSON.stringify([p.id,p.text]))
@@ -61,15 +61,19 @@ const instruction=[
 export function issueQuestion(snapshot,reading,history=false,left) {
   const facts=publicFacts(snapshot)
   const packet=history?reading.packet:issueSlice(reading)
+  const restart=history && reading.restart
+  const restored=restart?['Rechecked policy sources only. Numbered paragraphs [ID,text] by file. Missing text is unknown.',
+    passages(packet,true),restart.outline].filter(Boolean).join('\n'):null
   if (history && left!==undefined) {
     const opening=left?instruction.replace('No tools, execution or external action.',
       'Only the local read_evidence lookup is available. No execution or external action.'):instruction
     const how=left?'Use the earlier outline. If a missing condition, exception or procedure could affect this issue, request the relevant heading or paragraph IDs. Batch lookups. Remaining calls '+left+'.':
       'No more lookups. Treat omitted text as unknown.'
-    return {packet,facts,prompt:[opening,'Use the numbered sources already supplied in this thread. Cite only delivered IDs. Include the introducing prose for code examples.',
+    const evidence=restored??'Use the numbered sources already supplied in this thread.'
+    return {packet,facts,prompt:[opening,evidence+' Cite only delivered IDs. Include the introducing prose for code examples.',
       how,'Current issue '+JSON.stringify(facts)].join('\n')}
   }
-  const source=history?'Use the full numbered source text earlier in this conversation.':
+  const source=history?(restored??'Use the full numbered source text earlier in this conversation.'):
     'Available numbered source excerpts [ID,text] follow. Missing text is unknown.\n'+passages(packet)
   return {packet,prompt:[instruction,source,'Current issue '+JSON.stringify(facts)].join('\n'),facts}
 }

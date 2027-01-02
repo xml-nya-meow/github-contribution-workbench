@@ -135,5 +135,9 @@ export async function sectionReader(docs,mode='full',{interactive=false}={}) {
     return {packet:final,result,report,steps,remaining:missingRanges(index,seen)}
   }
   const lookupsLeft=()=>first.length && seen.size<index.rows.length ? limit-steps.length : 0
-  return {start,mode,tool:first.length&&!interactive?evidenceSpec:null,read,finish,packet,steps,lookupsLeft}
+  function outline() {
+    const ranges=missingRanges(index,seen)
+    return ranges.length?gapsText(ranges):''
+  }
+  return {start,mode,tool:first.length&&!interactive?evidenceSpec:null,read,finish,packet,steps,lookupsLeft,outline}
 }

@@ -17,7 +17,7 @@ export function issueTargets(urls,scope='') {
 
 export function policyBatch(server,mode='full',{shareHistory=false}={}) {
   let memo=policyMemo(),active
-  return async (snapshot,docs)=>{
+  async function acquire(snapshot,docs) {
     const start=performance.now()
     if (snapshot.target.kind!=='issue' || !snapshot.work || !docs?.length) throw Error('Incomplete issue or sources')
     const reader=await sectionReader(docs,mode)
@@ -28,8 +28,14 @@ export function policyBatch(server,mode='full',{shareHistory=false}={}) {
       return {thread,prepareQuestion:prepareQuestion?.bind(null,docs)}
     }
     if (reusable && (!shareHistory || active)) {
+      let restart
+      if (active?.detached) {
+        const fresh=await openContinuedReading(server,reader,start,reusable)
+        active={thread:fresh.thread,prepareQuestion:fresh.prepareQuestion}
+        restart={outline:reader.outline()}
+      }
       return {...reusable,mode,reused:true,recheckMs:performance.now()-start,cost:null,
-        ...current(active)}
+        ...current(active),restart}
     }
     // The server has a single active thread. Never reopen an earlier
     // conversation if a tip moves back or a previous reading was invalid.
@@ -42,6 +48,8 @@ export function policyBatch(server,mode='full',{shareHistory=false}={}) {
     if (shareHistory && saved) active={thread:fresh.thread,prepareQuestion:fresh.prepareQuestion}
     return {...fresh,...current(fresh),reused:false,saved}
   }
+  acquire.discardQuestions=()=>{if (active) active={detached:true}}
+  return acquire
 }
 
 // Fetch issue state afresh, even for a repeated URL. Only explicitly shared
@@ -69,6 +77,7 @@ export async function inspectIssues(server,targets,{mode='full',scope='',fetcher
       try {
         const read=await acquire(s,docs)
         row.policy={reused:read.reused,from:read.from,saved:read.saved,recheckMs:read.recheckMs,
+          ...(read.restart?{restarted:true}:{}),
           cost:read.cost,coverage:read.report.coverage,snapshot:read.report.snapshot,
           ...(read.reused?{}:{report:read.report,lookups:read.steps})}
         if (inspect) row.advice=await inspect(server,s,read,shareHistory?read.thread:undefined)
@@ -82,8 +91,8 @@ export async function inspectIssues(server,targets,{mode='full',scope='',fetcher
       }
     }
     row.totalMs=performance.now()-start
-    if (shareHistory && (s.gaps.length || row.policy.unavailable || row.advice?.unavailable ||
-        row.advice?.report?.rows.some(r=>r.rejected))) acquire=freshBatch()
+    if (shareHistory && (s.gaps.length || row.policy.unavailable || row.advice?.unavailable)) acquire=freshBatch()
+    else if (shareHistory && row.advice?.report?.rows.some(r=>r.rejected)) acquire.discardQuestions()
     rows.push(row)
   }
   return rows

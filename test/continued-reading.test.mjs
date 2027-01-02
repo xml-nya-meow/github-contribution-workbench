@@ -87,6 +87,70 @@ test('continue from a sealed policy through different issues and retain only act
   const fifth=await acquire(task(5),docs)
   await assert.rejects(advise(server,task(5),fifth,fifth.thread),/not available/)
 })
+test('after detaching, open a clean conversation with the policy and remaining outline only',async()=>{
+  const {server,calls,ports}=model()
+  const acquire=policyBatch(server,'demand',{shareHistory:true})
+  const reading=await acquire(task(1),docs)
+  const earlier=await advise(server,task(2),reading,reading.thread)
+  assert.ok(earlier.available.includes(4))
+  acquire.discardQuestions()
+  server.start=async read=>{
+    ports.push(read)
+    return {ask:async prompt=>{
+      calls.push(prompt)
+      assert.match(prompt,/Case 9/)
+      assert.match(prompt,/Contact the team first/)
+      assert.match(prompt,/Missing IDs by heading/)
+      assert.match(prompt,/Remaining calls 2/)
+      assert.doesNotMatch(prompt,/Case 2|Credit the original|A long time ago|先联系|Task judgment/)
+      assert.match(read({sections:[5],paragraphs:[]}),/Preview visually/)
+      const unknown={fit:'unknown',detail:'',ids:[]}
+      return {lookups:1,result:{number:9,discussion:unknown,coding:unknown,
+        tests:{fit:'applies',detail:'Check visually',ids:[6]}}}
+    }}
+  }
+  const next=await acquire(task(9),docs)
+  assert.notEqual(next.thread,reading.thread)
+  assert.equal(next.cost,null)
+  assert.equal(next.from,1)
+  const answer=await advise(server,task(9),next,next.thread)
+  assert.ok(answer.available.includes(6))
+  assert.ok(!answer.available.includes(4))
+  assert.equal(answer.delivery.before,reading.packet.snapshot)
+  assert.equal(answer.delivery.remaining,1)
+  assert.equal(answer.cost.promptChars,calls.at(-1).length)
+  assert.equal(calls.length,3)
+  assert.equal(ports.length,2)
+})
+test('a missing paragraph, changed pin or incomplete policy prevents a detached restart',async()=>{
+  for (const scenario of ['omitted','pin','partial']) {
+    const {server,calls,ports}=model()
+    if (scenario==='partial') {
+      const start=server.start
+      server.start=async read=>{
+        const original=await start(read)
+        return {ask:async prompt=>{
+          const out=await original.ask(prompt)
+          out.result.findings.push({action:'coding',status:'allow',rule:'invalid',when:'',ids:[9999],exceptions:[]})
+          return out
+        }}
+      }
+    }
+    const acquire=policyBatch(server,'demand',{shareHistory:true})
+    const first=await acquire(task(1),docs)
+    assert.equal(first.saved,scenario!=='partial')
+    acquire.discardQuestions()
+    const other=task(2)
+    const inputs=structuredClone(docs)
+    if (scenario==='pin') inputs[0].rev=other.profile.rev='a'.repeat(40)
+    if (scenario==='omitted') inputs[0].text+='\n\nAnother line.'
+    const next=await acquire(other,inputs)
+    assert.equal(next.reused,false)
+    assert.equal(next.restart,undefined)
+    assert.equal(ports.length,2)
+    assert.equal(calls.length,2)
+  }
+})
 test('cannot attach an old task stream to changed material or trust a missing lookup',async()=>{
   const {server,ports}=model()
   const acquire=policyBatch(server,'demand',{shareHistory:true})

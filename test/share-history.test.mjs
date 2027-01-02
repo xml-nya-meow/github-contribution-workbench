@@ -66,10 +66,24 @@ test('a changed tip, missing work, failed search or invalid answer prevents carr
     if (n===4) assert.equal(rows[1].advice.report.rows[2].rejected,true)
     if (n===5 || n===6) assert.equal(rows[1].policy.reused,false)
     if (n===7) assert.equal(rows[1].policy.unavailable,true)
-    assert.equal(rows[2].policy.reused,false)
-    assert.equal(chats.at(-1).length,2)
+    assert.equal(rows[2].policy.reused,n===4)
+    assert.equal(chats.at(-1).length,n===4?1:2)
     assert.match(chats.at(-1)[0],/A distant paragraph/)
   }
+})
+test('restart the questions after a rejected citation without another static rule judgment',async()=>{
+  const {server,chats,options}=example()
+  const rows=await inspectIssues(server,targets(1,4,2,1),options)
+  assert.equal(rows[1].advice.report.rows[2].reason,'unavailable_id')
+  assert.deepEqual(chats.map(c=>c.length),[3,2])
+  assert.equal(rows[2].policy.from,1)
+  assert.equal(rows[2].policy.restarted,true)
+  assert.equal(rows[2].policy.cost,null)
+  assert.match(chats[1][0],/Case 2/)
+  assert.match(chats[1][0],/A distant paragraph/)
+  assert.doesNotMatch(chats[1][0],/Case 4|Case 1|添加测试|Snapshot /)
+  assert.doesNotMatch(chats[1][1],/A distant paragraph|Case 4/)
+  assert.equal(rows[3].policy.restarted,undefined)
 })
 test('the CLI requires an explicit reading mode and questions for sharing',async()=>{
   for (const args of [['--full'],['--demand'],['--advise']]) {

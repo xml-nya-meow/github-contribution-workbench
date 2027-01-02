@@ -4,14 +4,24 @@
 import {sectionReader} from '../extension/core/sections.mjs'
 import {runReader} from './reader.mjs'
 
-export async function openContinuedReading(server,reader,start) {
-  if (!reader.tool) return runReader(server,reader,start)
-  let receive=reader.read
+export async function openContinuedReading(server,reader,start,restored) {
+  if (restored) {
+    const packet=await reader.packet()
+    if (packet.snapshot!==restored.packet.snapshot || packet.snapshot!==restored.report.snapshot ||
+        restored.rejected || restored.report.rejected.length || !restored.report.accepted.length) {
+      throw Error('Cannot restart from an incomplete policy')
+    }
+  } else if (!reader.tool) return runReader(server,reader,start)
+  let receive=restored?undefined:reader.read
   const send=args=>{
     if (!receive) throw Error('No active evidence request')
     return receive(args)
   }
-  const first=await runReader(server,{...reader,read:send},start)
+  // A bad task response ends the thread. Start with just the revalidated
+  // policy passages. Never copy an earlier question or generated rule.
+  const first=restored?{...restored,thread:await server.start(reader.tool?send:null)}:
+    await runReader(server,{...reader,read:send},start)
+  if (!reader.tool) return first
   receive=undefined
   const original=first.packet.snapshot
   let digest=original,ledger=structuredClone(first.steps),failed=false
