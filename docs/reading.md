@@ -37,4 +37,6 @@ These mechanisms cannot prove that a model has read a missing policy, understood
 
 ## Read the cost report
 
+For a separate check of a single policy reading, add `--audit` to `scripts/semantic.mjs` with `--codex`. Each claim retains its own paragraph and exception IDs. The reviewer sees the exact cited lines and up to four surrounding lines on either side. Overlapping windows share one copy of each line. Uncited context lines over 800 characters are omitted. A distant condition may still be missed. Look at `support.reviews` for the verdicts and `needsReview` for anything without a supported verdict. The audit can fail independently of the first reading.
+
 For a single automated reading, `usage` includes the optional audit. In a batch, `usage.first` includes startup and the first check, `usage.later` covers the remaining checks and `usage.total` also includes shutdown. All include their measured GitHub calls. `calls` counts model turns, `requests` counts inferences and `peak` is the largest input for one inference. `uncached` subtracts reported cached input. A failed model reading leaves completed public checks intact and marks missing usage as `incomplete`. The full token total becomes null, with known measurements under `observed`. A batch with unavailable results returns a nonzero exit code after printing the available rows.
