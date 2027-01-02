@@ -245,6 +245,7 @@ function reviewPanel(entry) {
               context.append(p)
             }
             const range=' L'+src.line+(src.line===src.end?'':'–'+src.end)
+            if (src.contextFor) block.append(el('p','段 '+src.contextFor+' 的代码块 · 仅作上下文，请核实是否为必做步骤。','warn'))
             block.append(link('段 '+src.id+' · '+src.path+range,src.url),el('blockquote',src.quote),context)
           }
           if (shown<item.evidence.length) {
@@ -257,7 +258,7 @@ function reviewPanel(entry) {
         results.append(block)
       }
       for (const rejected of report.rejected) {
-        const reasons={duplicate:'重复结论',unmatched:'段落未提供、编号无效或属于代码示例',shape:'格式或条件不完整',conflict:'缺少不同出处'}
+        const reasons={duplicate:'重复结论',unmatched:'段落未提供、编号无效或代码块缺少引导原文',shape:'格式或条件不完整',conflict:'缺少不同出处'}
         results.append(el('p',(actions[rejected.action]||'未知操作')+' · '+reasons[rejected.reason],'warn'))
       }
       if (report.unknown.length) results.append(el('p','未确认 · '+report.unknown.map(k=>actions[k]).join('、'),'muted'))

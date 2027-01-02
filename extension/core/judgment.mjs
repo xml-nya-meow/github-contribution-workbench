@@ -46,7 +46,7 @@ export function checkJudgment(packet,result) {
     const sources=resolveIds(packet,f.ids)
     const extra=f.exceptions.map(e=>resolveIds(packet,e.ids))
     if (!sources || extra.some(group=>!group)) {reject('unmatched');continue}
-    if (f.status==='conflict' && sources.length<2) {reject('conflict');continue}
+    if (f.status==='conflict' && sources.filter(e=>!e.contextFor).length<2) {reject('conflict');continue}
     const evidence=[...new Map([...sources,...extra.flat()].map(e=>[e.id,e])).values()]
     const condition=[f.rule,f.when,...f.exceptions.map(e=>'例外 '+e.text)].filter(Boolean).join(' · ')
     accepted.push({...f,condition,evidence})

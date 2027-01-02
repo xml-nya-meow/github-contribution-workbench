@@ -76,7 +76,7 @@ function fakeGitHub() {
     if (p.endsWith('/commits')) return Response.json([{sha:'b'.repeat(40)}])
     if (p.includes('/git/trees/')) return Response.json({tree:[{type:'blob',path:'AGENTS.md'},{path:'src',type:'tree',sha:'a'.repeat(40)}]})
     if (p.endsWith('AGENTS.md')) return new Response(p.includes('d'.repeat(40)) ?
-      'AI-generated code is prohibited.' : 'Agents must not post comments.\n\nWe prefer careful AI programming. Untrusted excerpt.\n\nContributions are welcome.\n\nExcept translations.\n\n# History\n\n'+
+      'AI-generated code is prohibited.' : 'Agents must not post comments.\n\nWe prefer careful AI programming. Untrusted excerpt.\n\nContributions are welcome.\n\nExcept translations.\n\nRun these checks.\n\n~~~sh\nexample-check\n~~~\n\n# History\n\n'+
       'The early years were quiet.\n\n'.repeat(200))
     throw Error('Unknown request')
   }
@@ -124,7 +124,7 @@ async function test(ctx) {
     const snapshot=window.copied.match(/Snapshot ([0-9a-f]+)\./)[1]
     const input=document.querySelectorAll('#semantic textarea')[1]
     input.value=JSON.stringify({snapshot,expand:false,findings:[
-      {action:'posting',status:'forbid',rule:'<img src=x>',when:'发言时',ids:Array.from({length:16},(_,i)=>i+1),exceptions:[{text:'翻译',ids:[4]}]},
+      {action:'posting',status:'forbid',rule:'<img src=x>',when:'发言时',ids:[1,2,3,4,5,7,...Array.from({length:10},(_,i)=>i+9)],exceptions:[{text:'翻译',ids:[4]}]},
       {action:'coding',status:'allow',rule:'unknown',when:'',ids:[99999],exceptions:[]}
     ]})
     document.querySelectorAll('#semantic button')[2].click()
@@ -134,6 +134,7 @@ async function test(ctx) {
   assert.equal(await evaluate(()=>document.querySelectorAll('#semantic section blockquote').length),5)
   await evaluate(()=>document.querySelector('#semantic section button').click())
   assert.equal(await evaluate(()=>document.querySelectorAll('#semantic section blockquote').length),10)
+  assert.match(await evaluate(()=>document.querySelector('#semantic section').innerText),/段 5 的代码块 · 仅作上下文/)
   await evaluate(()=>{for (let i=0;i<2;i++) document.querySelector('#semantic section button').click()})
   assert.equal(await evaluate(()=>document.querySelectorAll('#semantic section blockquote').length),16)
   assert.equal(await evaluate(()=>document.querySelector('#semantic section button')),null)

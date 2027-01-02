@@ -6,6 +6,22 @@ const guide=await fullGuide([{...file,text:'Questions welcome.\n\nDiscuss change
 const row={action:'discussion',status:'conditional',rule:'贡献者先讨论改动',when:'编码前',ids:[2],
   exceptions:[{text:'拼写修正除外',ids:[3]}]}
 const check=(...findings)=>checkJudgment(guide,{snapshot:guide.snapshot,findings})
+test('fenced commands can accompany their introducing rule but never stand alone',async()=>{
+  const fence=String.fromCharCode(96).repeat(3)
+  const doc={...file,text:['# Local checks','','A different rule.','','Perform these checks before submission.',
+    '',fence+'sh','run-check','run-unit',fence,'','Another instruction.'].join('\n')}
+  const packet=await fullGuide([doc])
+  const read=(ids,status='require')=>checkJudgment(packet,{snapshot:packet.snapshot,findings:[
+    {action:'tests',status,rule:'运行指定检查',when:'提交前',exceptions:[],ids}
+  ]})
+  for (const invalid of [[5],[2,5],[3,4],[5,7]]) assert.equal(read(invalid).accepted.length,0)
+  const answer=read([3,5]).accepted[0]
+  assert.equal(answer.evidence[1].contextFor,3)
+  assert.equal(answer.evidence[1].line,8)
+  assert.equal(answer.evidence[1].end,9)
+  assert.equal(read([3,5],'conflict').accepted.length,0)
+  assert.equal(read([3,5,7],'conflict').accepted.length,1)
+})
 test('a long checklist can cite every actual paragraph but no invented or repeated one',async()=>{
   const steps=Array.from({length:48},(_,i)=>'Step '+(i+1)+' requires a check.')
   const packet=await fullGuide([{...file,text:steps.join('\n\n')}])

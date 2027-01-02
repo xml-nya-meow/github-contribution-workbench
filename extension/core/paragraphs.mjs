@@ -14,7 +14,7 @@ export async function indexGuides(docs) {
   const rows=[]
   const files=originals.map(({lines,...file},i)=>{
     const visible=lines.join('\n').replace(/<!--[\s\S]*?(?:-->|$)/g,x=>x.replace(/[^\n]/g,' ')).split('\n')
-    let section=0,fence='',block
+    let section=0,fence='',block,introduction
     for (let j=0;j<visible.length;j++) {
       const raw=visible[j],text=raw.trim()
       if (!text) {block=null;continue}
@@ -24,7 +24,11 @@ export async function indexGuides(docs) {
       const title=!fence && !mark && (under || /^#{1,6}\s/.test(text))
       const code=!!(mark || fence)
       if (mark) {
-        if (!fence) fence=mark
+        if (!fence) {
+          fence=mark
+          const last=rows.at(-1)
+          introduction=last?.file===i+1 && !last.code && !last.heading ? last.id : undefined
+        }
         else if (mark.startsWith(fence)) fence=''
       }
       const boundary=!block || title || mark || block.heading || block.code!==code ||
@@ -34,6 +38,7 @@ export async function indexGuides(docs) {
         const id=rows.length+1
         if (title) section=id
         block={id,file:i+1,line:j+1,end:j+1,text:raw,heading:!!title,section,code}
+        if (code && !mark && introduction) block.contextFor=introduction
         rows.push(block)
       } else {
         block.text+='\n'+raw
@@ -54,10 +59,12 @@ export function resolveIds(packet,ids) {
   const evidence=[]
   for (const id of ids) {
     const p=Number.isSafeInteger(id) && packet.byId.get(id)
-    if (!p || p.code) return
+    if (!p || (p.code && (!p.contextFor || !ids.includes(p.contextFor)))) return
     const {file,line,end,text:quote}=p
     const {repo,rev,path,scope}=packet.files[file-1]
-    evidence.push({id,file,path,repo,rev,scope,line,end,quote,url:sourceUrl({repo,rev,path},line,end)})
+    const ref={id,file,path,repo,rev,scope,line,end,quote,url:sourceUrl({repo,rev,path},line,end)}
+    if (p.code) ref.contextFor=p.contextFor
+    evidence.push(ref)
   }
   return evidence
 }
