@@ -1,11 +1,27 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {score,compare} from '../evaluation/numbered/score.mjs'
+import {comparisons} from '../evaluation/numbered/report.mjs'
 
 const point=(line,kind='rule',path='guide')=>({path,line,kind})
 const check=(key,status,line,...required)=>({key,status,path:'guide',line,required})
 const finding=(action,status,line,end=line)=>({action,status,evidence:[{path:'guide',line,end}]})
 const tokens={input_tokens:90,cached_input_tokens:50,output_tokens:10,reasoning_output_tokens:2}
+test('separate fallback cost, identical prompts and decisions based only on excerpts',()=>{
+  const ref=[check('coding','conditional',5,point(5),point(9,'exception'))]
+  const full=trial(ref,[finding('coding','conditional',5,9)],[],true)
+  const cut=trial(ref,[finding('coding','conditional',5)])
+  const answer=full.rows.find(r=>r.action==='coding')
+  Object.assign(answer,{grade:'supported',exception:'complete'})
+  Object.assign(cut.rows.find(r=>r.action==='coding'),{grade:'partial',exception:'incomplete'})
+  const expanded={...full,cost:{...full.cost,turns:2,expanded:true}}
+  const groups=comparisons([full,cut,expanded].map(demand=>({full,demand})))
+  assert.equal(groups.all.demand.turns,4)
+  assert.equal(groups.all.demand.exceptionsReviewed.complete,2)
+  assert.equal(groups.endedShort.demand.exceptionsReviewed.incomplete,1)
+  assert.equal(groups.expanded.demand.strictAllPointers,1)
+  assert.equal(groups.identical.demand.pairs,1)
+})
 function trial(checks,accepted=[],rejected=[],complete=false) {
   const chunk=complete?{start:1,lines:Array(10).fill('line')}:{start:4,lines:['a','b','c','d','e']}
   const packet={files:[{path:'guide',chunks:[chunk]}]}
