@@ -12,7 +12,7 @@ const qualifier = /\b(?:must|should|never|do not|only|before|unless|except\w*|re
 const underline = /^(?:={3,}|-{3,}|~{3,}|'{3,}|\^{3,})$/
 const item = /^(?:[-+*]|\d+[.)])\s+/
 
-function relevance(text) {
+export function relevance(text) {
   let best=0,hits=0
   for (const [weight,pattern] of topics) {
     if (!pattern.test(text)) continue
