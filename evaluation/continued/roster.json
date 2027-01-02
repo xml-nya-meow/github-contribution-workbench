@@ -1,0 +1,308 @@
+[
+  {
+    "repo": "neovim/neovim",
+    "rev": "05186d5e242c0ef4e3cb976f4bd019a7d42ce203",
+    "branch": "master",
+    "files": [
+      "CONTRIBUTING.md",
+      "AGENTS.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      "AGENTS.md": "agents"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "99c1d9b4f13bca46bb140dab78d56af07120b34b51c928853968be70b0bf971b",
+      "AGENTS.md": "b7564c75ac9835a6c3b84c4b9462bb055238a33ddabed34d9a7679cc83ab8edc"
+    },
+    "issues": [
+      {
+        "number": 43704,
+        "labels": [
+          "bug-vim",
+          "needs:vim-patch",
+          "window"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2027-01-02T12:26:45Z",
+        "facts": "e4ddff0b446b4b76cd33563d13237d6820a82bfa63d2d438af7dbb5804d534c5"
+      },
+      {
+        "number": 43706,
+        "labels": null,
+        "state": "closed",
+        "assigned": null,
+        "updatedAt": "2027-01-02T12:26:11Z",
+        "facts": "97510ad4d9963d1d169ad95aa4e3a6bbce8dc6e3cee947eebc93e7da213d9606"
+      },
+      {
+        "number": 43558,
+        "labels": [
+          "ui",
+          "environment",
+          "image"
+        ],
+        "state": "closed",
+        "assigned": null,
+        "updatedAt": "2026-12-29T02:37:30Z",
+        "facts": "d727cfc8c7e8686df1da56de3eafa0e76d084fadf46e2c40bf92cfcc854a0c9d"
+      }
+    ]
+  },
+  {
+    "repo": "screenpipe/screenpipe",
+    "rev": "25bfae6094f6c44d6f859b341b311b1193eaf610",
+    "branch": "main",
+    "files": [
+      "CONTRIBUTING.md",
+      "AGENTS.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      "AGENTS.md": "agents"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "5ff910d4bf599ef3dc3d1e8f862a26e9904b6e51a9baed92e0f3fc81050a0d2b",
+      "AGENTS.md": "ee6f0961429f45193b7f2982dfd76a4d5c37784fa81252d904d7ed28b6884f87"
+    },
+    "issues": [
+      {
+        "number": 8246,
+        "labels": [
+          "bug"
+        ],
+        "state": "closed",
+        "assigned": null,
+        "updatedAt": "2027-01-01T09:21:02Z",
+        "facts": "d96c62fa4b8e72ee3df73b0881e764b81bbf6167fa25b0b8420ce4feafdbf3d9"
+      },
+      {
+        "number": 8280,
+        "labels": null,
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-12-25T00:21:38Z",
+        "facts": "8c18c115ac751a808479d5e8dcafa3cfe4e94539db510abbd401babd00a65b98"
+      },
+      {
+        "number": 8245,
+        "labels": [
+          "bug"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-12-28T00:27:50Z",
+        "facts": "06a4d795ee9e1c05b2ce4e7bfa66de9042c947c213a93354c9592789d7cdb186"
+      }
+    ]
+  },
+  {
+    "repo": "seerr-team/seerr",
+    "rev": "9a2e216f04dbfbbc4e3c72661fd438b80596e121",
+    "branch": "develop",
+    "files": [
+      "CONTRIBUTING.md",
+      ".github/PULL_REQUEST_TEMPLATE.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      ".github/PULL_REQUEST_TEMPLATE.md": "pullTemplate"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "3a761ac96a6a7c99cef1ae9fc0e80cfc1ddef47224b0d09ccf2ba9cc857a7be6",
+      ".github/PULL_REQUEST_TEMPLATE.md": "2b5cda2c42f01ef844efbc2fefeb11d1f5b6f093c8427c1354221d59a71a8a70"
+    },
+    "issues": [
+      {
+        "number": 3836,
+        "labels": [
+          "duplicate"
+        ],
+        "state": "closed",
+        "assigned": null,
+        "updatedAt": "2027-01-01T22:14:06Z",
+        "facts": "b9dd7523ffbe1465cafbb1490b860e22c126e5722b0383572c7ed05cfceffe8e"
+      },
+      {
+        "number": 3827,
+        "labels": [
+          "awaiting triage",
+          "possible-duplicate"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-12-30T03:16:25Z",
+        "facts": "773fb1d93bb8cb6f2d22f06b93d1be507dfafb6ccb231bad3c5cf19bcb5bf01f"
+      },
+      {
+        "number": 3840,
+        "labels": null,
+        "state": "closed",
+        "assigned": true,
+        "updatedAt": "2027-01-02T13:42:46Z",
+        "facts": "17a828a2f8e96dfadaf312084965e2543378992ca3fe90ecfbaa456e65a1713e"
+      }
+    ]
+  },
+  {
+    "repo": "bytedance/deer-flow",
+    "rev": "75fd543e9f624e5696e3203ee961fd6cb1ec78f6",
+    "branch": "main",
+    "files": [
+      "CONTRIBUTING.md",
+      "AGENTS.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      "AGENTS.md": "agents"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "2b39d69893b5ca1d63f9be488f4404bd977c5a3754bb05b5b935734d618743e2",
+      "AGENTS.md": "ce4a1705d6e599c5fe366961cce163d7dd557874dc8e9c27285dc612fc4b8abf"
+    },
+    "issues": [
+      {
+        "number": 10288,
+        "labels": [
+          "needs-triage"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2027-01-02T15:42:55Z",
+        "facts": "98ba4dd5874233870ec75e2301de3300189be82ca3428c266a66b09fec741bde"
+      },
+      {
+        "number": 10274,
+        "labels": [
+          "needs-triage"
+        ],
+        "state": "closed",
+        "assigned": null,
+        "updatedAt": "2027-01-02T10:27:46Z",
+        "facts": "4bb2344647bc1a4cb488e5feacfcfcb87e09d7ef1da75088a1703fce452c1eb9"
+      },
+      {
+        "number": 10218,
+        "labels": [
+          "needs-triage",
+          "active-pr"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2027-01-02T03:21:05Z",
+        "facts": "c06508ab9edad9988bc61292d17ba22344db199fea44d6efeaa0b082f0317b7f"
+      }
+    ]
+  },
+  {
+    "repo": "mlflow/mlflow",
+    "rev": "3139c04461ca153ffd595a94a92b0cdb486d831e",
+    "branch": "master",
+    "files": [
+      "CONTRIBUTING.md",
+      "AGENTS.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      "AGENTS.md": "agents"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "7e8fa8e6fcf9d24d48cc8dd2b4535f39fd2a26ff35346968a7735821d375d1de",
+      "AGENTS.md": "6ebdb617a8104a7756d0cf36578ab01103dc9f07e4dc6feb751296b9c402faf7"
+    },
+    "issues": [
+      {
+        "number": 29735,
+        "labels": [
+          "bug",
+          "area/tracking",
+          "has-closing-pr",
+          "area/tracing",
+          "area/evaluation",
+          "triage: reproduced"
+        ],
+        "state": "closed",
+        "assigned": null,
+        "updatedAt": "2027-01-02T05:08:18Z",
+        "facts": "78b1554a49fb5812c971b7386cb2926f9e235a7db7d136db3b00bfd6ae1c6c5c"
+      },
+      {
+        "number": 29721,
+        "labels": [
+          "enhancement",
+          "area/tracking",
+          "area/tracing",
+          "domain/platform",
+          "triage: feasible"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2027-01-01T16:19:44Z",
+        "facts": "b9fcf6a153af2fd812e680f85f206221b195a015c181009486e8a2f9e4f3971e"
+      },
+      {
+        "number": 29658,
+        "labels": [
+          "bug",
+          "area/docs",
+          "triage: reproduced"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-12-29T15:10:51Z",
+        "facts": "82370b8e39de2a7e8d694f8305ef0a360622e248ad8f0cc7bf066d3970a041ff"
+      }
+    ]
+  },
+  {
+    "repo": "OpenRefine/OpenRefine",
+    "rev": "0236f9106bfceec143d0f0769b8cbd4391046af3",
+    "branch": "master",
+    "files": [
+      "CONTRIBUTING.md",
+      "AGENTS.md"
+    ],
+    "types": {
+      "CONTRIBUTING.md": "guide",
+      "AGENTS.md": "agents"
+    },
+    "digests": {
+      "CONTRIBUTING.md": "0d8b0250cd6d26e418da5a419d11594cc38b3f90c1d4f96806e0fb579825852e",
+      "AGENTS.md": "3a7b98810260d9a46808a38f0434ed8e460d6527db514919afd04d07f1acb3f9"
+    },
+    "issues": [
+      {
+        "number": 8156,
+        "labels": [
+          "Type: Documentation",
+          "import"
+        ],
+        "state": "open",
+        "assigned": null,
+        "updatedAt": "2026-12-24T11:39:10Z",
+        "facts": "655d0ab513f4a368f3dc64a8bcb664cc2faa58f0ab10a99c41f232ca922a4626"
+      },
+      {
+        "number": 8212,
+        "labels": [
+          "Status: Pending Review"
+        ],
+        "state": "open",
+        "assigned": true,
+        "updatedAt": "2026-12-30T05:33:24Z",
+        "facts": "247654bbe0a9b0dbb6e08246b2e1a32c4d23aa31b3105c7ca3707506a62653b3"
+      },
+      {
+        "number": 8185,
+        "labels": [
+          "tests"
+        ],
+        "state": "closed",
+        "assigned": true,
+        "updatedAt": "2026-12-23T07:51:47Z",
+        "facts": "a93ccfe7d02f1690d51421b3681099b2f0607b5bacc83486af6aa3b6c5345a39"
+      }
+    ]
+  }
+]
