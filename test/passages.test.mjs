@@ -14,6 +14,7 @@ test('isolated quotations, commented policy, and RST examples cannot introduce r
   const r=inspect(s)
   for (const key of ['posting','disclosure','coding']) assert.equal(r[key].status,'unknown')
   assert.equal(r.tests.evidence[0].line,12)
+  assert.equal(r.tests.status,'conditional')
 })
 test('join only within each item and keep section boundaries',()=>{
   const rows=[...passages('Agent tools\n===========\n\n- Review all\n  generated edits.\n- Publish manually.\n\n## Tests\n- Run checks.')]
