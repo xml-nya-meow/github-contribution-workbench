@@ -68,6 +68,14 @@ test('a required claim is worth confirming even when no formal assignment is req
   assert.match(decide(s).reasons.join(' '),/认领/)
   assert.doesNotMatch(decide(s).reasons.join(' '),/获得分配/)
 })
+test('a newly recognized submission rule survives rechecking an older snapshot',()=>{
+  const a=snapshot(),b=snapshot()
+  delete a.rules.issueLink
+  b.rules=policy([{type:'guide',path:'guide',text:'PRs must reference an existing issue.'}])
+  assert.equal(decide(b).choice,'research')
+  assert.ok(changes(a,b).some(c=>c.key==='PR 关联已有 Issue' && c.to==='有要求'))
+  assert.match(brief(b),/关联已有 Issue/)
+})
 test('local reproduction is separate from coding assistance and both conflict sources survive',()=>{
   const s=snapshot()
   const file={repo:'a/b',rev:'a'.repeat(40),type:'guide',path:'one.md',text:'AI-generated code is prohibited.'}

@@ -8,6 +8,12 @@ const pr=/\b(?:pr|pull request)s?\b/
 const mandate=/\b(?:must|mandatory|required|needs? to|have to|ensure|make sure|please)\b/
 const invitation=/\b(?:welcomes?|appreciate|accept(?:ing)?)\s+(?:(?:all|any|outside|external|your|new|community|code|and|welcome)\W+){0,4}contributions?\b|\b(?:contributions?|pull requests?) (?:are |is )?(?:always )?welcome\b|\bwelcome to contribute\b|\b(?:feel free to (?:open|submit)|submit patches as)(?: github)? pull requests?\b/
 const restricted=/\b(?:only accept|not accept|don't accept|cannot accept|not welcome|not accepting|not currently accepting|no longer accept)\b/
+const eligibility=[
+  /\b(?:must|need to) be (?:vouched|sponsored|invited)\b/,
+  /\b(?:outside|external|new|first-time) (?:contributors|authors|the maintainer team).{0,60}(?:invited|approved|vouch|sponsor|allowlist|whitelist|stays? open (?:only )?(?:if|when))/,
+  /\bonly accepts? (?:code )?(?:contributions|patches|pull requests) from (?:people|those|members|approved|invited)/,
+  /\b(?:use|have|require) (?:a )?vouch(?:ing)? system for\b/
+]
 const tests=/\b(?:unit |regression |integration |automated |new |existing )?tests?\b/
 const testVerb=/\b(?:add|write|run|include|create|provide|execute|update|cover|pass|have|accompanied by|accompany|require)\b.{0,48}\btests?\b|\btests? (?:must |should )?(?:be (?:provided|included|added|written)|pass|are required)\b|\btest (?:it|the changes?|your (?:code|changes?|work))\b/
 const beforeWork=/\b(?:before (?:you )?(?:start|begin|work|cod|writ|implement)|prior to (?:start|work)|beforehand)/
@@ -16,10 +22,15 @@ export function* workflow({text,heading,prior}) {
   for (const s of text.split(/(?<=[.!?])\s+/)) {
     if (/^(?:(?:we (?:do not|don't)|(?:this (?:project|repository)|the [\w -]+ project) does not) accept|we are (?:currently )?not accepting) (?:external |outside )?(?:contributions|pull requests)[.!]?$|^this is a read-only (?:repository|tracker)[.!]?$|^不接受外部贡献。?$/.test(s)) {
       yield ['access','forbid']
-    } else if (/\b(?:must|need to) be (?:vouched|sponsored|approved|invited)|\b(?:outside|external|new) (?:contributors|authors|the maintainer team).{0,60}(?:only|when|if|must|need)/.test(s)) {
+    } else if (/\b(?:do not|don't|does not) accept (?:pull requests|code contributions|patches) from (?:non[- ]maintainers|outsiders|external contributors)(?:[.!]?$| and do not allow code change proposals)/.test(s)) {
+      yield ['access','forbid',undefined,'限制外部代码提交，其他参与方式请另查。']
+    } else if (eligibility.some(pattern=>pattern.test(s)) && !/not (?:use|require)|no longer|not need/.test(s)) {
       yield ['access','conditional',undefined,'外部贡献者可能需要先满足资格条件。']
-    } else if (invitation.test(s.replace(/\(and welcome!\)/g,'')) && !restricted.test(s) && !/only |unless |except |contributions? (?:to|from) (?:our|the) docs/.test(s)) {
+    } else if ((invitation.test(s.replace(/\(and welcome!\)/g,'')) || /contributions are (?:very|always) welcome|we value contributions from people|(?:fixes|patches).{0,46}are (?:all )?welcome/.test(s)) && !restricted.test(s) && !/only |unless |except |contributions? (?:to|from) (?:our|the) docs|(?:ai|llm)[- ]generated contributions/.test(s)) {
       yield ['access','allow',undefined,'有参与邀请，具体改动仍需核实范围。']
+    }
+    if (pr.test(s) && /\b(?:must|need to|required to) (?:reference|link to|fix|address|resolve) (?:an? |the )?(?:existing|open|accepted|approved) issue\b/.test(s) && !/not (?:required|need)|do not|don't|except/.test(s)) {
+      yield ['issueLink','require',undefined,'请核对 Issue 状态、关联方式和适用对象。']
     }
 
     if (/\b(?:do not|don't|need not|never|not required to|not necessary to) (?:wait|get assigned|claim|ask to be assigned)\b|\b(?:does|do) not apply\b/.test(s)) continue

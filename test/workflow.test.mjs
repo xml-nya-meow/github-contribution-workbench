@@ -31,6 +31,16 @@ test('recognize checks without upgrading suggestions and commands',()=>{
   assert.equal(read('Run tests.').tests.status,'unknown')
   assert.equal(read('You must not add tests for this.').tests.status,'unknown')
 })
+test('distinguish contributor eligibility from submission and review requirements',()=>{
+  assert.equal(read('We do not accept pull requests from non-maintainers.').access.status,'forbid')
+  assert.equal(read('We do not accept pull requests from non-maintainers until April.').access.status,'unknown')
+  assert.equal(read('We welcome contributions. We use a vouch system for new contributors.').access.status,'conditional')
+  assert.equal(read('Every change must be approved by a reviewer.').access.status,'unknown')
+  const r=read('Contributions are very welcome. PRs from external contributors must reference an existing issue.')
+  assert.equal(r.access.status,'allow')
+  assert.equal(r.issueLink.status,'require')
+  assert.equal(read('PRs are not required to reference an open issue.').issueLink.status,'unknown')
+})
 test('check, claim, and wait for assignment have different triggers',()=>{
   const r=read('Before starting, please check whether the issue is assigned to anyone.\nPlease claim the issue by leaving a comment.')
   assert.equal(r.assignment.status,'unknown')

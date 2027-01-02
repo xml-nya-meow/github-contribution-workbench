@@ -10,7 +10,8 @@ export const actions = {
   coding:'AI 辅助编码', prose:'AI 起草讨论', description:'生成 PR 正文',
   posting:'代理对外操作', disclosure:'披露工具使用', review:'人工审查',
   assignment:'动工前获分配', claim:'提 PR 前认领', discussion:'先讨论方案',
-  tests:'补充或运行测试', label:'特定标签的 AI 限制', access:'外部贡献'
+  tests:'补充或运行测试', label:'特定标签的 AI 限制', access:'外部贡献',
+  issueLink:'PR 关联已有 Issue'
 }
 export const effects = {
   forbid:'禁止', require:'有要求', conditional:'有条件', allow:'明确允许',

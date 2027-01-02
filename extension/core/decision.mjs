@@ -42,6 +42,7 @@ export function decide({project,work:w,gaps,rules:r}) {
   if (r.assignment.status==='require') ask.push('指南要求先获得分配，再开始工作。')
   if (['require','conditional'].includes(r.claim.status)) ask.push('指南有认领要求，请核对适用范围和认领时点。')
   if (r.access.status==='conditional') ask.push('指南对参与资格有条件，请先核对。')
+  if (r.issueLink?.status==='require') research.push('核对 PR 是否需要关联符合条件的已有 Issue。')
   if (['require','conditional'].includes(r.discussion.status)) ask.push('指南有事先讨论的条件。核实这次改动是否适用。')
   if (gaps.length) research.push('部分信息未能核对，请先补查。')
   const reasons=[...hold,...ask,...research]
@@ -87,7 +88,8 @@ export function changes(before,after) {
   }
   for (const [key,name] of Object.entries(actions)) {
     const fingerprint=r=>[r.status,r.applies,r.evidence.map(e=>[e.file,e.effect,e.quote])]
-    const previous=before.rules[key],current=after.rules[key]
+    const absent={status:'unknown',evidence:[]}
+    const previous=before.rules[key]??absent,current=after.rules[key]??absent
     if (JSON.stringify(fingerprint(previous))!==JSON.stringify(fingerprint(current))) {
       const label=r=>effects[r.status]+(r.applies?' · 当前适用':'')
       diff.push({key:name,from:label(previous),to:label(current)+(label(previous)===label(current)?' · 证据有变':''),unverified:partial})
