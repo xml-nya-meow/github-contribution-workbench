@@ -1,0 +1,72 @@
+import {automation} from './assistance.mjs'
+
+const no=/\b(?:must not|may not|cannot|do not|don't|never|not permitted|forbidden|not allowed|banned|prohibited|unacceptable|not accepted|will not accept)\b/
+const permissive=/\b(?:can|may) (?:use|be used)|\b(?:allowed|permitted|permissible|welcome the use|free to use|no problem with|fine to use)\b/
+const limit=/\b(?:only (?:if|when|for|be)|subject to|as long as|provided|when|if|under|limited to|human in the loop|with disclosure|must review|responsibly)\b/
+const generated=/\b(?:generat\w*|author(?:ed|ing)?|writ(?:ten|e|ing)|created|produced|assisted)\b/
+const code=/\b(?:cod(?:e|ing)|programming|implementations?|patch(?:es)?|contributions?|pull requests?|prs?|bugfix(?:es)?)\b/
+const completion=/\b(?:auto[- ]?complet(?:e|ion)|code completion|boilerplate|mechanical (?:tasks|changes|edits)|trivial bug(?:fixes|s)|small bugfixes)\b/
+const restricted=/\b(?:large|substantial|significant|non-trivial|entire|whole|heavily|fully|novel|autonomous)\b/
+const background=/\b(?:research|explor\w*|answer questions|code review|proofreading|translation|copy edit\w*)\b/
+const scope=/\b(?:first[- ]time|new (?:contributors?|authors?)|accepted issues?|approved issues?|trivial changes|unless|except|without (?:human|review)|that you do not understand)\b/
+
+export function* coding({text,heading}) {
+  if (text.endsWith(':') && !text.includes('. ')) return
+  if (/禁止使用\s*ai\s*(?:生成|编写)代码/.test(text)) yield ['coding','forbid']
+  if (/\b(?:can|may) use (?:any|whatever) tools\b.{0,140}human in the loop/.test(text)) yield ['coding','conditional']
+  if (!automation.test(text+' '+heading)) return
+  const tagged=/\bgood first issues?\b/.test(text)
+  if (tagged && automation.test(text) && no.test(text) && !/not forbidden|do not forbid/.test(text)) {
+    if (/content generation|any (?:ai-generated )?content/.test(text)) yield ['label','forbid','content']
+    else if (/\b(?:fix|solve|implement)\b.{0,60}issues?/.test(text) && /(?:tools?|ai|llms?) (?:must not be used|to fix|to solve)/.test(text)) yield ['label','forbid','fix']
+    else if (/\b(?:pull requests?|prs?)\b.{0,110}(?:may not|must not|cannot|not allowed)/.test(text)) yield ['label','forbid','submission']
+    return
+  }
+  for (const s of text.split(/(?<=[.!?])\s+/)) {
+    if (!automation.test(s) && !automation.test(heading)) continue
+    if (/not (?:banned|forbidden|prohibited)|do not (?:forbid|ban)|^if you use this tool|not required|is not considered|for example.{0,50}another project/.test(s)) continue
+    if (/do not (?:categorically |generally )?reject\b/.test(s) && code.test(s) && generated.test(s)) {
+      yield ['coding','conditional',undefined,'未一概拒绝，仍需核对范围与条件。','scope']
+      continue
+    }
+    if (/^do not use ai for:/.test(s) && code.test(s)) {
+      yield ['coding','conditional',undefined,'禁止用于清单所列的代码创作任务。','limited-ban']
+      continue
+    }
+    if (/^how you may use ai:/.test(s) && /explor\w+|mechanical|coding|codebase/.test(s)) {
+      yield ['coding','conditional',undefined,'允许的理解代码和辅助编辑用途有范围限制。','completion']
+      continue
+    }
+    if (completion.test(s) && !/not (?:allowed|permitted)|must not|do not/.test(s) &&
+        (permissive.test(s) || /how you may use|can always be used|may always be used/.test(s))) {
+      yield ['coding','conditional',undefined,'原文列出补全或机械编辑等有限用途，请逐项核实。','completion']
+      continue
+    }
+    if (background.test(s) && !/\bcod(?:e|ing)\b(?! review)/.test(s)) continue
+    const ban=no.test(s) && !/do not (?:list|credit)|do not use.{0,40}(?:communication|text|images|art|music|discussions?|comments?|descriptions?)|never perform/.test(s)
+    const output=/\b(?:ai|llm)[ -](?:generated|written|assisted) (?:code|contributions?|patches|content)\b|(?:use|using) (?:ai|llms?) to (?:generate|write|author).{0,42}\bcode\b|(?:ai|llms?).{0,38}(?:writ\w*|generat\w*).{0,30}\bcode\b/.test(s)
+    if (ban && output && code.test(s) && !/that (?:contains?|includes?)|copyright|license|licensed|authors?hip field/.test(s)) {
+      if (scope.test(s) || restricted.test(s)) {
+        yield ['coding','conditional',undefined,'禁止某些类型或规模的代码生成，核对具体限制。','limited-ban']
+      } else if (!/recommend|should|if |when |for (?:the|this)|except|unless/.test(s)) {
+        yield ['coding','forbid']
+      }
+      continue
+    }
+    if (ban && !/can be used.{0,80}but/.test(s)) continue
+    if (/^do not use ai for:/.test(text)) continue
+    if (code.test(s) && automation.test(s) && generated.test(s) && /strongly discouraged|should (?:not|avoid)|not recommended/.test(s)) {
+      yield ['coding','caution',undefined,'项目不建议某些生成方式，核对改动规模。','discouraged']
+    } else if (code.test(s) && automation.test(s) && generated.test(s) &&
+        (/can only be for|only (?:if|when)|will not review|will be rejected|do not (?:categorically )?reject/.test(s) ||
+          /contributions? from.{0,25}(?:ai|llm)/.test(s) && /review|disclose/.test(s))) {
+      yield ['coding','conditional',undefined,'协作对象、使用程度或任务类型可能影响接受条件。','scope']
+    } else if (permissive.test(s) && !/descriptions?|repl(?:y|ies)|comment|writing|text|conversation|communication|discussions?|issues? and|review (?:is|your)|to help (?:with )?review|disclosure (?:is|of)/.test(s)) {
+      const explicit=/(?:you (?:can|may)|free to|fine to) use (?:generative )?(?:ai|llms?)\b|\bai use (?:is |was )?(?:allowed|permitted)|welcome the use of ai|ai tool\w*.{0,55}no problem with/.test(s)
+      if (automation.test(s) && (code.test(s) || explicit) && !/\b(?:limits?|unrelated)\b/.test(s)) {
+        const conditional=limit.test(s) || /may use llms? (?:and|to)|(?:can|may) be used to assist/.test(s)
+        yield ['coding',conditional?'conditional':'allow']
+      }
+    }
+  }
+}

@@ -8,6 +8,7 @@ export function codingAdvice(rules,gaps) {
   if (rules.label.applies) return '当前标签限制 AI 生成，先暂停相关工作。'
   if (status==='conflict') return '编码规则有冲突，澄清前不要生成代码。'
   if (status==='forbid') return '发现禁止 AI 生成代码的规定，请核对适用范围。'
+  if (rules.coding.evidence.some(e=>e.detail==='limited-ban')) return '部分代码生成用途明确禁止，切勿将有限辅助扩大到代写。'
   if (gaps.length || rules.label.applies===null) return '证据不完整，AI 编码许可待核。'
   if (status==='allow') return '有允许辅助编码的依据，仍需核对范围和披露要求。'
   if (status==='conditional') return '辅助编码有条件，请逐条核对用途与例外。'
@@ -134,7 +135,8 @@ export function brief(snapshot,goal='') {
     }
     const src=rule.evidence.find(e=>e.effect===rule.status) || rule.evidence[0]
     const ref=src ? ' · '+src.repo+'/'+encodeURI(src.file).slice(0,100)+'#L'+src.line : ''
-    const notes=[...new Set(rule.evidence.map(e=>e.note).filter(Boolean))].slice(0,2)
+    const ordered=rule.evidence.slice().sort((a,b)=>Number(!!b.detail && b.detail!=='discouraged')-Number(!!a.detail && a.detail!=='discouraged'))
+    const notes=[...new Set(ordered.map(e=>e.note).filter(Boolean))].slice(0,2)
     output.push(actions[key]+' / '+effects[rule.status]+(notes.length?' · '+notes.join(' '):'')+ref)
   }
   output.push('验收依据需人工确认。记录复现条件与验证结果，提交前重查规则和并行工作。')

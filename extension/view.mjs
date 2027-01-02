@@ -78,7 +78,10 @@ function rules(s) {
     const item=fold(actions[key],'row',rule.status==='conflict'||rule.applies)
     const status=key==='label' ? rule.applies ? '标签匹配' : rule.applies===null ? '标签待核对' : '按标签判断' : effects[rule.status]
     item.firstChild.append(el('span',status,'chip'+(['conflict','forbid'].includes(rule.status)?' warn':'')))
-    if (key==='label') item.append(el('p','good first issue · '+(rule.evidence[0].condition==='content'?'禁止 AI 生成内容':'禁止用 AI 修复此类任务'),'muted'))
+    if (key==='label') {
+      const limits={content:'禁止 AI 生成内容',submission:'限制提交 AI 生成的 PR',fix:'禁止用 AI 修复此类任务'}
+      item.append(el('p','good first issue · '+limits[rule.evidence[0].condition],'muted'))
+    }
     for (const evidence of rule.evidence) {
       if (evidence.note) item.append(el('p',evidence.note))
       item.append(el('p',effects[evidence.effect]+' · '+(evidence.scope||'仓库范围'),'footnote'),
