@@ -1,0 +1,308 @@
+[
+  {
+    "repo": "athityakumar/colorls",
+    "checks": [
+      {
+        "key": "claim",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 5,
+        "note": "Obtain issue assignment before submitting a PR."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 7,
+        "note": "Discuss an existing issue or open a new one to arrange assignment."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 42,
+        "note": "Run the linter and test suite before pushing."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 3,
+        "note": "The guide welcomes contributors and explains how they can submit PRs."
+      }
+    ]
+  },
+  {
+    "repo": "BurntSushi/ripgrep",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "allow",
+        "path": "AI_POLICY.md",
+        "line": 3,
+        "note": "LLM coding tools are expressly welcomed."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "AI_POLICY.md",
+        "line": 8,
+        "note": "Humans must compose replies. Separate provisions cover editing, translation and attributed quotes."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "AI_POLICY.md",
+        "line": 15,
+        "note": "The author must explain the change personally in the PR body."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "AI_POLICY.md",
+        "line": 21,
+        "note": "Autonomous agents may not contribute."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "AI_POLICY.md",
+        "line": 25,
+        "note": "Quoted AI interactions in comments must be identified and explained. No general coding disclosure is stated."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "AI_POLICY.md",
+        "line": 20,
+        "note": "A human must participate and understand the AI output."
+      }
+    ]
+  },
+  {
+    "repo": "gohugoio/hugo",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 88,
+        "note": "AI work from outside maintainers must stay narrowly focused."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 88,
+        "note": "Report significant generation and its extent in the PR. Significant assistance also needs commit attribution."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 96,
+        "note": "Human verification of submission status and understanding of code are expected."
+      },
+      {
+        "key": "assignment",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 59,
+        "note": "A triaged issue with a milestone is needed. Avoid issues assigned to another person. Personal assignment is not demanded."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 78,
+        "note": "Supply cases for new code and pass the project checks."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 67,
+        "note": "The project explicitly welcomes contributors at any experience level."
+      }
+    ]
+  },
+  {
+    "repo": "lit/lit",
+    "checks": [
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 30,
+        "note": "The submission procedure asks authors to discuss the approach in advance."
+      },
+      {
+        "key": "tests",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 31,
+        "note": "Behavior changes and bug fixes should include test changes."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 5,
+        "note": "The project welcomes community PRs and other contributions."
+      }
+    ]
+  },
+  {
+    "repo": "meshery/play",
+    "checks": [
+      {
+        "key": "assignment",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 41,
+        "note": "Wait for assignment before beginning issue work."
+      },
+      {
+        "key": "claim",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 42,
+        "note": "The assignment requirement explicitly extends to opening PRs."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 35,
+        "note": "Request assignment in a comment before starting. Describing the approach is recommended."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 4,
+        "note": "Participation is explicitly open to newcomers and other contributors."
+      }
+    ]
+  },
+  {
+    "repo": "raysan5/raylib",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 20,
+        "note": "Experienced developers may choose their tools if they understand the issue and its context."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 72,
+        "note": "Human authorship of the PR explanation is mandatory, including drafting and polishing."
+      },
+      {
+        "key": "posting",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 95,
+        "note": "Agent assistance opening a PR is gated on obtaining and preserving a human description."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 91,
+        "note": "A human must understand and explain the proposed changes."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 75,
+        "note": "Verify the build at least on Windows. Wider testing is encouraged."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 5,
+        "note": "Community help is invited. Contributors unfamiliar with the project are discouraged from sending PRs."
+      }
+    ]
+  },
+  {
+    "repo": "TootSDK/TootSDK",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 50,
+        "note": "Assistive tools are allowed but primarily machine-generated PRs are rejected."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 50,
+        "note": "A human contributor must review and understand the work."
+      },
+      {
+        "key": "tests",
+        "status": "caution",
+        "path": "CONTRIBUTING.md",
+        "line": 37,
+        "note": "Unit coverage is recommended, especially for new or changed behavior."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 52,
+        "note": "Contributors are invited to submit their changes to the main branch."
+      }
+    ]
+  },
+  {
+    "repo": "webis-de/small-text",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 42,
+        "note": "The code policy rejects AI coding assistance. The separate review exception does not authorize generating code."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 44,
+        "note": "The policy excludes autonomous agents from any repository interaction."
+      },
+      {
+        "key": "claim",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 74,
+        "note": "If no issue exists, open one stating that work is underway."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 77,
+        "note": "Both unit and integration suites must pass."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 3,
+        "note": "Outside code and documentation contributions are explicitly welcomed."
+      }
+    ]
+  }
+]

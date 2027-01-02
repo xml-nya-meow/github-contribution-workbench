@@ -16,8 +16,8 @@ def checked(path, digest):
 if not (sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode):
     raise SystemExit("Run with python -I -B -S")
 round_name, source, corpus = sys.argv[1:]
-if round_name not in ("A", "B"):
-    raise SystemExit("Specify A or B")
+if round_name not in ("A", "B", "C"):
+    raise SystemExit("Specify A, B or C")
 # Same public revision as ../compare_fixhunt.py. No package import.
 raw = checked(Path(source), "77c3f1f53e31be16b3fd5b18b9c4c80c6d613766350fd6966691897ce5e5ca5e")
 module = types.ModuleType("fixhunt_policy")

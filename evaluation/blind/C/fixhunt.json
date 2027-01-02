@@ -1,0 +1,34 @@
+{
+  "BurntSushi/ripgrep": {
+    "label": "forbids",
+    "signals": 10
+  },
+  "gohugoio/hugo": {
+    "label": "disclosure",
+    "signals": 10
+  },
+  "TootSDK/TootSDK": {
+    "label": "forbids",
+    "signals": 3
+  },
+  "raysan5/raylib": {
+    "label": "conditions",
+    "signals": 7
+  },
+  "webis-de/small-text": {
+    "label": "forbids",
+    "signals": 10
+  },
+  "lit/lit": {
+    "label": "none",
+    "signals": 0
+  },
+  "athityakumar/colorls": {
+    "label": "none",
+    "signals": 0
+  },
+  "meshery/play": {
+    "label": "none",
+    "signals": 0
+  }
+}

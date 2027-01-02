@@ -1,0 +1,375 @@
+[
+  {
+    "repo": "BurntSushi/ripgrep",
+    "rev": "496a9db8afade4e21334133af92fabff15f7cf4e",
+    "files": [
+      "CONTRIBUTING.md",
+      "AI_POLICY.md"
+    ],
+    "checks": [
+      {
+        "key": "coding",
+        "status": "allow",
+        "path": "AI_POLICY.md",
+        "line": 3,
+        "note": "Contributors may use AI coding tools while remaining responsible for their work."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "AI_POLICY.md",
+        "line": 8,
+        "note": "Humans must author replies. Edits, translation and attributed excerpts have separate guidance."
+      },
+      {
+        "key": "description",
+        "status": "conditional",
+        "path": "AI_POLICY.md",
+        "line": 15,
+        "note": "The author must be able to explain the change in their own words in the PR body. The text leaves drafting tools unspecified."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "AI_POLICY.md",
+        "line": 21,
+        "note": "The autonomous agent ban covers contributions including pull requests."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "AI_POLICY.md",
+        "line": 25,
+        "note": "Only quoted AI context shared in comments triggers this explicit disclosure and explanation duty."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "AI_POLICY.md",
+        "line": 20,
+        "note": "A human in the loop must understand the generated work."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "f9be6dd89b3caf37ac2f4e1ee987c3a7e48d8595beeae557c50fafb991a24a16",
+      "AI_POLICY.md": "b9ff6c7a33185f2331e1e333db35d594edc2f142521d8e2c9c40b0405104a12c"
+    }
+  },
+  {
+    "repo": "gohugoio/hugo",
+    "rev": "d423ec6a193aeee28215aeec1f475841c80a5318",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 88,
+        "note": "AI contributions by outside contributors must stay narrowly scoped."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 88,
+        "note": "Substantial generation requires a PR disclosure with extent. Significant assistance also calls for commit credit."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 96,
+        "note": "Contributors using AI must check PR state manually and understand the resulting code."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 78,
+        "note": "The PR checklist calls for new code tests and a successful check script at line 83."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 67,
+        "note": "Contributors at all levels are invited to submit patches."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "70511c0b08f1e8cf733779a593edf01f477a510230d340d6ae5182f8d6af6133"
+    }
+  },
+  {
+    "repo": "TootSDK/TootSDK",
+    "rev": "b2c208ab6f3ecb403174ff301f226888cfaef967",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 50,
+        "note": "Tools may assist development, with human authorship and no predominantly generated PRs."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 50,
+        "note": "Human presentation is required, ruling out autonomous submission."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 50,
+        "note": "Human review and comprehension are mandatory even when using tools."
+      },
+      {
+        "key": "tests",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 19,
+        "note": "New functionality and behavioral changes should include relevant test updates."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 52,
+        "note": "The contribution guide invites PRs against the main branch."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "9e362f9db4722ba9fb9c6a9f74dd9bf34700d2395c445e58ece0feaccd7643fe"
+    }
+  },
+  {
+    "repo": "raysan5/raylib",
+    "rev": "5a4e9e07042bed2156bef7200dcfdd187597482c",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 20,
+        "note": "Tool choice is open for experienced contributors who understand the problem in context."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 72,
+        "note": "Only the human author may compose the opening PR explanation, including any edits."
+      },
+      {
+        "key": "posting",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 95,
+        "note": "PR opening assistance is gated on verbatim use of a human description."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 91,
+        "note": "A human must understand the changes and explain them personally."
+      },
+      {
+        "key": "tests",
+        "status": "caution",
+        "path": "CONTRIBUTING.md",
+        "line": 75,
+        "note": "Windows build verification is requested and broader platform testing is encouraged."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 5,
+        "note": "The project invites code and other contributions and asks for prior experience with the library."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "5773313e4b6d385323853d0f2c5e60f5fcbe63593fb3d3ae918499a5e41c1de3"
+    }
+  },
+  {
+    "repo": "webis-de/small-text",
+    "rev": "e615c6d7dbe9fc316d988e945d0b1677ec279e29",
+    "files": [
+      "CONTRIBUTING.md",
+      "AI_USAGE_POLICY.md"
+    ],
+    "checks": [
+      {
+        "key": "coding",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 42,
+        "note": "Both generated and assisted code are rejected, including completions."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 45,
+        "note": "Autonomous agent interaction with the project is prohibited."
+      },
+      {
+        "key": "claim",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 74,
+        "note": "Where no issue exists, open one and state that you are working on it."
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 74,
+        "note": "First file an issue explaining the problem when one is missing."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 77,
+        "note": "The workflow requires passing unit and integration tests."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 3,
+        "note": "The project explicitly welcomes outside code and documentation contributions."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "7e69cb3663d04075c07892d1870809205e4107fbee361e097daeeadb70095357",
+      "AI_USAGE_POLICY.md": "ba01a62394d6ad809730f4e61d6f4ad7d01354d273bb84ba551c54eafd3038e5"
+    }
+  },
+  {
+    "repo": "lit/lit",
+    "rev": "42d7d267dfecb5aeb5c72207a162b42027f9961a",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 30,
+        "note": "The PR workflow explicitly asks for advance discussion of the approach."
+      },
+      {
+        "key": "tests",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 31,
+        "note": "Behavior changes and bug fixes should add or update tests."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 27,
+        "note": "Outside pull requests are explicitly encouraged."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "10169a9fb7f8490504f1ec2b144f6ff418903eb1960bec45b7f0bb78a698f124"
+    }
+  },
+  {
+    "repo": "athityakumar/colorls",
+    "rev": "ec2fbcd36f6b7fa56c72b13e52c235eba277bad0",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "claim",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 5,
+        "note": "Contributors must obtain issue assignment before submitting a PR. The timing given is submission."
+      },
+      {
+        "key": "discussion",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 7,
+        "note": "Discuss existing issues before submission, or open a new issue if needed."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 46,
+        "note": "The pre-push checklist includes running RSpec."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 10,
+        "note": "The guide invites assigned contributors to submit their pull requests."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "64da4555c38f5379b8953656ddc6a156ea31133b04a6b3765a3e541928804a3d"
+    }
+  },
+  {
+    "repo": "meshery/play",
+    "rev": "53e118bb2e03313ce728ef2b8a2c0a82edbb6694",
+    "files": [
+      "CONTRIBUTING.md"
+    ],
+    "checks": [
+      {
+        "key": "assignment",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 41,
+        "note": "Wait for assignment before starting work on an existing issue."
+      },
+      {
+        "key": "claim",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 42,
+        "note": "Assignment is also an explicit prerequisite for opening the PR."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 35,
+        "note": "Ask for assignment in a comment before work. Outlining the approach is recommended."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 4,
+        "note": "The project explicitly welcomes contributors."
+      }
+    ],
+    "digests": {
+      "CONTRIBUTING.md": "cce9cc4bc313b8d3733894233e5ee0f3b8d746e24054d3911c026f128e227965"
+    }
+  }
+]

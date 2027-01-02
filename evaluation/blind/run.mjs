@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 
 const [round,root='.',cache]=process.argv.slice(2)
-assert.match(round||'',/^[AB]$/)
+assert.match(round||'',/^[ABC]$/)
 const data=name=>JSON.parse(readFileSync(new URL('./'+round+'/'+name+'.json',import.meta.url),'utf8'))
 const core=name=>import(pathToFileURL(resolve(root,'extension/core/'+name+'.mjs')).href)
 const {policy,actions}=await core('policy')
