@@ -8,8 +8,8 @@ import {model} from './trial.mjs'
 import {gradingSchema,distribute} from './grading.mjs'
 import {rebuild} from './rebuild.mjs'
 import {pendingReviews} from './pending.mjs'
-import roster from './roster.json' with {type:'json'}
-const [root,runs,out,flag,resume,...other]=process.argv.slice(2)
+import {reviewStudy} from './study.mjs'
+const {args:[root,runs,out,flag,resume,...other],roster,params}=await reviewStudy()
 if (!root || !runs || !out || flag!=='--codex' || resume && resume!=='--resume-missing' || other.length) {
   throw Error('Supply corpus, raw results, review folder, --codex and optionally --resume-missing')
 }
@@ -18,12 +18,12 @@ if (!isAbsolute(path) && path!=='..' && !path.startsWith('../') && !path.startsW
 let pending=[...roster.keys()]
 if (resume) {
   const items=[]
-  for (const i of pending) items.push({i,packet:(await rebuild(root,runs,i)).packet})
+  for (const i of pending) items.push({i,packet:(await rebuild(root,runs,...params(i))).packet})
   pending=await pendingReviews(out,items)
   console.log('Missing review indices',pending)
 } else await mkdir(out)
 for (const i of pending) {
-  const {packet,sample}=await rebuild(root,runs,i)
+  const {packet,sample}=await rebuild(root,runs,...params(i))
   const started=performance.now()
   try {
     const {result,tokens}=await withCodex(async server=>(await server.start()).ask(packet.prompt,gradingSchema),

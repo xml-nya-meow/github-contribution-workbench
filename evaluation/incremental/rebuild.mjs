@@ -3,6 +3,7 @@ import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
 import {publicFacts,issueQuestion} from '../../extension/core/applicability.mjs'
 import {indexGuides} from '../../extension/core/paragraphs.mjs'
+import {sectionReader} from '../../extension/core/sections.mjs'
 import {model,reconstruct,sequence} from './trial.mjs'
 import {policyScores,issueScores} from './marking.mjs'
 import {accounts} from './costs.mjs'
@@ -16,13 +17,15 @@ export const arms=['full','demand','reuse']
 
 // No judgments are inferred during replay. Every saved answer is rebound to
 // the section transcript and to the original issue-specific evidence set.
-export async function rebuild(root,folder,i,spec=roster[i],ref=reference[i]) {
+export async function rebuild(root,folder,i,spec=roster[i],ref=reference[i],continued=false) {
   assert.equal(spec.repo,ref.repo)
   const cases=await Promise.all(spec.issues.map((_,j)=>inputs(root,spec,j)))
   const docs=cases[0].docs,index=await indexGuides(docs)
-  const candidates=[],runs={},sample={repo:spec.repo,fullFirst:sequence(i)[0]==='full'}
-  for (const arm of arms) {
+  const candidates=[],runs={},sample={repo:spec.repo,fullFirst:sequence(i,continued)[0]==='full'}
+  const methods=continued?['full','demand']:arms
+  for (const arm of methods) {
     const run=runs[arm]=await readJson(resolve(folder,i+'-'+arm+'.json'))
+    assert.equal(!!run.continued,continued)
     assert.equal(run.arm,arm)
     assert.equal(run.repo,spec.repo)
     assert.equal(run.rev,spec.rev)
@@ -43,16 +46,49 @@ export async function rebuild(root,folder,i,spec=roster[i],ref=reference[i]) {
         candidates.push({target,claim:{action,status,rule,when,ids,exceptions}})
       }
     }
-    let current=read
+    let current=read,transcript
     for (const [j,issue] of run.issues.entries()) {
       if (issue.reread) current=await reconstruct(docs,mode,issue.reread)
       if (issue.from!=null) assert.ok(spec.issues.slice(0,j).some(q=>q.number===issue.from))
-      const q=issueQuestion(cases[j].snapshot,current,arm==='full')
+      const shared=continued && arm==='demand'
+      if (shared && (!j || issue.reread)) {
+        transcript=await sectionReader(docs,mode)
+        assert.ok(transcript.tool)
+        for (const {sections,paragraphs} of current.steps) transcript.read({sections,paragraphs})
+        assert.equal((await transcript.packet()).snapshot,current.packet.snapshot)
+      }
+      const q=issueQuestion(cases[j].snapshot,current,arm==='full'||shared,transcript?.lookupsLeft())
+      let delivery
+      if (continued) assert.equal(q.prompt.length,issue.cost.promptChars)
+      if (shared) {
+        if (j) assert.notEqual(issue.from!=null,!!issue.reread)
+        const {before,after,steps,remaining,coverage}=issue.delivery
+        assert.equal((await transcript.packet()).snapshot,before)
+        const offset=transcript.steps.length
+        for (const {sections,paragraphs} of steps) transcript.read({sections,paragraphs})
+        assert.deepEqual(transcript.steps.slice(offset),steps)
+        assert.equal(steps.length,issue.cost.lookups)
+        assert.equal(steps.reduce((n,s)=>n+s.chars,0),issue.cost.addedChars)
+        q.packet=await transcript.packet()
+        assert.equal(after,q.packet.snapshot)
+        assert.equal(remaining,transcript.lookupsLeft())
+        assert.deepEqual(coverage,[q.packet.included,q.packet.total])
+        delivery={steps,remaining,coverage}
+      }
       const rows=issueScores(q,ref.tasks[j],issue,current)
+      if (continued) {
+        for (const r of rows) {
+          const reply=issue.rows.find(t=>t.topic===r.topic)
+          if (r.rejected) r.reason=reply.reason
+          if (shared) for (const p of r.required) {
+            if (p.selected && !p.atPolicy) p.followup=delivery.steps.some(s=>s.added.includes(p.id))?'now':'earlier'
+          }
+        }
+      }
       scored.tasks.push(rows)
       scored.issueCosts.push({number:issue.number,sourceMs:issue.sourceMs,preparedMs:issue.preparedMs,
         durationMs:issue.durationMs,adviceMs:issue.adviceMs,from:issue.from,available:issue.available.length,
-        reread:issue.reread?.cost,cost:issue.cost})
+        reread:issue.reread?.cost,cost:issue.cost,...(delivery?{delivery}:{})})
       for (const {topic,fit,detail,ids} of issue.rows) {
         if (fit==='unknown') continue
         const target=rows.find(r=>r.topic===topic)
@@ -63,7 +99,7 @@ export async function rebuild(root,folder,i,spec=roster[i],ref=reference[i]) {
   const facts=cases.map(c=>publicFacts(c.snapshot))
   // Include locators for missed evidence too, even when no arm cited it.
   // They are added to the public diagnostics, never the grading prompt.
-  for (const arm of arms) {
+  for (const arm of methods) {
     const {policy,tasks}=sample[arm]
     for (const row of [...(policy?.rows??[]),...tasks.flat()]) {
       for (const p of row.required) {

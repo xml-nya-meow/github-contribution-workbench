@@ -9,15 +9,15 @@ const columns=new Set(('repo fullFirst full demand reuse accounts cold first lat
   'want fit ids rejected required id selected cited citations anchored issueCosts sourceMs preparedMs durationMs '+
   'adviceMs from available reread cost model promptChars prepareMs modelMs verifyMs totalMs wallMs setupMs exitMs '+
   'policy rows action raw status path line end kind exceptionIds turns initialChars addedChars coverage additions '+
-  'sections paragraphs added chars truncated grade gap explicit initial atPolicy').split(' '))
+  'sections paragraphs added chars truncated grade gap explicit initial atPolicy reason followup delivery steps remaining').split(' '))
 const fixedStrings=new Set([...dimensions,...topics,model,...('unknown allow forbid require conditional caution free conflict '+
   'applies depends exempt rule condition exception supported partial contradicted unclear none actor scope timing force '+
-  'steps evidence other shape duplicate unmatched').split(' ')])
+  'steps evidence other shape duplicate unmatched detail nonempty_unknown no_citation unavailable_id duplicate_id unintroduced_code now earlier').split(' ')])
 const validGrades=['supported','partial','contradicted','unclear']
 
 // Recompute the objective part of support from the public receipt. All
 // arms must agree on the one source location for a given paragraph ID.
-export function checkEvidence(row,expected,files,positions) {
+export function checkEvidence(row,expected,files,positions,shared=false) {
   const policy=!!row.action
   const required=policy?(expected?['rule','condition','exception'].flatMap(kind=>
     expected[kind+'s'].map(id=>[id,kind])):[]):expected.ids.map(id=>[id,undefined])
@@ -39,7 +39,8 @@ export function checkEvidence(row,expected,files,positions) {
     assert.equal(p.cited,row.ids.includes(p.id))
     assert.ok(!p.cited || p.selected)
     assert.ok(!p.initial || (p.atPolicy??p.selected))
-    if (!policy) assert.ok(!p.selected || p.atPolicy)
+    if (!policy && p.selected && !p.atPolicy) assert.ok(shared && ['now','earlier'].includes(p.followup))
+    else assert.equal(p.followup,undefined)
     if (p.kind==='exception') assert.equal(p.explicit,row.exceptionIds.includes(p.id))
   }
   let near
@@ -54,7 +55,7 @@ export function checkEvidence(row,expected,files,positions) {
 
 // Publishing is by allowlist. Free text, titles, prompts, model reasoning,
 // original passages, author names and local directories cannot enter a row.
-export function checkObservation(sample,spec,ref) {
+export function checkObservation(sample,spec,ref,continued=false) {
   const validate=value=>{
     if (typeof value==='string') {
       if (value!==spec.repo && !spec.files.includes(value) && !fixedStrings.has(value)) throw Error('Non-public value')
@@ -76,7 +77,8 @@ export function checkObservation(sample,spec,ref) {
       assert.equal(row.grade==='supported',row.gap==='none')
     } else assert.equal(row.grade,undefined)
   }
-  for (const arm of ['full','demand','reuse']) {
+  if (continued) assert.equal(sample.reuse,undefined)
+  for (const arm of continued?['full','demand']:['full','demand','reuse']) {
     const {policy,tasks,issueCosts,accounts:spent}=sample[arm]
     assert.equal(tasks.length,3)
     assert.equal(issueCosts.length,3)
@@ -89,13 +91,34 @@ export function checkObservation(sample,spec,ref) {
         grade(row,row.status!=='unknown')
       }
     } else assert.equal(policy,undefined)
+    let added=new Set(),calls=0
     for (const [j,task] of tasks.entries()) {
+      const spent=issueCosts[j]
+      if (continued && arm==='demand') {
+        if (!j || spent.reread) {
+          added=new Set()
+          calls=(spent.reread??policy.cost).lookups
+        }
+        const {steps,remaining}=spent.delivery
+        assert.equal(steps.length,spent.cost.lookups)
+        calls+=steps.length
+        assert.ok(remaining>=0 && calls+remaining<=3)
+        for (const id of steps.flatMap(s=>s.added)) {
+          assert.ok(!added.has(id))
+          added.add(id)
+        }
+      }
       assert.deepEqual(task.map(r=>r.topic),topics)
       assert.equal(issueCosts[j].number,spec.issues[j].number)
       for (const row of task) {
         assert.equal(row.number,spec.issues[j].number)
         assert.equal(row.want,ref.tasks[j][row.topic].fit)
-        checkEvidence(row,ref.tasks[j][row.topic],spec.files,positions)
+        checkEvidence(row,ref.tasks[j][row.topic],spec.files,positions,continued && arm==='demand')
+        if (continued) assert.equal(!!row.reason,row.rejected)
+        for (const p of row.required) if (p.followup) {
+          assert.ok(added.has(p.id))
+          assert.equal(p.followup==='now',spent.delivery.steps.some(s=>s.added.includes(p.id)))
+        }
         grade(row,row.fit!=='unknown')
       }
     }

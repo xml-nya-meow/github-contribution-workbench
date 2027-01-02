@@ -8,7 +8,7 @@ import {sha} from '../evaluation/incremental/source.mjs'
 import {aggregate,leaveOneOut} from '../evaluation/incremental/summary.mjs'
 import {checkObservation} from '../evaluation/incremental/observations.mjs'
 import {distribute} from '../evaluation/incremental/grading.mjs'
-import {mkdtemp,mkdir,rm,writeFile} from 'node:fs/promises'
+import {mkdtemp,mkdir,readFile,rm,writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 const row={repo:'a/demo',rev:'1'.repeat(40),branch:'main',issues:[1,2,3].map(number=>({number,state:'open',labels:[],assigned:false}))}
@@ -137,4 +137,33 @@ test('local evidence replay can produce blinded cards without disclosing the arm
   assert.throws(()=>checkObservation({...sample,path:'Private directory'},spec,ref),/Non-public value/)
   sample.full.accounts.total.tokens.input_tokens++
   assert.throws(()=>checkObservation(sample,spec,ref))
+  // A second, two-arm run gains one new paragraph during issue 2. It
+  // must not alter issue 1 or the policy score. Issue 3 can still use it.
+  const continued=join(folder,'continued')
+  await mkdir(continued)
+  const gold=structuredClone(ref)
+  for (const task of gold.tasks) task.discussion.ids.push(4)
+  for (const arm of sequence(0,true)) {
+    const result=await trial(row,arm,load,{host:mock([],true),continued:true})
+    await writeFile(join(continued,'0-'+arm+'.json'),JSON.stringify(result))
+  }
+  const next=await rebuild(folder,continued,0,spec,gold,true)
+  const rows=next.sample.demand.tasks.map(q=>q[0].required[1])
+  assert.deepEqual(rows.map(p=>p.followup),[undefined,'now','earlier'])
+  distribute(next.packet,{hash:next.packet.hash,result:{reviews:next.packet.ordered.map((_,i)=>(
+    {id:i+1,grade:'supported',gap:'none'}))}})
+  checkObservation(next.sample,spec,gold,true)
+  const {demand,reuse}=aggregate([next.sample],true)
+  assert.equal(reuse,undefined)
+  assert.equal(demand.issues.pipeline.atPolicy,3)
+  assert.equal(demand.issues.pipeline.supplied,5)
+  assert.equal(demand.issues.pipeline.fromCurrentTask,1)
+  assert.equal(demand.issues.pipeline.fromEarlierTask,1)
+  assert.equal(demand.costs.cold.lookups,1)
+  assert.equal(demand.costs.later.lookups,1)
+  const dest=join(continued,'0-demand.json')
+  const saved=JSON.parse(await readFile(dest))
+  saved.issues[1].delivery.after=saved.issues[0].snapshot
+  await writeFile(dest,JSON.stringify(saved))
+  await assert.rejects(rebuild(folder,continued,0,spec,gold,true))
 })

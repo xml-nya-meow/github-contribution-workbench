@@ -21,7 +21,7 @@ export function pipeline(rows) {
   for (const r of known) {
     if (strict(r)) continue
     const status=r.status??r.fit
-    if (r.required.some(p=>!atPolicy(p))) losses.neverDelivered++
+    if (r.required.some(p=>!atPolicy(p) && !p.selected)) losses.neverDelivered++
     else if (r.required.some(p=>!p.selected)) losses.droppedForIssue++
     else if (r.rejected) losses.rejected++
     else if (status==='unknown') losses.abstained++
@@ -34,6 +34,7 @@ export function pipeline(rows) {
     correctButIncomplete:count(known,r=>(r.fit??r.status)===r.want&&!strict(r)),
     references:pointers.length,initial:count(pointers,p=>p.initial),
     recovered:count(pointers,p=>!p.initial&&atPolicy(p)),atPolicy:count(pointers,atPolicy),
+    fromCurrentTask:count(pointers,p=>p.followup==='now'),fromEarlierTask:count(pointers,p=>p.followup==='earlier'),
     droppedForIssue:count(pointers,p=>atPolicy(p)&&!p.selected),
     supplied:count(pointers,p=>p.selected),cited:count(pointers,p=>p.cited),
     explicitExceptions:count(pointers,p=>p.explicit)}
@@ -72,24 +73,25 @@ function article(samples,arm,previous) {
     rereads:samples.flatMap(s=>s[arm].issueCosts).filter(c=>c.reread).length
   }
 }
-export function aggregate(samples) {
+export function aggregate(samples,continued=false) {
+  const methods=continued?['full','demand']:arms
   const scored=compare(samples.map(s=>({repo:s.repo,fullFirst:s.fullFirst,full:s.full.policy,demand:s.demand.policy})))
   const pairs=samples.map(s=>({
     repo:s.repo,fullFirst:s.fullFirst,cut:s.demand.policy.coverage[0]<s.demand.policy.coverage[1] || !!s.demand.additions.length,
-    ...by(arms,arm=>({support:rowCosts(s,arm),...by(windows,key=>{
+    ...by(methods,arm=>({support:rowCosts(s,arm),...by(windows,key=>{
       const {ms,tokens,uncached,peak}=s[arm].accounts[key]
       return {ms,input:tokens.input_tokens,uncached,peak}
     })}))
   }))
-  return {owners:samples.length,pairs,...by(arms,arm=>article(samples,arm,scored))}
+  return {owners:samples.length,pairs,...by(methods,arm=>article(samples,arm,scored))}
 }
 
 // Sensitivity to one owner, not a population confidence interval.
-export function leaveOneOut(samples) {
+export function leaveOneOut(samples,continued=false) {
   if (samples.length<2) return null
-  const groups=samples.map((s,i)=>aggregate(samples.filter((_,j)=>j!==i)))
+  const groups=samples.map((s,i)=>aggregate(samples.filter((_,j)=>j!==i),continued))
   const range=f=>[Math.min(...groups.map(f)),Math.max(...groups.map(f))]
-  return by(['demand','reuse'],arm=>({
+  return by(continued?['demand']:['demand','reuse'],arm=>({
     policyStrict:range(g=>g[arm].policy.strict-g.full.policy.strict),
     issueStrict:range(g=>g[arm].issues.all.strict-g.full.issues.all.strict),
     ...by(windows,key=>by(['ms','input','uncached'],measure=>range(g=>{

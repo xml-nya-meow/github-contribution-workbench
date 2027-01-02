@@ -3,10 +3,9 @@ import {inputs} from './fixtures.mjs'
 import {checks} from './marking.mjs'
 import {indexGuides} from '../../extension/core/paragraphs.mjs'
 import {topics} from '../../extension/core/applicability.mjs'
-import roster from './roster.json' with {type:'json'}
-import reference from './reference.json' with {type:'json'}
+import {reviewStudy} from './study.mjs'
 
-const [root]=process.argv.slice(2)
+const {args:[root],roster,reference}=await reviewStudy()
 if (!root) throw Error('Supply a frozen corpus')
 assert.equal(reference.length,roster.length)
 let n=0,m=0,pointers=0
