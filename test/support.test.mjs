@@ -21,7 +21,16 @@ test('overlapping audit windows send each numbered source line once and keep cla
   }))
   findings.push({action:'review',status:'require',rule:'须人工审查',when:'',ids:[5],exceptions:[]})
   const {report}=await reader.finish({snapshot:reader.start.snapshot,findings})
-  const prompt=reviewRequest(files,report)
+  const perClaim=JSON.parse(reviewRequest(files,report).split('\n').at(-1))
+  for (const finding of perClaim.findings.slice(0,3)) {
+    assert.deepEqual(finding.sources.map(s=>s.id),[2,4,3])
+    assert.equal(finding.sources[2].quote,'Except typos.')
+    assert.equal(finding.sources[1].quote,long)
+    assert.match(finding.condition,/错字/)
+  }
+  assert.deepEqual(perClaim.findings[3].sources.map(s=>s.id),[5])
+  assert.doesNotMatch(JSON.stringify(perClaim),/hidden|untrusted/)
+  const prompt=reviewRequest(files,report,{deduplicate:true})
   const data=JSON.parse(prompt.split('\n').at(-1))
   assert.equal(prompt.split('Ask first.').length,2)
   assert.equal(prompt.split('Except typos.').length,2)

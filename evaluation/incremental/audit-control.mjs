@@ -17,6 +17,7 @@ if (!root || !original || !exported || flag && flag!=='--codex') {
   throw Error('Pass older corpus, historical raw trials, trusted exported source directory and optionally --codex')
 }
 const old=await import(pathToFileURL(resolve(exported,'extension/core/support.mjs')))
+const compact=(docs,report)=>reviewRequest(docs,report,{deduplicate:true})
 const data=[]
 for (const [i,row] of previous.entries()) {
   const docs=await sources(root,row)
@@ -26,7 +27,7 @@ for (const [i,row] of previous.entries()) {
   for (const finding of trial.report.accepted) {
     assert.deepEqual(actual.accepted.find(f=>f.action===finding.action),finding)
   }
-  const lengths=[old.reviewRequest,reviewRequest].map(fn=>fn(docs,trial.report).length)
+  const lengths=[old.reviewRequest,compact].map(fn=>fn(docs,trial.report).length)
   data.push({i,docs,lengths,report:trial.report})
 }
 data.sort((a,b)=>a.lengths[0]-b.lengths[0])
@@ -39,7 +40,7 @@ if (!flag) {
     const baseline=stored[i].full.rows
     for (const method of j%2?['compact','original']:['original','compact']) {
       const start=performance.now()
-      const prompt=(method==='original'?old.reviewRequest:reviewRequest)(docs,report)
+      const prompt=(method==='original'?old.reviewRequest:compact)(docs,report)
       const {result,tokens}=await withCodex(async server=>(await server.start()).ask(prompt,reviewSchema),{model})
       const rows=reviewResults(report,result).map(({action,outcome})=>{
         const earlier=baseline.find(r=>r.action===action)?.grade
