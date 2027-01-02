@@ -102,6 +102,9 @@ function sources(s) {
     const origin=file.inherited ? '账户默认 '+file.repo : file.scope ? '目录 '+file.scope : '本仓'
     item.append(el('p',names[file.type]+' · '+origin+' · '+file.rev.slice(0,7),'muted'),link(file.path,file.url))
     if (file.via) item.append(el('p','来自 '+file.via,'muted'))
+    for (const entry of file.outside||[]) {
+      item.append(el('br'),link('未读取 · '+entry.host+' 的入口行 '+entry.line,entry.source))
+    }
     if (!file.read) item.append(el('p','仅列出文件，未分析正文','muted'))
     box.append(item)
   }

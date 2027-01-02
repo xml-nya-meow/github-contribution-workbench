@@ -1,4 +1,5 @@
 import { directories } from './target.mjs'
+import { policyName } from './documents.mjs'
 
 export const inheritable = ['guide','conduct','pullTemplate','issueTemplate']
 const locations = ['.github/', '', 'docs/']
@@ -15,7 +16,7 @@ function classify(path) {
     if (/^issue_template\.md$/.test(file)) return ['issueTemplate',index]
     if (/^readme(?:\.[a-z0-9]+)?$/.test(file)) return ['readme',index]
     if (/^(?:license|licence|copying)(?:\.[a-z0-9]+)?$/.test(file)) return ['license',index]
-    if (/^(?:ai[-_]?policy|aitoolpolicy|ai[-_]?usage|ai)(?:\.md|\.rst|\.txt)$/.test(file)) return ['policy',index]
+    if (policyName.test(file)) return ['policy',index]
   }
 }
 

@@ -1,3 +1,4 @@
+import {references} from './documents.mjs'
 import {inheritable,selectSources,sourceUrl} from './sources.mjs'
 import {directories} from './target.mjs'
 
@@ -39,20 +40,7 @@ async function inventory(client,repo,scope,owner=false,pin) {
   return {repo,rev,files,complete,committedAt:commits[0]?.commit?.committer?.date || null}
 }
 
-// Only follow narrowly named repository documents pinned to the same SHA.
-// Map a published guide to source only when the upstream provides a known layout.
-export function links(file) {
-  const paths = new Set()
-  const dir = file.path.split('/').slice(0,-1).join('/')
-  const relative = /]\(((?:\.\/)?(?:[a-z0-9_-]+\/)*(?:contributing|contribute|ai[-_]?policy|ai[-_]?usage|aitoolpolicy)\.(?:md|rst|txt))(?:#[^)]*)?\)/gi
-  for (const [,path] of file.text.matchAll(relative)) paths.add((dir ? dir+'/' : '')+path.replace(/^\.\//,''))
-  if (file.repo.toLowerCase()==='llvm/llvm-project') {
-    if (file.text.includes('https://llvm.org/docs/Contributing.html')) paths.add('llvm/docs/Contributing.md')
-    if (file.path==='llvm/docs/Contributing.md' && file.text.includes('DeveloperPolicy')) paths.add('llvm/docs/DeveloperPolicy.md')
-    if (file.path==='llvm/docs/DeveloperPolicy.md' && file.text.includes('AIToolPolicy')) paths.add('llvm/docs/AIToolPolicy.md')
-  }
-  return [...paths].filter(path=>path.length<=200)
-}
+export const links=file=>references(file).paths
 
 export async function getProfile(client,repo,scope,pin) {
   const {check,read,gaps}=client
@@ -77,7 +65,12 @@ export async function getProfile(client,repo,scope,pin) {
     }
     file.text = await check(file.path,()=>read(rawPath,{file:true,immutable:true}))
     if (!file.text) continue
-    for (const path of links(file)) {
+    const {paths,outside}=references(file)
+    if (outside.length) {
+      file.outside=outside.map(({host,line})=>({host,line,source:sourceUrl(file,line)}))
+      for (const {host,line} of outside) gaps.push(file.path+' L'+line+' · 未读取站外贡献说明 '+host)
+    }
+    for (const path of paths) {
       const key = file.repo+'/'+path
       if (seen.has(key)) continue
       seen.add(key)

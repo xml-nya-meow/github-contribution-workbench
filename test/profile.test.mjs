@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {publicClient} from '../extension/core/client.mjs'
 import {getProfile,links} from '../extension/core/profile.mjs'
+import {references} from '../extension/core/documents.mjs'
 
 const sha='a'.repeat(40)
 const org='b'.repeat(40)
@@ -37,7 +38,22 @@ test('restrict policy expansion to specific relative file names',()=>{
   const file={repo:'a/b',path:'AGENTS.md',text:'[ok](docs/contributing.rst#ai) [no](https://unknown.invalid/AI.md) [skip](../AI-policy.md) [no](other.txt)'}
   assert.deepEqual(links(file),['docs/contributing.rst'])
   assert.deepEqual(links({...file,text:'[Source](doc/development/contribute.md)'}),['doc/development/contribute.md'])
-  assert.deepEqual(links({...file,repo:'llvm/llvm-project',text:'https://llvm.org/docs/Contributing.html'}),['llvm/docs/Contributing.md'])
+  assert.deepEqual(links({...file,repo:'example/library',text:'https://example.org/docs/Contributing.html'}),['example/docs/Contributing.md'])
+})
+test('resolve visible local routes and report public external entry points without following them',()=>{
+  const file={repo:'team/repo',path:'.github/CONTRIBUTING.md',text:[
+    '[Rules](https://github.com/team/repo/blob/master/doc/AI_POLICY.md)',
+    'Read `docs/devel/llm-usage.rst`',
+    '[Contributing guide](https://docs.example.org/index.html)',
+    '<!-- [hidden](https://hidden.invalid/contributing.html) -->',
+    '~~~','[example](../AI.md)','~~~',
+    '[Cross](https://github.com/other/other/blob/main/doc/AI_POLICY.md)',
+    '[escape](../../contributing.md)'
+  ].join('\n')}
+  assert.deepEqual(links(file),['doc/AI_POLICY.md','docs/devel/llm-usage.rst'])
+  assert.deepEqual(references(file).outside,[{host:'docs.example.org',line:3},{host:'github.com',line:8}])
+  const rst={...file,path:'docs/development/index.rst',text:'.. toctree::\n\n    submitting-patches\n    releases'}
+  assert.deepEqual(links(rst),['docs/development/submitting-patches.rst'])
 })
 test('preserve a clear reason for limits, large documents and cancellation',async()=>{
   const c=publicClient({fetcher:async()=>new Response('',{status:403,headers:{'x-ratelimit-remaining':'0'}})})
