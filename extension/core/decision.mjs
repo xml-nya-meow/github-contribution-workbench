@@ -2,6 +2,10 @@ import {actions,effects} from './policy.mjs'
 
 export const choices = {hold:'暂缓',ask:'先沟通',research:'继续研究',start:'可先本地复现'}
 
+// An invitation can be limited to comments, reports or a single kind of change.
+export const displayEffect=(key,status)=>key==='access' && status==='allow'
+  ? '有参与邀请，PR 资格待核' : effects[status]
+
 // A task invitation says nothing about which tools the contributor may use.
 export function codingAdvice(rules,gaps) {
   const status=rules.coding.status
@@ -94,7 +98,7 @@ export function changes(before,after) {
     const absent={status:'unknown',evidence:[]}
     const previous=before.rules[key]??absent,current=after.rules[key]??absent
     if (JSON.stringify(fingerprint(previous))!==JSON.stringify(fingerprint(current))) {
-      const label=r=>effects[r.status]+(r.applies?' · 当前适用':'')
+      const label=r=>displayEffect(key,r.status)+(r.applies?' · 当前适用':'')
       diff.push({key:name,from:label(previous),to:label(current)+(label(previous)===label(current)?' · 证据有变':''),unverified:partial})
     }
   }
@@ -135,7 +139,7 @@ export function brief(snapshot,goal='') {
       for (const src of rule.evidence) {
         if (seen.has(src.effect)) continue
         seen.add(src.effect)
-        output.push('  '+effects[src.effect]+' · '+src.url)
+        output.push('  '+displayEffect(key,src.effect)+' · '+src.url)
       }
       continue
     }
@@ -144,7 +148,7 @@ export function brief(snapshot,goal='') {
     const ref=src ? ' · '+src.repo+'/'+encodeURI(src.file).slice(0,100)+'#L'+src.line : ''
     const ordered=rule.evidence.slice().sort((a,b)=>Number(!!b.detail && b.detail!=='discouraged')-Number(!!a.detail && a.detail!=='discouraged'))
     const notes=[...new Set(ordered.map(e=>e.note).filter(Boolean))].slice(0,2)
-    output.push(actions[key]+' / '+effects[rule.status]+(notes.length?' · '+notes.join(' '):'')+ref)
+    output.push(actions[key]+' / '+displayEffect(key,rule.status)+(notes.length?' · '+notes.join(' '):'')+ref)
   }
   const pending=Object.entries(r).filter(([,rule])=>rule.lead)
   if (pending.length) {

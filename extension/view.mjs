@@ -1,5 +1,5 @@
-import {decide,choices,changes,brief} from './core/decision.mjs'
-import {actions,effects} from './core/policy.mjs'
+import {decide,choices,changes,brief,displayEffect} from './core/decision.mjs'
+import {actions} from './core/policy.mjs'
 
 const states = {open:'开放',closed:'已关闭',merged:'已合并'}
 const relations = {closing:'有关闭意向',mention:'仅提及',reference:'时间线关联',unverified:'目标分支待核'}
@@ -76,7 +76,7 @@ function rules(s) {
   box.append(el('p','匹配结果需要结合原文中的条件、例外和适用对象判断。','meta'))
   for (const [key,rule] of entries) {
     const item=fold(actions[key],'row',rule.status==='conflict'||rule.applies)
-    const status=key==='label' ? rule.applies ? '标签匹配' : rule.applies===null ? '标签待核对' : '按标签判断' : effects[rule.status]
+    const status=key==='label' ? rule.applies ? '标签匹配' : rule.applies===null ? '标签待核对' : '按标签判断' : displayEffect(key,rule.status)
     item.firstChild.append(el('span',status,'chip'+(['conflict','forbid'].includes(rule.status)?' warn':'')))
     if (key==='label') {
       const limits={content:'禁止 AI 生成内容',submission:'限制提交 AI 生成的 PR',fix:'禁止用 AI 修复此类任务'}
@@ -84,7 +84,7 @@ function rules(s) {
     }
     for (const evidence of rule.evidence) {
       if (evidence.note) item.append(el('p',evidence.note))
-      item.append(el('p',effects[evidence.effect]+' · '+(evidence.scope||'仓库范围'),'footnote'),
+      item.append(el('p',displayEffect(key,evidence.effect)+' · '+(evidence.scope||'仓库范围'),'footnote'),
         link(evidence.file+' L'+evidence.line,evidence.url),el('blockquote',evidence.quote))
     }
     box.append(item)

@@ -114,6 +114,14 @@ test('uncertain passages get separate pointers and no invented verdict',()=>{
   assert.equal(policy([{...file,text:'Patent claims must be conveyed to the agent.'}]).claim.lead,undefined)
   assert.equal(policy([{...file,text:'Disclose the AI tools used in your PR description.'}]).description.lead,undefined)
 })
+test('a general invitation never serves as authorization to submit a PR',()=>{
+  const a=snapshot(),b=snapshot()
+  b.rules=policy([{type:'guide',repo:'a/b',path:'guide',text:'We welcome contributions.'}])
+  assert.equal(b.rules.access.status,'allow')
+  assert.match(brief(b),/PR 资格待核/)
+  assert.doesNotMatch(brief(b),/外部贡献 \/ 明确允许/)
+  assert.match(changes(a,b).find(c=>c.key==='外部贡献').to,/PR 资格待核/)
+})
 test('local reproduction is separate from coding assistance and both conflict sources survive',()=>{
   const s=snapshot()
   const file={repo:'a/b',rev:'a'.repeat(40),type:'guide',path:'one.md',text:'AI-generated code is prohibited.'}
