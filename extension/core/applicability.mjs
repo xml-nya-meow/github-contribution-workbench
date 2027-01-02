@@ -58,9 +58,17 @@ const instruction=[
   'For each use applies for a relevant rule (include advice as advice), depends if a material trigger remains uncertain, exempt for a clear applicable exception, unknown if unsupported. Do not assume scope or infer permission. State binding force, required steps, timing, triggers and exceptions in concise Chinese. Cite all supporting paragraph IDs. For unknown use empty detail and []. Code alone is insufficient.',
   'Use the current issue number. Return only the requested JSON.'
 ].join('\n')
-export function issueQuestion(snapshot,reading,history=false) {
+export function issueQuestion(snapshot,reading,history=false,left) {
   const facts=publicFacts(snapshot)
   const packet=history?reading.packet:issueSlice(reading)
+  if (history && left!==undefined) {
+    const opening=left?instruction.replace('No tools, execution or external action.',
+      'Only the local read_evidence lookup is available. No execution or external action.'):instruction
+    const how=left?'Use the earlier outline. If a missing condition, exception or procedure could affect this issue, request the relevant heading or paragraph IDs. Batch lookups. Remaining calls '+left+'.':
+      'No more lookups. Treat omitted text as unknown.'
+    return {packet,facts,prompt:[opening,'Use the numbered sources already supplied in this thread. Cite only delivered IDs. Include the introducing prose for code examples.',
+      how,'Current issue '+JSON.stringify(facts)].join('\n')}
+  }
   const source=history?'Use the full numbered source text earlier in this conversation.':
     'Available numbered source excerpts [ID,text] follow. Missing text is unknown.\n'+passages(packet)
   return {packet,prompt:[instruction,source,'Current issue '+JSON.stringify(facts)].join('\n'),facts}

@@ -4,6 +4,7 @@ import {parseTarget,directories} from '../extension/core/target.mjs'
 import {scan} from '../extension/core/scan.mjs'
 import {decide} from '../extension/core/decision.mjs'
 import {runReader} from './reader.mjs'
+import {openContinuedReading} from './continuation.mjs'
 
 export function issueTargets(urls,scope='') {
   directories(scope)
@@ -15,16 +16,20 @@ export function issueTargets(urls,scope='') {
 }
 
 export function policyBatch(server,mode='full',{shareHistory=false}={}) {
-  if (shareHistory && mode!=='full') throw Error('Shared history requires the full reading')
   let memo=policyMemo(),active
   return async (snapshot,docs)=>{
     const start=performance.now()
     if (snapshot.target.kind!=='issue' || !snapshot.work || !docs?.length) throw Error('Incomplete issue or sources')
     const reader=await sectionReader(docs,mode)
     const reusable=await memo.reuse(snapshot,reader)
+    function current(read) {
+      if (!shareHistory) return {}
+      const {thread,prepareQuestion}=read
+      return {thread,prepareQuestion:prepareQuestion?.bind(null,docs)}
+    }
     if (reusable && (!shareHistory || active)) {
       return {...reusable,mode,reused:true,recheckMs:performance.now()-start,cost:null,
-        ...(shareHistory?{thread:active}:{})}
+        ...current(active)}
     }
     // The server has a single active thread. Never reopen an earlier
     // conversation if a tip moves back or a previous reading was invalid.
@@ -32,10 +37,10 @@ export function policyBatch(server,mode='full',{shareHistory=false}={}) {
       memo=policyMemo()
       active=undefined
     }
-    const fresh=await runReader(server,reader,start)
+    const fresh=await (shareHistory?openContinuedReading:runReader)(server,reader,start)
     const saved=!(shareHistory && fresh.report.rejected.length) && memo.remember(snapshot,fresh.receipt)
-    if (shareHistory && saved) active=fresh.thread
-    return {...fresh,reused:false,saved}
+    if (shareHistory && saved) active={thread:fresh.thread,prepareQuestion:fresh.prepareQuestion}
+    return {...fresh,...current(fresh),reused:false,saved}
   }
 }
 

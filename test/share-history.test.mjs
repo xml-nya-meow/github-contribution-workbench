@@ -71,12 +71,11 @@ test('a changed tip, missing work, failed search or invalid answer prevents carr
     assert.match(chats.at(-1)[0],/A distant paragraph/)
   }
 })
-test('the CLI requires an explicit full reading and questions for sharing',async()=>{
-  for (const args of [['--full'],['--demand','--advise']]) {
+test('the CLI requires an explicit reading mode and questions for sharing',async()=>{
+  for (const args of [['--full'],['--demand'],['--advise']]) {
     const cli=spawnSync(process.execPath,['scripts/issues.mjs','--codex','--share-history',...args,url(2)],{encoding:'utf8'})
     assert.equal(cli.status,1)
     assert.match(cli.stderr,/Check arguments/)
   }
   await assert.rejects(inspectIssues(null,[],{shareHistory:true}),/questions/)
-  await assert.rejects(inspectIssues(null,[],{shareHistory:true,mode:'demand',inspect:advise}),/full/)
 })

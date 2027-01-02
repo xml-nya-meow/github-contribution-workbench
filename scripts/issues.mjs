@@ -5,13 +5,13 @@ import {batchUsage} from './usage.mjs'
 
 const args=process.argv.slice(2)
 if (!args.length || args.includes('--help')) {
-  console.log('node scripts/issues.mjs --codex (--full | --demand) [--advise [--share-history]] [--scope=src] ISSUE_URL [ISSUE_URL ...]\nRead public policy once with the signed-in Codex CLI. Recheck the same repository and each issue on GitHub. --advise also sends the public title, labels and status facts to Codex in an isolated reading per issue. With --full --advise, opt into --share-history to let the same thread see earlier issues and answers. Nothing is published.')
+  console.log('node scripts/issues.mjs --codex (--full | --demand) [--advise [--share-history]] [--scope=src] ISSUE_URL [ISSUE_URL ...]\nRead public policy once with the signed-in Codex CLI. Recheck the same repository and each issue on GitHub. --advise sends the public title, labels and status facts to Codex separately. --share-history lets one thread see earlier issues and answers. With --demand it can look up missing passages across questions. Nothing is published.')
 } else try {
   const flags=args.filter(a=>a.startsWith('--'))
   const scope=flags.find(a=>a.startsWith('--scope='))?.slice(8)??''
   const shareHistory=flags.includes('--share-history')
   if (!flags.includes('--codex') || flags.filter(a=>['--full','--demand'].includes(a)).length!==1 ||
-      shareHistory && (!flags.includes('--full') || !flags.includes('--advise')) ||
+      shareHistory && !flags.includes('--advise') ||
       flags.some(a=>!['--full','--demand','--codex','--advise','--share-history','--scope='+scope].includes(a))) throw Error('Check arguments with --help')
   const mode=flags.includes('--full')?'full':'demand'
   const targets=issueTargets(args.filter(a=>!a.startsWith('--')),scope)
