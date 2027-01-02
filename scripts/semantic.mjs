@@ -1,11 +1,11 @@
 import {scan} from '../extension/core/scan.mjs'
-import {makeReading,readGuides,inspect} from '../extension/core/demand.mjs'
-import {askCodex} from './codex.mjs'
-import {audit} from '../extension/core/support.mjs'
+import {makeReading,inspect} from '../extension/core/demand.mjs'
+import {withCodex} from './session.mjs'
+import {readPolicy,reviewPolicy} from './reader.mjs'
 
 const [url,...args]=process.argv.slice(2)
 if (!url || url==='--help') {
-  console.log('node scripts/semantic.mjs GITHUB_URL [--full | --demand] [--codex [--audit] | --verify]\nDefault prints numbered full text. --demand starts with selected paragraphs and may request a second full reading. --codex sends public material to the signed-in CLI. --audit adds a separate review. --verify checks raw JSON on stdin against a fresh snapshot.')
+  console.log('node scripts/semantic.mjs GITHUB_URL [--full | --demand] [--codex [--audit] | --verify]\nDefault prints numbered full text. --codex sends public material to the signed-in CLI. With --demand it can request missing sections in the same temporary session. --audit adds an independent review. --verify checks manual answers against fresh sources.')
 } else try {
   if (args.some(a=>!['--full','--compact','--demand','--codex','--verify','--audit'].includes(a)) ||
       args.filter(a=>['--compact','--full','--demand'].includes(a)).length>1 ||
@@ -23,19 +23,21 @@ if (!url || url==='--help') {
     if (!args.includes('--full') && mode==='full' && docs.reduce((n,d)=>n+d.text.length,0)>90000) {
       throw Error('Over 90,000 source characters. Preview first, then choose --full or --demand for Codex.')
     }
-    const {packet,result,report,cost}=await readGuides(docs,mode,(prompt,format)=>askCodex(prompt,{format}))
-    let support
-    if (args.includes('--audit')) {
-      try {
-        support=await audit(docs,packet,result,(prompt,format)=>askCodex(prompt,{format}))
-      } catch {
-        support={error:'Audit unavailable. All claims need review.'}
-        process.exitCode=1
+    const {report,cost,steps,remaining,support}=await withCodex(async server=>{
+      const reading=await readPolicy(server,docs,mode)
+      if (args.includes('--audit')) {
+        try {
+          reading.support=await reviewPolicy(server,docs,reading)
+        } catch {
+          reading.support={error:'Audit unavailable. All claims need review.'}
+          process.exitCode=1
+        }
       }
-    }
+      return reading
+    })
     const needsReview=report.accepted.map(r=>r.action).filter(action=>
       !support?.reviews?.some(r=>r.action===action && r.outcome==='supported'))
-    console.log(JSON.stringify({...context,...report,needsReview,support,cost,elapsedMs:performance.now()-start},null,2))
+    console.log(JSON.stringify({...context,...report,steps,remaining,needsReview,support,cost,elapsedMs:performance.now()-start},null,2))
   } else {
     const packet=await makeReading(docs,mode)
     if (args.includes('--verify')) {
