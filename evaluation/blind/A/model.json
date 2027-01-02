@@ -1,0 +1,629 @@
+[
+  {
+    "repo": "huggingface/trl",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 15,
+        "note": "Assistance is encouraged, but fully generated PRs from newcomers will not be reviewed."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": ".github/PULL_REQUEST_TEMPLATE.md",
+        "line": 33,
+        "note": "The PR template requests a level of AI involvement. Completing it is mandatory for newcomers."
+      },
+      {
+        "key": "claim",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 110,
+        "note": "First-time contributors must have the linked issue assigned before opening their PR."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 92,
+        "note": "New trainers need an issue and feedback first. For an assigned issue seek agreement from the assignee."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 223,
+        "note": "Passing tests and new high coverage tests are merge conditions for code changes."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 3,
+        "note": "Contributions from everyone are welcome."
+      }
+    ]
+  },
+  {
+    "repo": "JuliaLang/julia",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 8,
+        "note": "Substantive AI work in a PR calls for detailed disclosure and human review."
+      },
+      {
+        "key": "prose",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 8,
+        "note": "The same review and disclosure conditions cover comments, discussions and issues."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 72,
+        "note": "The contributor must open the PR personally."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 8,
+        "note": "Disclose substantive AI contributions with details."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 8,
+        "note": "Review all changes before opening the PR if AI was used substantively."
+      },
+      {
+        "key": "assignment",
+        "status": "free",
+        "path": "CONTRIBUTING.md",
+        "line": 48,
+        "note": "Anyone can begin work on issues without assignment."
+      },
+      {
+        "key": "claim",
+        "status": "free",
+        "path": "CONTRIBUTING.md",
+        "line": 48,
+        "note": "A contributor may submit without a prior claim."
+      },
+      {
+        "key": "discussion",
+        "status": "caution",
+        "path": "doc/src/devdocs/contributing/code-changes.md",
+        "line": 16,
+        "note": "Discussion before base library changes can help assess scope."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "doc/src/devdocs/contributing/code-changes.md",
+        "line": 20,
+        "note": "New base functionality should include tests in the test directory."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "README.md",
+        "line": 60,
+        "note": "Developers at all levels are invited."
+      }
+    ]
+  },
+  {
+    "repo": "modelcontextprotocol/python-sdk",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 35,
+        "note": "AI tools are welcome with accountability, disclosure and review."
+      },
+      {
+        "key": "prose",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 38,
+        "note": "Disclose AI use and read generated comments. Answer maintainer questions personally."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 39,
+        "note": "Turn off agents that autonomously file PRs."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 37,
+        "note": "Disclose AI use in PRs, issues or comments."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 178,
+        "note": "Unreviewed AI output is rejected."
+      },
+      {
+        "key": "claim",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 21,
+        "note": "External PRs need an assigned issue unless help wanted applies."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 48,
+        "note": "Discuss new APIs, architecture, multi-module changes and spec-related features before coding."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 183,
+        "note": "Add tests for new functionality and run the suite."
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 18,
+        "note": "Outside PRs face an issue-link and eligibility gate."
+      }
+    ]
+  },
+  {
+    "repo": "narwhals-dev/narwhals",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 454,
+        "note": "Assisted changes are considered subject to disclosure and accountability."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 470,
+        "note": "Human communication is expected, with translation and grammar exceptions."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 470,
+        "note": "The communication restriction includes pull requests, except translation or grammar help."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 458,
+        "note": "Report whether AI was used and identify tools and models."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 464,
+        "note": "Review the entire diff and be able to defend each change."
+      },
+      {
+        "key": "assignment",
+        "status": "free",
+        "path": "CONTRIBUTING.md",
+        "line": 491,
+        "note": "Do not request permission or assignment."
+      },
+      {
+        "key": "claim",
+        "status": "caution",
+        "path": "CONTRIBUTING.md",
+        "line": 475,
+        "note": "Notify the issue when work begins. Avoid reserving future work."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 184,
+        "note": "Tests must pass and testable new code needs coverage."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 491,
+        "note": "Everyone may contribute."
+      }
+    ]
+  },
+  {
+    "repo": "pypa/packaging",
+    "checks": [
+      {
+        "key": "discussion",
+        "status": "caution",
+        "path": "docs/development/submitting-patches.rst",
+        "line": 8,
+        "note": "Discuss large changes in an issue before submission."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "docs/development/submitting-patches.rst",
+        "line": 38,
+        "note": "Code changes need unit tests with full combined coverage."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.rst",
+        "line": 4,
+        "note": "Code, documentation, bug reports and reviews are welcome."
+      }
+    ]
+  },
+  {
+    "repo": "scikit-hep/awkward",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 25,
+        "note": "AI assistance is welcome with human judgment and accountability."
+      },
+      {
+        "key": "description",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 31,
+        "note": "PR descriptions must reflect the contributor's own understanding."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 30,
+        "note": "Fully automated submissions lacking meaningful human review or intent are inappropriate."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 32,
+        "note": "Disclose substantial AI use in the PR description."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 29,
+        "note": "Review, understand and test assisted code and documentation."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 386,
+        "note": "Propose compatibility changes via issues or discussions before opening a PR."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 227,
+        "note": "Applicable tests must pass, including documentation tests for docs-only PRs."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 19,
+        "note": "Contributors can submit PRs from forks."
+      }
+    ]
+  },
+  {
+    "repo": "DataDog/dd-trace-rs",
+    "checks": [
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 187,
+        "note": "Label PRs containing any agent-written code as ai generated."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 3,
+        "note": "Open an issue and resolve proposed features or behavior changes before submission."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 141,
+        "note": "Bug fixes need regression tests and all functional changes need a test."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 3,
+        "note": "Contributions and bug fix PRs are welcome."
+      }
+    ]
+  },
+  {
+    "repo": "hatchet-dev/hatchet",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "AI_POLICY.md",
+        "line": 13,
+        "note": "AI-assisted PRs must address accepted issues, excluding good first issues."
+      },
+      {
+        "key": "prose",
+        "status": "conditional",
+        "path": "AI_POLICY.md",
+        "line": 18,
+        "note": "Issue and discussion drafts need human review and editing. Vouch requests must be human-written."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "AI_POLICY.md",
+        "line": 5,
+        "note": "Disclose every use with tool and extent."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "AI_POLICY.md",
+        "line": 19,
+        "note": "Humans must review and edit AI-generated content in issues and discussions."
+      },
+      {
+        "key": "claim",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 13,
+        "note": "PRs need a linked accepted issue assigned to the submitter."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 40,
+        "note": "Contributors must request a vouch in their own words and signal intent on the issue."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 101,
+        "note": "Run unit and applicable integration tests. Describe manual steps where automation is impractical."
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 10,
+        "note": "Only vouched authors can open PRs. Newcomers start small."
+      },
+      {
+        "key": "label",
+        "status": "forbid",
+        "path": "AI_POLICY.md",
+        "line": 9,
+        "note": "No AI-created PRs on good first issues."
+      }
+    ]
+  },
+  {
+    "repo": "labwc/labwc",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 478,
+        "note": "Generated code is excluded. Research and debugging may use AI if its output stays outside contributions."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 483,
+        "note": "No AI-generated issues or discussions, including generative translations."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 483,
+        "note": "The content restriction explicitly includes PR descriptions."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 32,
+        "note": "Discuss major changes and new features via IRC or an issue first."
+      },
+      {
+        "key": "tests",
+        "status": "caution",
+        "path": "CONTRIBUTING.md",
+        "line": 408,
+        "note": "Unit tests are explicitly optional, to be used sparingly where useful."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 32,
+        "note": "Patches may be sent by GitHub PR."
+      }
+    ]
+  },
+  {
+    "repo": "systemd/systemd",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "docs/CONTRIBUTING.md",
+        "line": 54,
+        "note": "AI tools may help create contributions after review and editing for compliance."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "docs/CONTRIBUTING.md",
+        "line": 68,
+        "note": "Author issues, review comments and mailing list posts personally."
+      },
+      {
+        "key": "description",
+        "status": "conditional",
+        "path": "docs/CONTRIBUTING.md",
+        "line": 73,
+        "note": "AI-assisted PR descriptions must be reviewed and edited for project style."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "docs/CONTRIBUTING.md",
+        "line": 68,
+        "note": "An AI agent cannot open PRs or post on behalf of the author."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "docs/CONTRIBUTING.md",
+        "line": 55,
+        "note": "The contributor must review and edit generated output."
+      },
+      {
+        "key": "discussion",
+        "status": "caution",
+        "path": "docs/CONTRIBUTING.md",
+        "line": 157,
+        "note": "Ask first if uncertain about dropping dependency support."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "docs/CONTRIBUTING.md",
+        "line": 43,
+        "note": "Run the local suite before submission and ensure checks pass."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "docs/CONTRIBUTING.md",
+        "line": 10,
+        "note": "The project welcomes everyone."
+      }
+    ]
+  },
+  {
+    "repo": "TheAlgorithms/JavaScript",
+    "checks": [
+      {
+        "key": "tests",
+        "status": "caution",
+        "path": "CONTRIBUTING.md",
+        "line": 112,
+        "note": "Running all tests locally before committing is recommended."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 28,
+        "note": "All kinds of contributions are appreciated."
+      }
+    ]
+  },
+  {
+    "repo": "verus-lang/verus",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 35,
+        "note": "AI coding is allowed with human responsibility and disclosure of agent-written code."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 39,
+        "note": "Follow-up PR discussion comments must be human-written."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 39,
+        "note": "Humans must write PR descriptions in all cases."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 35,
+        "note": "Disclose all agent-generated code in the PR."
+      },
+      {
+        "key": "discussion",
+        "status": "caution",
+        "path": "CONTRIBUTING.md",
+        "line": 31,
+        "note": "Consult the team before opinionated changes like new features or major redesigns."
+      },
+      {
+        "key": "tests",
+        "status": "caution",
+        "path": "CONTRIBUTING.md",
+        "line": 245,
+        "note": "Contributors to the standard library should test its standalone build."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 3,
+        "note": "Verus explicitly welcomes contributions."
+      }
+    ]
+  }
+]

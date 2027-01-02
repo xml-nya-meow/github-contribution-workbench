@@ -1,0 +1,50 @@
+{
+  "JuliaLang/julia": {
+    "label": "disclosure",
+    "signals": 5
+  },
+  "modelcontextprotocol/python-sdk": {
+    "label": "disclosure",
+    "signals": 10
+  },
+  "scikit-hep/awkward": {
+    "label": "disclosure",
+    "signals": 10
+  },
+  "narwhals-dev/narwhals": {
+    "label": "forbids",
+    "signals": 10
+  },
+  "huggingface/trl": {
+    "label": "disclosure",
+    "signals": 10
+  },
+  "pypa/packaging": {
+    "label": "none",
+    "signals": 0
+  },
+  "systemd/systemd": {
+    "label": "conditions",
+    "signals": 10
+  },
+  "verus-lang/verus": {
+    "label": "disclosure",
+    "signals": 9
+  },
+  "labwc/labwc": {
+    "label": "forbids",
+    "signals": 10
+  },
+  "hatchet-dev/hatchet": {
+    "label": "forbids",
+    "signals": 10
+  },
+  "DataDog/dd-trace-rs": {
+    "label": "mentions",
+    "signals": 2
+  },
+  "TheAlgorithms/JavaScript": {
+    "label": "none",
+    "signals": 0
+  }
+}

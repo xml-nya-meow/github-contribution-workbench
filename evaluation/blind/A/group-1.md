@@ -1,0 +1,9 @@
+# Selection and annotation
+
+An AI agent annotated these six public repositories without seeing the engine, its fixtures or predictions. This is a purposive sample from six owners, with five Python projects and one Julia project. Five have substantive AI guidance. The sixth has contribution and testing rules but no explicit AI clause in the selected documents. Screening included contribution guides and related templates because a general guide alone can miss a separate policy. This sample cannot estimate how common any rule is.
+
+The cases contrast direct permission with conditional acceptance, autonomous submission with drafting, assignment with voluntary coordination, and general access with exceptions for particular contributors or labels. Ordinary review, a disclosure field and a beginner label alone give no evidence of AI-specific review, description authorship permission or a label-specific AI ban.
+
+Each source was fetched as bytes from raw.githubusercontent.com at a public default-branch commit resolved through the GitHub connector. The local bytes were checked against the corresponding GitHub blob identifier. The files remain local reference material. Source links follow https://github.com/{repo}/blob/{rev}/{path}#L{line}.
+
+Each of the 12 dimensions was considered for every case. An omitted dimension means unknown within the listed files only. A citation gives the first relevant line. Adjacent text in that section and related listed files can specify exceptions. A requirement or prohibition applies only to the conduct in the note. Conditional marks a rule that depends on the circumstances. Explicit support for assisted development is recorded separately from disclosure and review obligations. Assignment concerns permission to start work. Claim concerns coordination or eligibility before opening a PR. Access concerns whether outside contributions are invited or restricted. No external policy has been inferred from a link alone.
