@@ -1,0 +1,50 @@
+{
+  "astropy/astropy": {
+    "label": "disclosure",
+    "signals": 6
+  },
+  "matplotlib/matplotlib": {
+    "label": "forbids",
+    "signals": 8
+  },
+  "pydata/xarray": {
+    "label": "conditions",
+    "signals": 10
+  },
+  "MPF-Optimization-Laboratory/ConicIP.jl": {
+    "label": "disclosure",
+    "signals": 10
+  },
+  "tidyverse/dplyr": {
+    "label": "none",
+    "signals": 0
+  },
+  "yt-dlp/yt-dlp": {
+    "label": "forbids",
+    "signals": 10
+  },
+  "ghostty-org/ghostty": {
+    "label": "disclosure",
+    "signals": 10
+  },
+  "LadybirdBrowser/ladybird": {
+    "label": "none",
+    "signals": 0
+  },
+  "eslint/eslint": {
+    "label": "disclosure",
+    "signals": 10
+  },
+  "zed-industries/zed": {
+    "label": "disclosure",
+    "signals": 8
+  },
+  "redis/redis": {
+    "label": "mentions",
+    "signals": 1
+  },
+  "sveltejs/svelte": {
+    "label": "conditions",
+    "signals": 7
+  }
+}

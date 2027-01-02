@@ -1,0 +1,7 @@
+# Selection and annotation
+
+This purposive sample covers six unrelated owners across Python, Julia and R. It includes a blanket ban, a welcoming project with two attribution levels, policies specific to tasks or agents, a linked policy outside the sample, and a control whose selected files have no explicit AI rule. It gives extra weight to unusual conditions and cannot estimate how common rules are.
+
+I selected repositories from public GitHub and web searches, independently of implementation, predictions and other test cases. I pinned one GitHub commit per repository and read the raw UTF-8 files listed in policies.json. Each path and one-based line maps to https://github.com/{repo}/blob/{rev}/{path}#L{line}. External references and hidden template comments supply no extra rules. Files are local research inputs from their respective upstreams.
+
+Each case considers twelve dimensions. Omitted keys have insufficient explicit evidence in the chosen text. A prohibition on generating substantive prose can coexist with editing a human draft. A rule limited to translation or proofreading alone is conditional. Permission to write and permission to post are separate. A specific obligation retains its trigger in the note. Recommendations use caution. A PR that itself establishes ownership needs no earlier claim. Access refers to participation generally, independent of AI restrictions. One model reader annotated these examples without a second reviewer.

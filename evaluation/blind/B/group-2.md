@@ -1,0 +1,7 @@
+# Blind sample B2
+
+Six public software projects from different owners were selected by reading their contribution guides without access to predictions or project tests. Sampling was purposive. Four guides have substantive AI policies. Two controls distinguish an ordinary contribution process with product AI mentions from a project that limits code proposals to maintainers. The sample cannot estimate prevalence or general performance.
+
+Each case covers only the listed files at the recorded default-branch commit. GitHub metadata supplied the commit and blob IDs. Downloads from raw.githubusercontent.com were checked against each Git blob ID and decoded as UTF-8. Line numbers count from one in the original file. Use https://github.com/{repo}/blob/{rev}/{path}#L{line} to inspect a cited passage.
+
+All twelve dimensions were considered for an outside code contributor. An omitted dimension is unknown in these files. Conditional rules depend on what is being done, who is acting or what safeguards apply. Access concerns whether outsiders may submit code generally. Discussion includes opening a proposal before development. Claiming work and waiting for formal assignment are separate actions. Testing includes explicit post-build advice, with reproductions for bug reports excluded. AI review requires an instruction to check generated output. Merely understanding a change does not establish a separate review rule.

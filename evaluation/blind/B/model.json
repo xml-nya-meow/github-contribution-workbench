@@ -1,0 +1,601 @@
+[
+  {
+    "repo": "astropy/astropy",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "AGENTS.md",
+        "line": 10,
+        "note": "Agents must check membership or allowlisting before changes. Unverified users face additional limits. The linked project policy is outside these files."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "AGENTS.md",
+        "line": 23,
+        "note": "For unverified or unlisted nonmembers, the person must open issues and PRs and post comments and reviews personally."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": ".github/PULL_REQUEST_TEMPLATE.md",
+        "line": 45,
+        "note": "Report tools, models, versions, use and generated content, or mark N/A."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 76,
+        "note": "Include regression tests for fixes and tests for new behavior."
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "path": "AGENTS.md",
+        "line": 3,
+        "note": "Only users of Astropy or scientific Python package developers qualify. Unlisted nonmembers need vetting for PR review."
+      }
+    ]
+  },
+  {
+    "repo": "matplotlib/matplotlib",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "doc/devel/contribute.rst",
+        "line": 217,
+        "note": "Use AI only on problems you could solve yourself, and verify and understand its output."
+      },
+      {
+        "key": "prose",
+        "status": "conditional",
+        "path": "doc/devel/contribute.rst",
+        "line": 208,
+        "note": "Translation or proofreading of your own comments is acceptable if faithful. Original AI drafting is unspecified."
+      },
+      {
+        "key": "description",
+        "status": "conditional",
+        "path": "doc/devel/contribute.rst",
+        "line": 208,
+        "note": "Translating or proofreading your own description is acceptable if faithful. Original drafting is unspecified."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "doc/devel/contribute.rst",
+        "line": 215,
+        "note": "External bots and agents cannot interact directly with the project."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "doc/devel/pr_guide_authors.rst",
+        "line": 65,
+        "note": "Complete the AI disclosure section of the PR template."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "doc/devel/contribute.rst",
+        "line": 218,
+        "note": "Contributors must understand the output and verify the approach."
+      },
+      {
+        "key": "assignment",
+        "status": "free",
+        "path": "doc/devel/contribute.rst",
+        "line": 354,
+        "note": "Issues generally have no prior assignment mechanism."
+      },
+      {
+        "key": "claim",
+        "status": "free",
+        "path": "doc/devel/contribute.rst",
+        "line": 355,
+        "note": "Opening a PR claims the issue. Comment on the issue afterwards."
+      },
+      {
+        "key": "discussion",
+        "status": "caution",
+        "path": "doc/devel/contribute.rst",
+        "line": 31,
+        "note": "Contributors may find or open an issue to discuss approaches."
+      },
+      {
+        "key": "tests",
+        "status": "caution",
+        "path": "doc/devel/pr_guide_authors.rst",
+        "line": 38,
+        "note": "The guide recommends good coverage for fixes and features and expects automated checks to pass."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "doc/devel/pr_guide_authors.rst",
+        "line": 12,
+        "note": "Contributors of all experience levels are welcome."
+      },
+      {
+        "key": "label",
+        "status": "forbid",
+        "path": "doc/devel/contribute.rst",
+        "line": 289,
+        "note": "AI-generated PRs for good first issues will be closed."
+      }
+    ]
+  },
+  {
+    "repo": "MPF-Optimization-Laboratory/ConicIP.jl",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 10,
+        "note": "AI coding tools are welcome with visible attribution."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 13,
+        "note": "Use commit trailers for meaningful assistance or substantial generation, and answer the PR checkbox."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 28,
+        "note": "The human submitter must personally review and test all work, including assisted work."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 4,
+        "note": "Run the suite before opening a PR."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 3,
+        "note": "The project welcomes reports, fixes and documentation changes."
+      }
+    ]
+  },
+  {
+    "repo": "pydata/xarray",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "allow",
+        "path": "doc/contribute/contributing.md",
+        "line": 15,
+        "note": "The project explicitly welcomes LLM-generated work under its AI policy."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "doc/contribute/ai-policy.md",
+        "line": 34,
+        "note": "Use your own words for comments and review responses. Language polishing is acceptable."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "doc/contribute/ai-policy.md",
+        "line": 34,
+        "note": "PR descriptions must express the author's own words and reasoning. Language polishing is acceptable."
+      },
+      {
+        "key": "posting",
+        "status": "conditional",
+        "path": "AGENTS.md",
+        "line": 55,
+        "note": "Issues, PRs and updates need explicit instructions. The tool must identify itself."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "AGENTS.md",
+        "line": 62,
+        "note": "The agent must add a tool co-authorship trailer when making commits."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "doc/contribute/ai-policy.md",
+        "line": 49,
+        "note": "Submitters must review and understand all changes, including generated code."
+      },
+      {
+        "key": "assignment",
+        "status": "free",
+        "path": "doc/contribute/contributing.md",
+        "line": 42,
+        "note": "The project does not assign issues before work."
+      },
+      {
+        "key": "claim",
+        "status": "free",
+        "path": "doc/contribute/contributing.md",
+        "line": 42,
+        "note": "Opening the PR itself serves as assignment. No advance announcement is needed."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "doc/contribute/ai-policy.md",
+        "line": 74,
+        "note": "Open an issue first for large AI-assisted work to discuss scope and approach."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "doc/contribute/contributing.md",
+        "line": 1050,
+        "note": "Test changed code with pytest. Relevant subsets are acceptable."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "doc/contribute/contributing.md",
+        "line": 29,
+        "note": "The project welcomes everyone."
+      }
+    ]
+  },
+  {
+    "repo": "tidyverse/dplyr",
+    "checks": [
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": ".github/CONTRIBUTING.md",
+        "line": 17,
+        "note": "Before substantial PRs, file an issue and get team agreement on the problem."
+      },
+      {
+        "key": "tests",
+        "status": "caution",
+        "path": ".github/CONTRIBUTING.md",
+        "line": 35,
+        "note": "Including test cases makes acceptance easier."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": ".github/CONTRIBUTING.md",
+        "line": 9,
+        "note": "Contributors may make small documentation fixes directly in source. Larger proposals have prerequisites."
+      }
+    ]
+  },
+  {
+    "repo": "yt-dlp/yt-dlp",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 44,
+        "note": "No AI use for patches or PRs."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 46,
+        "note": "No AI in issue or review comments, even for translation."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 44,
+        "note": "The PR ban explicitly includes descriptions."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 38,
+        "note": "The ban covers agent involvement in contributions of any kind."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 246,
+        "note": "Open an issue before coding features. Documentation, style and major architecture changes have the same guidance."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 318,
+        "note": "Every new extractor needs at least one test, with a reason for any skip."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 81,
+        "note": "Voluntary human contributions are welcome. Coursework is excluded and new-site requests are restricted."
+      }
+    ]
+  },
+  {
+    "repo": "eslint/eslint",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "docs/src/contribute/ai-policy.md",
+        "line": 32,
+        "note": "AI-assisted development is welcome, but AI-generated PRs must target an officially accepted issue."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "docs/src/contribute/ai-policy.md",
+        "line": 25,
+        "note": "Humans must answer maintainer feedback without generating replies from those comments."
+      },
+      {
+        "key": "description",
+        "status": "conditional",
+        "path": "docs/src/contribute/ai-policy.md",
+        "line": 26,
+        "note": "AI may help generate PR text if disclosed and edited by the submitter."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "docs/src/contribute/ai-policy.md",
+        "line": 16,
+        "note": "Disclose AI generation when submitting an issue or PR."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "docs/src/contribute/ai-policy.md",
+        "line": 24,
+        "note": "Authors should thoroughly review and test AI-generated code themselves."
+      },
+      {
+        "key": "claim",
+        "status": "require",
+        "path": "docs/src/contribute/work-on-issue.md",
+        "line": 34,
+        "note": "Claim an issue with a comment giving a timeframe. The team confirms by assignment."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "docs/src/contribute/pull-requests.md",
+        "line": 17,
+        "note": "Open an issue before working on larger changes. Small changes generally have an exception."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "docs/src/contribute/pull-requests.md",
+        "line": 125,
+        "note": "Include tests for all changes and run the suite before submission."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 11,
+        "note": "Everyone is welcome. The first PR requires a CLA."
+      }
+    ]
+  },
+  {
+    "repo": "ghostty-org/ghostty",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 22,
+        "note": "AI coding is explicitly welcome if the person understands the result and follows the AI policy."
+      },
+      {
+        "key": "prose",
+        "status": "conditional",
+        "path": "AI_POLICY.md",
+        "line": 14,
+        "note": "Outside contributors must review and edit assisted discussion content. Vouch requests must be written personally."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "AI_POLICY.md",
+        "line": 5,
+        "note": "Outside contributors must disclose every AI tool and extent of assistance."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "AI_POLICY.md",
+        "line": 9,
+        "note": "Outside contributors must understand and explain all code independently, and review and edit assisted discussion content."
+      },
+      {
+        "key": "assignment",
+        "status": "free",
+        "path": "CONTRIBUTING.md",
+        "line": 72,
+        "note": "Contributors are invited to choose an issue and begin immediately."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 36,
+        "note": "First-time contributors must open a vouch discussion and obtain approval before submitting PRs."
+      },
+      {
+        "key": "access",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 44,
+        "note": "PRs from contributors without a vouch are closed automatically."
+      }
+    ]
+  },
+  {
+    "repo": "LadybirdBrowser/ladybird",
+    "checks": [
+      {
+        "key": "access",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 3,
+        "note": "Only maintainers may propose code changes. Bug reports, testing and feedback are welcome."
+      }
+    ]
+  },
+  {
+    "repo": "redis/redis",
+    "checks": [
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 93,
+        "note": "For major features or semantic changes, start with the mailing list and an issue and obtain acknowledgment. Minor fixes can go straight to PR."
+      },
+      {
+        "key": "tests",
+        "status": "caution",
+        "path": "README.md",
+        "line": 389,
+        "note": "The build guide recommends make test after building."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 116,
+        "note": "Minor fixes can be submitted directly via PR under the contribution agreement."
+      }
+    ]
+  },
+  {
+    "repo": "sveltejs/svelte",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "conditional",
+        "path": "CONTRIBUTING.md",
+        "line": 28,
+        "note": "AI can help fix personally encountered problems or open issues. Agent searches for new bugs are discouraged."
+      },
+      {
+        "key": "review",
+        "status": "caution",
+        "path": "CONTRIBUTING.md",
+        "line": 28,
+        "note": "The submitter should explain the bug, impact and fix independently. No formal line-by-line AI review rule is stated."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 42,
+        "note": "Create an RFC to discuss large new features or changes up front."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 152,
+        "note": "Test changes, describe the test plan and ensure tests pass."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 20,
+        "note": "Contributions are welcome. External PRs must address a genuine existing issue."
+      }
+    ]
+  },
+  {
+    "repo": "zed-industries/zed",
+    "checks": [
+      {
+        "key": "coding",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 44,
+        "note": "LLM coding assistance is welcome when a human understands the work."
+      },
+      {
+        "key": "prose",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 48,
+        "note": "Do not delegate entire replies to an LLM. Translation or editing of personal text is distinguished."
+      },
+      {
+        "key": "description",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 48,
+        "note": "Do not have an LLM write the entire PR description. Editing and translation are addressed separately."
+      },
+      {
+        "key": "posting",
+        "status": "forbid",
+        "path": "CONTRIBUTING.md",
+        "line": 46,
+        "note": "Autonomous agent contributions are rejected."
+      },
+      {
+        "key": "disclosure",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 52,
+        "note": "Label any shared LLM chat excerpts as generated and explain their relevance. This does not stipulate general code disclosure."
+      },
+      {
+        "key": "review",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 62,
+        "note": "Review your own changes, explicitly including AI-assisted code."
+      },
+      {
+        "key": "discussion",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 11,
+        "note": "Discuss features before coding unless staff have already confirmed interest in an issue."
+      },
+      {
+        "key": "tests",
+        "status": "require",
+        "path": "CONTRIBUTING.md",
+        "line": 58,
+        "note": "Build, run and manually test locally before opening the PR."
+      },
+      {
+        "key": "access",
+        "status": "allow",
+        "path": "CONTRIBUTING.md",
+        "line": 34,
+        "note": "The guide invites community PRs, including curated issues, with a CLA needed for merge."
+      }
+    ]
+  }
+]
