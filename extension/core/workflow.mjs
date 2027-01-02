@@ -1,6 +1,7 @@
 // Look for a specific action, timing and strength in the same instruction.
 // A suggestion to coordinate is weaker than a prerequisite for submitting.
 const soft=/\b(?:recommend(?:ed)?|encourag(?:e|ed)|should|helpful|good idea|suggest|ideally|prefer(?:red)?|when in doubt)\b/
+const advice=/\b(?:safest|safer|advisable|wise|preferable|best) (?:is |would be )?to\b/
 const first=/\b(?:first|before|prior to|in advance|up front|ahead of|early on|always need)\b/
 const talk=/\b(?:discuss(?:ion|ed|ing)?|consult|ask before (?:start|work|committ|cod|implement)\w*|check(?:ing)? (?:in )?with|talk (?:to|with|first)|open (?:an|a new) issue|propose (?:the )?changes)\b/
 const pr=/\b(?:pr|pull request)s?\b/
@@ -43,7 +44,8 @@ export function* workflow({text,heading,prior}) {
     } else if (!exemption && !/\b(?:do not|never|don't) (?:open|discuss|talk)|needs discussion|draft (?:pr|pull request)|if you want to discuss/.test(s) &&
       ((talk.test(s) && (first.test(s) || /strongly recommend|highly recommend|must discuss/.test(s))) || /先讨论再/.test(s))) {
       const narrow=/\bwhen\b.{0,45}\b(?:significant|substantial|larger?|non-trivial)\b/.test(s)
-      yield ['discussion',soft.test(s)?'caution':narrow && !mandate.test(s)?'conditional':'require',undefined,'先核对哪些改动需要沟通，以及沟通时点。']
+      const suggested=(soft.test(s) || advice.test(s)) && !/\b(?:must|required|mandatory)\b/.test(s)
+      yield ['discussion',suggested?'caution':narrow && !mandate.test(s)?'conditional':'require',undefined,'先核对哪些改动需要沟通，以及沟通时点。']
     }
 
     if (exemption || /\b(?:must not|do not|don't|never|no|avoid) (?:add|run|write|include|require|tests?)\b|\bnot (?:required|needed|necessary|mandatory)\b/.test(s)) continue
