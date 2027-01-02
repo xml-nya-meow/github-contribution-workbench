@@ -1,13 +1,15 @@
 // Rehydrate the frozen corpus outside the checkout. Never execute its contents.
-import {mkdir,writeFile} from 'node:fs/promises'
+import {mkdir,writeFile,readFile} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
 import {createHash} from 'node:crypto'
 import {setTimeout as wait} from 'node:timers/promises'
-import sample from './sample.json' with {type:'json'}
 import assert from 'node:assert/strict'
 
-const [folder]=process.argv.slice(2)
+const [folder,study]=process.argv.slice(2)
 if (!folder) throw Error('Supply a new corpus directory')
+if (study && study!=='--numbered') throw Error('Unknown study')
+const manifest=study?'../numbered/sample.json':'./sample.json'
+const sample=JSON.parse(await readFile(new URL(manifest,import.meta.url),'utf8'))
 await mkdir(folder)
 const start=performance.now()
 let count=0
