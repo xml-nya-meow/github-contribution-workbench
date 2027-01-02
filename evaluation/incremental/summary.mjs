@@ -8,6 +8,36 @@ const windows=['cold','first','later','total']
 const by=(names,fn)=>Object.fromEntries(names.map(name=>[name,fn(name)]))
 const strict=r=>r.anchored && r.grade==='supported'
 const count=(list,predicate)=>list.filter(predicate).length
+
+// Attribute the first observed loss, without assuming missing text caused
+// a wrong judgment. Count positive reference rows only, including cases
+// where the coarse status was correct and the qualification was incomplete.
+export function pipeline(rows) {
+  const known=rows.filter(r=>r.want!=='unknown')
+  const pointers=known.flatMap(r=>r.required)
+  const atPolicy=p=>p.atPolicy??p.selected
+  const losses={neverDelivered:0,droppedForIssue:0,rejected:0,abstained:0,wrong:0,anchor:0,
+    partial:0,contradicted:0,unclear:0}
+  for (const r of known) {
+    if (strict(r)) continue
+    const status=r.status??r.fit
+    if (r.required.some(p=>!atPolicy(p))) losses.neverDelivered++
+    else if (r.required.some(p=>!p.selected)) losses.droppedForIssue++
+    else if (r.rejected) losses.rejected++
+    else if (status==='unknown') losses.abstained++
+    else if (status!==r.want) losses.wrong++
+    else if (!r.anchored) losses.anchor++
+    else if (['partial','contradicted','unclear'].includes(r.grade)) losses[r.grade]++
+    else throw Error('Missing support grade')
+  }
+  return {positive:known.length,strict:count(known,strict),losses,
+    correctButIncomplete:count(known,r=>(r.fit??r.status)===r.want&&!strict(r)),
+    references:pointers.length,initial:count(pointers,p=>p.initial),
+    recovered:count(pointers,p=>!p.initial&&atPolicy(p)),atPolicy:count(pointers,atPolicy),
+    droppedForIssue:count(pointers,p=>atPolicy(p)&&!p.selected),
+    supplied:count(pointers,p=>p.selected),cited:count(pointers,p=>p.cited),
+    explicitExceptions:count(pointers,p=>p.explicit)}
+}
 const differences=rows=>by(['actor','scope','timing','force','exception','steps','evidence','other'],
   gap=>count(rows,r=>r.gap===gap))
 const policy=(s,arm)=>s[arm==='reuse'?'full':arm].policy
@@ -27,13 +57,13 @@ function article(samples,arm,previous) {
   const reference=previous[arm==='reuse'?'full':arm]
   const exceptions=required.filter(r=>r.required.some(p=>p.kind==='exception'))
   return {
-    policy:{...reference,positive:required.length,exceptionCases:exceptions.length,
+    policy:{...reference,positive:required.length,exceptionCases:exceptions.length,pipeline:pipeline(policies),
       completeSelection:count(required,r=>r.required.every(p=>p.selected)),
       completeCitations:count(required,r=>r.required.every(p=>p.cited)),
       allExceptionCitations:count(exceptions,r=>r.required.filter(p=>p.kind==='exception').every(p=>p.cited)),
       gaps:differences(policies),conditionalCount:count(required,r=>r.want==='conditional'),
       falsePermissions:count(policies,r=>['allow','free'].includes(r.status)&&!['allow','free'].includes(r.want))},
-    issues:{first:topicCounts(first),later:topicCounts(later),all:topicCounts(tasks),
+    issues:{first:topicCounts(first),later:topicCounts(later),all:topicCounts(tasks),pipeline:pipeline(tasks),
       topics:by(topics,k=>topicCounts(tasks.filter(r=>r.topic===k))),gaps:differences(tasks)},
     costs:by(windows,key=>groupCosts(samples.map(s=>s[arm].accounts[key]),
       samples.reduce((n,s)=>n+rowCosts(s,arm)[key],0))),

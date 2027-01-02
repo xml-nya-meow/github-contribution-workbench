@@ -24,15 +24,23 @@ export function policyScores(index,ref,reading,run) {
   const cost={...run.policy.cost,totalMs:run.coldMs,
     promptChars:run.policy.cost.initialChars+run.policy.cost.addedChars}
   const result=score(checks(index,ref),{...reading,cost})
+  const added=new Set(reading.steps.flatMap(s=>s.added))
   for (const row of result.rows) {
     const finding=reading.report.accepted.find(a=>a.action===row.action)
     row.ids=finding?.evidence.map(e=>e.id)??[]
     row.exceptionIds=finding?.exceptions.flatMap(e=>e.ids)??[]
+    for (const pointer of row.required) {
+      const paragraph=index.rows.find(p=>index.files[p.file-1].path===pointer.path && p.line===pointer.line)
+      if (!paragraph) throw Error('Unlocatable qualification')
+      pointer.id=paragraph.id
+      pointer.initial=pointer.selected && !added.has(pointer.id)
+      if (pointer.kind==='exception') pointer.explicit=row.exceptionIds.includes(pointer.id)
+    }
   }
   return result
 }
 
-export function issueScores(question,ref,issue) {
+export function issueScores(question,ref,issue,policy=question) {
   if (issue.number!==ref.number || issue.snapshot!==question.packet.snapshot ||
       JSON.stringify(issue.available)!==JSON.stringify([...question.packet.byId.keys()])) throw Error('Changed issue input')
   const raw={number:issue.number}
@@ -43,10 +51,14 @@ export function issueScores(question,ref,issue) {
     if (invalid) rejected.add(topic)
   }
   const report=checkIssue(question,raw)
+  const added=new Set(policy.steps?.flatMap(s=>s.added))
   return report.rows.map(({topic,fit,ids,rejected:invalid,evidence})=>{
     if (invalid) throw Error('Receipt no longer replays')
     const gold=ref[topic]
-    const required=gold.ids.map(id=>({id,selected:question.packet.byId.has(id),cited:ids.includes(id)}))
+    const required=gold.ids.map(id=>{
+      const atPolicy=policy.packet.byId.has(id)
+      return {id,atPolicy,initial:atPolicy&&!added.has(id),selected:question.packet.byId.has(id),cited:ids.includes(id)}
+    })
     return {number:issue.number,topic,want:gold.fit,fit,ids,rejected:rejected.has(topic),required,
       citations:evidence.map(e=>[e.path,e.line,e.end]),
       anchored:fit===gold.fit && required.some(p=>p.cited)}

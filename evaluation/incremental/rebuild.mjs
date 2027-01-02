@@ -48,7 +48,7 @@ export async function rebuild(root,folder,i,spec=roster[i],ref=reference[i]) {
       if (issue.reread) current=await reconstruct(docs,mode,issue.reread)
       if (issue.from!=null) assert.ok(spec.issues.slice(0,j).some(q=>q.number===issue.from))
       const q=issueQuestion(cases[j].snapshot,current,arm==='full')
-      const rows=issueScores(q,ref.tasks[j],issue)
+      const rows=issueScores(q,ref.tasks[j],issue,current)
       scored.tasks.push(rows)
       scored.issueCosts.push({number:issue.number,sourceMs:issue.sourceMs,preparedMs:issue.preparedMs,
         durationMs:issue.durationMs,adviceMs:issue.adviceMs,from:issue.from,available:issue.available.length,
