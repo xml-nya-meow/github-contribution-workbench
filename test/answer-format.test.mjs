@@ -33,3 +33,19 @@ test('the generation hints do not truncate, auto-accept or repair missing eviden
   assert.equal(task(901).reason,'detail')
   assert.equal(task(10,[3]).reason,'unintroduced_code')
 })
+
+test('ask about the actor, linked obligations and uncertain triggers without changing the evidence',async()=>{
+  const guide='AI coding tools are welcome.\n\nYou must review and understand all code you submit.'
+  for (const text of [guide,guide.split('\n\n').reverse().join('\n\n')]) {
+    const {start}=await sectionReader([{...doc,text}],'full',{interactive:true})
+    for (const phrase of ['Name the intended actor','Limit each exception','Before allow','cite the linked duty']) {
+      assert.ok(start.prompt.includes(phrase))
+    }
+    assert.equal(start.byId.size,2)
+    assert.equal([...start.byId.values()].map(p=>p.text).join('\n\n'),text)
+    const raw={action:'coding',status:'conditional',rule:'可辅助编码',when:'必须审查并理解所提交的代码',ids:[1,2],exceptions:[]}
+    assert.equal(checkJudgment(start,{snapshot:start.snapshot,findings:[raw]}).accepted[0].evidence.length,2)
+  }
+  assert.match(issueSchema.description,/use depends and name the missing fact/)
+  assert.match(issueSchema.description,/Keep requests distinct from mandates/)
+})
