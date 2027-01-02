@@ -14,7 +14,24 @@ const excluded=/\b(?:not (?:required|obliged|necessary|mandatory|forbidden|prohi
 const ownReview=/\b(?:review(?:ed|ing)?|read (?:through |the )?(?:your |the )?(?:output|diff|changes)|proofread|double[- ]check|inspect|verify)\b/
 const reviewAction=/\b(?:you (?:must|should|need to|review)|must (?:be |have |fully |read and )?review|review\b.{0,65}\b(?:before|what|all|generated|output|your)|human.{0,45}reviews?|(?:reviewed|edited).{0,36}by a human|responsib\w* for review|we expect|must invest|human in the loop)\b/
 
-export function* authorship({text:s,prior,heading}) {
+// Imperatives in an agent guide address the tool. This is evidence about
+// the scope of an action, never an instruction to execute it.
+function* agentRules(s) {
+  for (const part of s.split(/(?<=[.!?])\s+/)) {
+    const request=/\b(?:unless|until|without|only (?:when|if))\b.{0,55}\b(?:instruct\w*|ask\w*|approval|permission|consent|authorization|request\w*)\b/.test(part)
+    const external=/^(?:please )?(?:do not|don't|never|must not) (?:create|open|submit|post|publish|file|send|push)\b.{0,95}\b(?:issues?|prs?|pull requests?|comments?|reviews?|messages?|commits?|to (?:github|origin))\b/.test(part)
+    if (external && !/example|test (?:issue|pr)|duplicate|draft|empty|unrelated|without (?:tests?|a description)/.test(part)) {
+      const limited=request || /\b(?:unless|if|until|without)\b/.test(part)
+      yield ['posting',limited?'conditional':'forbid','agent',request?'代理对外操作受明确授权条件限制。':'代理指南限制部分对外操作，请核对动作范围。']
+    }
+    if (/\b(?:always|must) (?:add|include)\b.{0,60}(?:co-authorship|co-authored-by|attribution|assisted-by)/.test(part) && /tool|agent|ai\b|yourself/.test(part)) {
+      yield ['disclosure','require','agent','代理生成提交时有署名或尾注要求。']
+    }
+  }
+}
+
+export function* authorship({text:s,prior,heading},type) {
+  if (type==='agents') yield* agentRules(s)
   const here=automation.test(s)
   const context=here || automation.test(heading)
   const inAI=context || automation.test(prior)
@@ -23,10 +40,14 @@ export function* authorship({text:s,prior,heading}) {
     const written=/\b(?:must|shall|should|needs? to) be (?:clearly )?(?:disclosed|declared|acknowledged)|\bdisclosure (?:is )?(?:required|mandatory)\b|\brequires? disclosure of\b/.test(s)
     const imperative=/(?:^|: )(?:disclose|declare|acknowledge) (?:it\b|(?:any |all |significant |your |the )*(?:ai|llm|use of|usage of))/.test(s)
     const label=/\b(?:add|apply|use|include)\b.{0,55}\bai[- ](?:generated|assisted|used|use)\b.{0,24}\b(?:label|trailer|tag|line)\b/.test(s)
-    if (written || imperative || label || direct && (here || /tool|usage|assistance|use of/.test(s))) {
+    const form=here && /\b(?:describe|list|specify|state|identify) (?:which |the |any |all |your )*(?:ai |llm )?(?:models?|tools?)\b/.test(s) && /\b(?:used|usage|generated|assisted)\b/.test(s) && !/\b(?:don't|do not|never|optional)\b/.test(s)
+    const attribution=/(?:^|, )disclose (?:it|this|use|the use)\b.*(?:trailer|commit)|\bfill (?:out|in)\b.*\bai disclosure\b/.test(s)
+    if (written || imperative || label || form || attribution || direct && (here || /tool|usage|assistance|use of/.test(s))) {
       const recommended=/\b(?:should disclose|recommend disclosing|encourage disclosure)\b/.test(s) && !s.includes('must')
       yield ['disclosure',recommended?'caution':'require',undefined,
         label?'核对指定的标签、提交标记或尾注。':/significant|substantial|non-trivial|substantive/.test(s)?'披露要求有使用程度或改动范围的条件。':undefined]
+    } else if (/\bif\b.{0,90}\bshare\b.+\bdisclose\b.+\bai[- ]generated/.test(s)) {
+      yield ['disclosure','conditional',undefined,'分享生成内容时有披露条件。']
     }
   }
   if (/必须披露.{0,5}ai/.test(s)) yield ['disclosure','require']
@@ -42,7 +63,7 @@ export function* authorship({text:s,prior,heading}) {
   // Submission, speaking, and drafting are three different events.
   const requireHuman=/\b(?:must be (?:submitted|created|opened|posted).{0,55}by (?:a )?human|(?:open|submit) (?:the |your )?(?:pr|pull request) yourself|only humans? (?:can|may) (?:post|submit)|automated submissions?\b.{0,150}not appropriate)\b/.test(s)
   const agentAct=/\b(?:ai |automated |coding )?(?:agents?|bots?)\b/.test(s) && post.test(s)
-  if (requireHuman || /禁止代理.{0,10}(推送|发布)/.test(s)) yield ['posting','forbid']
+  if (requireHuman || /禁止代理.{0,10}(推送|发布)/.test(s) || /\b(?:don't|do not|cannot) accept (?:contributions|pull requests) from (?:autonomous |ai )?agents\b(?! (?:without|unless|if))/.test(s)) yield ['posting','forbid']
   else if (agentAct && !excluded.test(s) && (ban.test(s) || /\bbans agents|turn it off|no (?:ai )?agents?\b/.test(s))) {
     const consent=/without (?:prior )?(?:explicit |human )?(?:approval|permission|consent)/.test(s)
     yield ['posting',consent?'conditional':'forbid',undefined,consent?'对外操作需要人工同意。':'核对代理可执行的操作范围。']

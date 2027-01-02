@@ -32,6 +32,22 @@ test('no disclosure rule from a negation, resolve section-scoped pronouns',()=>{
   assert.equal(parse('## AI usage\n- Disclose it.').disclosure.status,'require')
   assert.equal(parse('## Project affiliation\n- Disclose it.').disclosure.status,'unknown')
 })
+test('infer the subject only for explicit operations in an agent guide',()=>{
+  const agent=text=>policy([{type:'agents',text,repo:'a/b',path:'AGENTS.md'}])
+  const rule='Never open pull requests unless the user explicitly asks.'
+  assert.equal(parse(rule).posting.status,'unknown')
+  assert.equal(agent(rule).posting.status,'conditional')
+  assert.equal(agent('Do not post reviews.').posting.status,'forbid')
+  assert.equal(agent('Do not create duplicate issues.').posting.status,'unknown')
+  assert.equal(agent('Always include a co-authorship trailer for the tool.').disclosure.status,'require')
+  assert.equal(agent('Always include a summary.').disclosure.status,'unknown')
+})
+test('AI usage fields can require disclosure without a separate mandate',()=>{
+  assert.equal(parse('If AI was used, list the models and versions.').disclosure.status,'require')
+  assert.equal(parse('Describe the tools used to build the project.').disclosure.status,'unknown')
+  assert.equal(parse('Do not list the AI models used.').disclosure.status,'unknown')
+  assert.equal(parse('If you share a chat with AI, disclose it as AI-generated.').disclosure.status,'conditional')
+})
 test('reStructuredText heading underlines are not opening code fences',()=>{
   const r=parse('.. _guide:\n\nContributors\n~~~~~~~~~~~~\n\n- Do not allow an AI agent to submit PRs on your behalf.')
   assert.equal(r.posting.status,'forbid')

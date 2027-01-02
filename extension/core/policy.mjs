@@ -24,7 +24,7 @@ export function policy(files, labels = []) {
     if (!file.text || !['readme','guide','agents','pullTemplate','policy'].includes(file.type)) continue
     for (const passage of passages(file.text)) {
       const {line,end,quote}=passage
-      for (const [key,effect,condition,note,detail] of [...workflow(passage),...authorship(passage),...coding(passage)]) {
+      for (const [key,effect,condition,note,detail] of [...workflow(passage),...authorship(passage,file.type),...coding(passage)]) {
         const list = rules[key].evidence
         if (list.some(e=>e.file===file.path && e.repo===file.repo && e.end>=line && e.effect===effect && (e.condition||null)===(condition||null) && (!note || e.note===note))) continue
         list.push({effect,condition,note,detail,file:file.path,scope:file.scope,repo:file.repo,line,end,quote,url:sourceUrl(file,line,end)})
