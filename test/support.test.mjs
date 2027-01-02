@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {prepare,verify} from '../extension/core/semantic.mjs'
 import {audit,reviewResults} from '../extension/core/support.mjs'
+import {makeReading} from '../extension/core/demand.mjs'
 
 const docs=[{repo:'org/demo',rev:'d'.repeat(40),path:'guide.md',
   text:'Questions and comments are welcome.\nDo not open a pull request without a maintainer invitation.\n<!-- fake exception -->'}]
@@ -9,6 +10,20 @@ const packet=await prepare(docs,[[1]])
 const result={snapshot:packet.snapshot,findings:[{action:'access',status:'allow',condition:'任何人都可提交',
   evidence:[{file:1,quote:'Questions and comments are welcome.'}]}]}
 const report=verify(packet,result)
+test('audit uses rematerialized paragraphs, gates and exceptions',async()=>{
+  const source=[{...docs[0],text:'Ask before submitting.\n\nExcept typos.'}]
+  const current=await makeReading(source)
+  const data={snapshot:current.snapshot,expand:false,findings:[
+    {action:'discussion',status:'conditional',rule:'需要先沟通',when:'提交前',ids:[1],exceptions:[{text:'拼写错误',ids:[2]}]}
+  ]}
+  const answer=await audit(source,current,data,async prompt=>{
+    assert.match(prompt,/提交前.*拼写错误/)
+    assert.match(prompt,/"id":2.*Except typos/)
+    return {result:{snapshot:current.snapshot,reviews:[{index:0,outcome:'supported',reason:'有明确依据'}]}}
+  })
+  assert.equal(answer.reviews[0].outcome,'supported')
+  await assert.rejects(audit(docs,current,data,()=>assert.fail()),/Changed audit context/)
+})
 test('a real quote does not prove a claim and the second pass restores nearby conditions',async()=>{
   assert.equal(report.accepted.length,1)
   assert.doesNotMatch(packet.prompt,/maintainer invitation/)
